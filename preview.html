@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Hoàng Dinh — GitHub Profile 3D UI/UX Pro Max Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gh-bg: #05070c;
+      --gh-card: #090c12;
+      --gh-border: #1b2230;
+      --gh-text: #e6edf3;
+      --gh-muted: #8b949e;
+      --toolbar-bg: rgba(5, 7, 12, 0.9);
+    }
+    html[data-theme="light"] {
+      --gh-bg: #ffffff;
+      --gh-card: #ffffff;
+      --gh-border: #d0d7de;
+      --gh-text: #1f2328;
+      --gh-muted: #656d76;
+      --toolbar-bg: rgba(248, 250, 252, 0.9);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--gh-bg);
+      color: var(--gh-text);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background 220ms ease, color 220ms ease;
+    }
+
+    /* Sticky Verification Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--gh-border);
+    }
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      cursor: pointer;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gh-border);
+      background: transparent;
+      color: var(--gh-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+    }
+    button:hover {
+      border-color: #ff6b00;
+      background: rgba(255, 107, 0, 0.12);
+    }
+    button.active {
+      border-color: #ff6b00;
+      background: #ff6b00;
+      color: #ffffff;
+    }
+
+    /* Exact GitHub Profile README Frame (896px desktop) */
+    .shell {
+      max-width: 944px;
+      margin: 28px auto 64px;
+      padding: 0 24px;
+      transition: max-width 250ms ease;
+    }
+    .shell.mobile {
+      max-width: 407px;
+      padding: 0 16px;
+    }
+    .gh-readme-box {
+      border: 1px solid var(--gh-border);
+      border-radius: 12px;
+      background: var(--gh-card);
+      overflow: hidden;
+    }
+    .gh-readme-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--gh-border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--gh-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .markdown-body {
+      padding: 24px;
+    }
+    .section-block {
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .section-block img {
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Row Layouts matching GitHub README inline image flow */
+    .telemetry-row {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 12px 0 14px;
+    }
+    .telemetry-row img.stats { height: 168px; width: auto; max-width: 100%; border-radius: 14px; }
+    .telemetry-row img.langs { height: 168px; width: auto; max-width: 100%; border-radius: 14px; }
+
+    .projects-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .projects-row a {
+      width: 32%;
+      min-width: 240px;
+      display: block;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .projects-row a:hover {
+      transform: translateY(-4px);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .social-row a {
+      display: inline-block;
+      transition: transform 180ms ease;
+    }
+    .social-row a:hover {
+      transform: translateY(-3px);
+    }
+    .shell.mobile .projects-row a { width: 100%; }
+    .shell.mobile .telemetry-row img.graph,
+    .shell.mobile .telemetry-row img.langs { width: 100%; }
+
+    .badge-strip {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-brand">
+      <span class="dot-live"></span>
+      <span>GitHub README 3D Simulator · UI/UX Pro Max</span>
+    </div>
+    <div class="controls">
+      <button id="btn-dark" class="active" onclick="setTheme('dark')">GitHub Dark (#0D1117)</button>
+      <button id="btn-light" onclick="setTheme('light')">GitHub Light (#FFFFFF)</button>
+      <button id="btn-desktop" class="active" onclick="setWidth('desktop')">Desktop (896px)</button>
+      <button id="btn-mobile" onclick="setWidth('mobile')">Mobile (375px)</button>
+    </div>
+  </header>
+
+  <main class="shell" id="shell">
+    <article class="gh-readme-box">
+      <div class="gh-readme-header">
+        <span>nhdinhdev03 / README.md</span>
+        <span>Obsidian Spatial 3D</span>
+      </div>
+      <div class="markdown-body">
+        <!-- 00 // HERO -->
+        <div class="section-block">
+          <img src="./assets/hero-3d.svg" alt="Nguyễn Hoàng Dinh — 3D Spatial Hero Banner" />
+          <div class="badge-strip">
+            <img id="typing-img" src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3400&pause=1000&color=FF7A1A&center=true&vCenter=true&width=580&height=36&lines=Web+Developer+%7C+Digital+Product+Engineer;Full-Stack+TypeScript+%C2%B7+Spring+Boot+%C2%B7+Angular+%C2%B7+React;Always+Learning+%C2%B7+Always+Building+Scalable+Products" alt="Typing Telemetry Banner" />
+            <img src="https://komarev.com/ghpvc/?username=nhdinh1&label=PROFILE+VIEWS&color=FF6B00&style=for-the-badge" alt="Profile Views Counter" />
+          </div>
+        </div>
+
+        <!-- 01 // ABOUT BENTO -->
+        <div class="section-block">
+          <img src="./assets/about-bento-3d.svg" alt="Engineering Profile Bento Grid" />
+        </div>
+
+        <!-- 02 // TECH ARSENAL -->
+        <div class="section-block">
+          <img src="./assets/tech-stack-3d.svg" alt="Technology Arsenal 3D Decks" />
+        </div>
+
+        <!-- 03 // TELEMETRY & 3D CONTRIBUTIONS -->
+        <div class="section-block">
+          <img src="./assets/section-telemetry-3d.svg" alt="Section 03: GitHub Telemetry" />
+          <div class="telemetry-row">
+            <img class="stats" src="https://github-readme-stats.vercel.app/api?username=nhdinhdev03&show_icons=true&bg_color=06080F&title_color=FF7A1A&text_color=E2E8F0&icon_color=38BDF8&border_color=182030&border_radius=16" alt="GitHub Stats" />
+            <img class="langs" src="https://github-readme-stats.vercel.app/api/top-langs/?username=nhdinhdev03&layout=compact&langs_count=8&bg_color=06080F&title_color=FF7A1A&text_color=E2E8F0&icon_color=38BDF8&border_color=182030&border_radius=16" alt="Top Languages" />
+          </div>
+          <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D Isometric GitHub Contribution Skyline" />
+          <img style="margin-top:10px;" src="./assets/github-snake-3d.svg" alt="Animated 3D Neon Contribution Snake" />
+        </div>
+
+        <!-- 04 // FEATURED PROJECTS -->
+        <div class="section-block">
+          <img src="./assets/section-projects-3d.svg" alt="Section 04: Featured Projects" />
+          <div class="projects-row">
+            <a href="https://github.com/nhdinhdev03/ticketez" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/project-ticketez-3d.svg" alt="Ticketez" />
+            </a>
+            <a href="https://github.com/nhdinhdev03/BookWorld" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/project-bookworld-3d.svg" alt="BookWorld" />
+            </a>
+            <a href="https://github.com/nhdinhdev03/nhdinh-profile" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/project-portfolio-3d.svg" alt="Portfolio" />
+            </a>
+          </div>
+        </div>
+
+        <!-- 05 // CONNECT DOCK -->
+        <div class="section-block">
+          <img src="./assets/section-connect-3d.svg" alt="Section 05: Connect & Collaborate" />
+          <div class="social-row">
+            <a href="mailto:nhdinh.dev03@gmail.com"><img width="156" src="./assets/social-email-3d.svg" alt="Email" /></a>
+            <a href="https://fb.com/nhdinh.dev" target="_blank" rel="noopener noreferrer"><img width="156" src="./assets/social-facebook-3d.svg" alt="Facebook" /></a>
+            <a href="https://instagram.com/nhdinh.dev" target="_blank" rel="noopener noreferrer"><img width="156" src="./assets/social-instagram-3d.svg" alt="Instagram" /></a>
+            <a href="https://www.tiktok.com/@nhdinh.dev" target="_blank" rel="noopener noreferrer"><img width="156" src="./assets/social-tiktok-3d.svg" alt="TikTok" /></a>
+            <a href="https://discord.gg/6UbbDqKKQN" target="_blank" rel="noopener noreferrer"><img width="156" src="./assets/social-discord-3d.svg" alt="Discord" /></a>
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="section-block" style="margin-bottom:0;">
+          <img src="./assets/footer-3d.svg" alt="Spatial Horizon Footer" />
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('btn-dark').classList.toggle('active', theme === 'dark');
+      document.getElementById('btn-light').classList.toggle('active', theme === 'light');
+      const color = theme === 'dark' ? 'FB923C' : 'C2410C';
+      document.getElementById('typing-img').src =
+        `https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3600&pause=1100&color=${color}&center=true&vCenter=true&width=760&height=38&lines=Web+Developer+%7C+Digital+Product+Engineer;Full-Stack+TypeScript+%C2%B7+Java+Spring+Boot+%C2%B7+Angular+%C2%B7+React;Always+Learning+%C2%B7+Always+Building+Scalable+Products`;
+    }
+    function setWidth(mode) {
+      const shell = document.getElementById('shell');
+      shell.classList.toggle('mobile', mode === 'mobile');
+      document.getElementById('btn-desktop').classList.toggle('active', mode === 'desktop');
+      document.getElementById('btn-mobile').classList.toggle('active', mode === 'mobile');
+    }
+  </script>
+</body>
+</html>

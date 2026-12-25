@@ -11,9 +11,9 @@
 <!-- LIVE TYPING TELEMETRY & PROFILE COUNTER (Adaptive Dark/Light Contrast) -->
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3400&pause=1000&color=FF7A1A&center=true&vCenter=true&width=760&height=36&lines=Web+Developer+%7C+Digital+Product+Engineer;Full-Stack+TypeScript+%C2%B7+Java+Spring+Boot+%C2%B7+Angular+%C2%B7+React;Always+Learning+%C2%B7+Always+Building+Scalable+Products" />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3400&pause=1000&color=C2410C&center=true&vCenter=true&width=760&height=36&lines=Web+Developer+%7C+Digital+Product+Engineer;Full-Stack+TypeScript+%C2%B7+Java+Spring+Boot+%C2%B7+Angular+%C2%B7+React;Always+Learning+%C2%B7+Always+Building+Scalable+Products" />
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3400&pause=1000&color=FF7A1A&center=true&vCenter=true&width=760&height=36&lines=Web+Developer+%7C+Digital+Product+Engineer;Full-Stack+TypeScript+%C2%B7+Java+Spring+Boot+%C2%B7+Angular+%C2%B7+React;Always+Learning+%C2%B7+Always+Building+Scalable+Products" alt="Typing Telemetry Banner" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3400&pause=1000&color=FF7A1A&center=true&vCenter=true&width=580&height=36&lines=Web+Developer+%7C+Digital+Product+Engineer;Full-Stack+TypeScript+%C2%B7+Spring+Boot+%C2%B7+Angular+%C2%B7+React;Always+Learning+%C2%B7+Always+Building+Scalable+Products" />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3400&pause=1000&color=C2410C&center=true&vCenter=true&width=580&height=36&lines=Web+Developer+%7C+Digital+Product+Engineer;Full-Stack+TypeScript+%C2%B7+Spring+Boot+%C2%B7+Angular+%C2%B7+React;Always+Learning+%C2%B7+Always+Building+Scalable+Products" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3400&pause=1000&color=FF7A1A&center=true&vCenter=true&width=580&height=36&lines=Web+Developer+%7C+Digital+Product+Engineer;Full-Stack+TypeScript+%C2%B7+Spring+Boot+%C2%B7+Angular+%C2%B7+React;Always+Learning+%C2%B7+Always+Building+Scalable+Products" alt="Typing Telemetry Banner" />
   </picture>
   <br />
   <img src="https://komarev.com/ghpvc/?username=nhdinh1&label=PROFILE+VIEWS&color=FF6B00&style=for-the-badge" alt="Profile Views Counter" />
@@ -46,33 +46,28 @@
   <img height="156" src="https://github-readme-stats.vercel.app/api/top-langs/?username=nhdinhdev03&layout=compact&langs_count=8&bg_color=06080F&title_color=FF7A1A&text_color=E2E8F0&icon_color=38BDF8&border_color=182030&border_radius=16" alt="Top Languages — nhdinhdev03" />
 </p>
 
-<!-- Animated 3D Isometric Contribution Skyline -->
+<!-- Real-Data 3D Isometric Contribution Skyline (53 Weeks · 220 Contributions) -->
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-rainbow.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-gitblock.svg" />
-    <img width="100%" src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D Isometric GitHub Contribution Skyline" />
+    <img width="100%" src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D Isometric GitHub Contribution Skyline — nhdinhdev03" />
   </picture>
 </div>
 
-<!-- Contribution Snake (Uncomment after resolving GitHub Actions billing lock & running .github/workflows/snake.yml)
+<!-- Real-Data Animated 3D Neon Contribution Snake (60 FPS) -->
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nhdinhdev03/nhdinhdev03/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nhdinhdev03/nhdinhdev03/output/github-snake.svg" />
-    <img width="100%" alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/nhdinhdev03/nhdinhdev03/output/github-snake-dark.svg" />
-  </picture>
+  <img width="100%" src="./assets/github-snake-3d.svg" alt="Animated 3D Neon Contribution Snake — nhdinhdev03" />
 </div>
--->
 
 <br />
 
-<!-- 04 // FEATURED PROJECTS (SINGLE-ROW 3D SHOWCASE CARDS — ZERO LINK ARTIFACTS) -->
+<!-- 04 // FEATURED PROJECTS (SINGLE-ROW 3D SHOWCASE CARDS — ALL LIVE REPO LINKS) -->
 <div align="center">
   <img width="100%" src="./assets/section-projects-3d.svg" alt="Section 04: Featured Projects" />
 </div>
 
-<p align="center"><a href="https://github.com/nhdinh1/ticketez" target="_blank" rel="noopener noreferrer"><img width="32.4%" src="./assets/project-ticketez-3d.svg" alt="Ticketez — Movie ticket booking system built with Angular, Spring Boot, MySQL" /></a><a href="https://github.com/nhdinh1/BookWorld" target="_blank" rel="noopener noreferrer"><img width="32.4%" src="./assets/project-bookworld-3d.svg" alt="BookWorld — Full-stack online bookstore built with Angular, Java, Spring Boot, SQL" /></a><a href="https://github.com/nhdinh1/nhdinh-profile" target="_blank" rel="noopener noreferrer"><img width="32.4%" src="./assets/project-portfolio-3d.svg" alt="Portfolio — Personal portfolio website built with React, TypeScript, Tailwind CSS" /></a></p>
+<p align="center"><a href="https://github.com/nhdinhdev03/ticketez" target="_blank" rel="noopener noreferrer"><img width="32.4%" src="./assets/project-ticketez-3d.svg" alt="Ticketez — Movie ticket booking system built with Angular, Spring Boot, MySQL" /></a><a href="https://github.com/nhdinhdev03/BookWorld" target="_blank" rel="noopener noreferrer"><img width="32.4%" src="./assets/project-bookworld-3d.svg" alt="BookWorld — Full-stack online bookstore built with Angular, Java, Spring Boot, SQL" /></a><a href="https://github.com/nhdinhdev03/nhdinh-profile" target="_blank" rel="noopener noreferrer"><img width="32.4%" src="./assets/project-portfolio-3d.svg" alt="Portfolio — Personal portfolio website built with React, TypeScript, Tailwind CSS" /></a></p>
 
 <br />
 
