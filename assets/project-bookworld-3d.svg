@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 286" width="288" height="286" role="img" aria-labelledby="b-title b-desc">
+  <title id="b-title">BookWorld — Featured 3D Project Card</title>
+  <desc id="b-desc">Full-stack online bookstore with shopping cart and payment integration. Built with Angular, Java, Spring Boot, and SQL.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <linearGradient id="stage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1D29"/>
+      <stop offset="100%" stop-color="#0B111C"/>
+    </linearGradient>
+    <linearGradient id="book1-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <linearGradient id="book2-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+    </linearGradient>
+    <clipPath id="vp-clip">
+      <rect x="14" y="14" width="260" height="106" rx="13"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .font-display { font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .font-body { font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace; }
+    @keyframes floatBook {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4.5px); }
+    }
+    .anim-float { animation: floatBook 6s ease-in-out 0.5s infinite; }
+    @media (prefers-reduced-motion: reduce) { .anim-float { animation: none !important; } }
+  </style>
+
+  <!-- 3D Extruded Bottom Ledge -->
+  <rect x="4" y="9" width="280" height="273" rx="18" fill="#020617" opacity="0.9"/>
+  <rect x="4" y="3" width="280" height="273" rx="18" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.2"/>
+  <line x1="28" y1="4" x2="210" y2="4" stroke="#67E8F9" stroke-opacity="0.4" stroke-width="1.1"/>
+
+  <!-- 3D Isometric Stacked Books Preview Viewport -->
+  <g clip-path="url(#vp-clip)">
+    <rect x="14" y="14" width="260" height="106" rx="13" fill="url(#stage)"/>
+    <circle cx="144" cy="56" r="95" fill="url(#glow)"/>
+    <ellipse cx="144" cy="98" rx="64" ry="11" fill="#020617" opacity="0.75"/>
+
+    <!-- Bottom Isometric Hardcover Book -->
+    <g>
+      <polygon points="88,74 144,96 144,107 88,85" fill="#1E3A8A"/>
+      <polygon points="144,96 200,74 200,85 144,107" fill="#E2E8F0"/>
+      <line x1="147" y1="100" x2="198" y2="80" stroke="#94A3B8" stroke-width="1"/>
+      <polygon points="144,52 200,74 144,96 88,74" fill="url(#book2-top)" stroke="#BAE6FD" stroke-opacity="0.5" stroke-width="1"/>
+    </g>
+
+    <!-- Floating Top Isometric Book -->
+    <g class="anim-float">
+      <polygon points="94,50 144,70 144,80 94,60" fill="#0E7490"/>
+      <polygon points="144,70 194,50 194,60 144,80" fill="#F8FAFC"/>
+      <line x1="147" y1="74" x2="192" y2="56" stroke="#94A3B8" stroke-width="1"/>
+      <polygon points="144,30 194,50 144,70 94,50" fill="url(#book1-top)" stroke="#ECFEFF" stroke-opacity="0.75" stroke-width="1"/>
+      <!-- Orange Bookmark Ribbon -->
+      <polygon points="164,62 172,59 172,76 168,73 164,77" fill="#FF6B00"/>
+    </g>
+  </g>
+  <rect x="14" y="14" width="260" height="106" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.1"/>
+
+  <!-- Card Metadata -->
+  <text x="20" y="148" class="font-display" font-size="18" font-weight="700" fill="#F8FAFC">BookWorld</text>
+  <rect x="192" y="132" width="76" height="20" rx="6" fill="#06B6D4" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <text x="230" y="145.5" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="#67E8F9">E-COMMERCE</text>
+
+  <text x="20" y="172" class="font-body" font-size="12.2" fill="#CBD5E1">Full-stack online bookstore with cart</text>
+  <text x="20" y="189" class="font-body" font-size="12.2" fill="#94A3B8">management &amp; payment integration.</text>
+
+  <!-- Tech Pills -->
+  <g transform="translate(20, 203)" class="font-mono" font-size="10" font-weight="600">
+    <rect x="0" y="0" width="60" height="22" rx="6" fill="#172033" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="30" y="14.5" text-anchor="middle" fill="#E2E8F0">Angular</text>
+    <rect x="65" y="0" width="44" height="22" rx="6" fill="#172033" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="87" y="14.5" text-anchor="middle" fill="#E2E8F0">Java</text>
+    <rect x="114" y="0" width="84" height="22" rx="6" fill="#172033" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="156" y="14.5" text-anchor="middle" fill="#E2E8F0">Spring Boot</text>
+    <rect x="203" y="0" width="42" height="22" rx="6" fill="#172033" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="224" y="14.5" text-anchor="middle" fill="#E2E8F0">SQL</text>
+  </g>
+
+  <!-- 3D Pill CTA Button -->
+  <g transform="translate(20, 236)">
+    <rect x="0" y="3" width="248" height="28" rx="9" fill="#0E7490"/>
+    <rect x="0" y="0" width="248" height="28" rx="9" fill="#06B6D4" fill-opacity="0.92"/>
+    <text x="124" y="18" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="#041524">View Repository  →</text>
+  </g>
+</svg>

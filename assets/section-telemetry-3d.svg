@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 38" width="900" height="38" role="img" aria-label="Section 03: GitHub Telemetry and 3D Contributions">
+  <defs>
+    <linearGradient id="rule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#06B6D4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .font-display { font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace; }
+  </style>
+  <g transform="translate(8, 3)">
+    <rect x="0" y="3" width="400" height="30" rx="10" fill="#020617" opacity="0.85"/>
+    <rect x="0" y="0" width="400" height="30" rx="10" fill="#0F172A" stroke="#8B5CF6" stroke-opacity="0.42" stroke-width="1"/>
+    <rect x="6" y="4" width="22" height="22" rx="6" fill="#172033" stroke="#8B5CF6" stroke-opacity="0.48"/>
+    <polyline points="11,18.5 14.5,14.5 17.5,16.8 22.5,11" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="38" y="19.5" class="font-mono" font-size="11.5" font-weight="700" fill="#A78BFA" letter-spacing="1.2">03 //</text>
+    <text x="88" y="19.5" class="font-display" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.8">GITHUB TELEMETRY &amp; 3D CONTRIBUTIONS</text>
+    <rect x="412" y="14" width="472" height="2" rx="1" fill="url(#rule)"/>
+  </g>
+</svg>

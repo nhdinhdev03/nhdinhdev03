@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 286" width="288" height="286" role="img" aria-labelledby="t-title t-desc">
+  <title id="t-title">Ticketez — Featured 3D Project Card</title>
+  <desc id="t-desc">Movie ticket booking system with authentication, CRUD operations, and clean architecture. Built with Angular, Spring Boot, and MySQL.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <linearGradient id="stage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1410"/>
+      <stop offset="100%" stop-color="#0D111A"/>
+    </linearGradient>
+    <linearGradient id="ticket-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="55%" stop-color="#FF6B00"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="ticket-side" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9A3412"/>
+      <stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FF6B00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+    </linearGradient>
+    <clipPath id="vp-clip">
+      <rect x="14" y="14" width="260" height="106" rx="13"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .font-display { font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .font-body { font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace; }
+    @keyframes floatTicket {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4.5px); }
+    }
+    .anim-float { animation: floatTicket 5.5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .anim-float { animation: none !important; } }
+  </style>
+
+  <!-- 3D Extruded Bottom Ledge -->
+  <rect x="4" y="9" width="280" height="273" rx="18" fill="#020617" opacity="0.9"/>
+  <!-- Main Card Body -->
+  <rect x="4" y="3" width="280" height="273" rx="18" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.2"/>
+  <line x1="28" y1="4" x2="210" y2="4" stroke="#FDBA74" stroke-opacity="0.4" stroke-width="1.1"/>
+
+  <!-- 3D Perspective Preview Viewport -->
+  <g clip-path="url(#vp-clip)">
+    <rect x="14" y="14" width="260" height="106" rx="13" fill="url(#stage)"/>
+    <circle cx="144" cy="56" r="95" fill="url(#glow)"/>
+    <!-- Perspective Cinema Screen Curve -->
+    <path d="M52,32 Q144,20 236,32" fill="none" stroke="#FDBA74" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Subtle Cinema Seat Matrix Dots -->
+    <g fill="#475569" opacity="0.55">
+      <rect x="76" y="88" width="12" height="7" rx="2"/><rect x="94" y="88" width="12" height="7" rx="2"/>
+      <rect x="112" y="88" width="12" height="7" rx="2"/><rect x="130" y="88" width="12" height="7" rx="2"/>
+      <rect x="148" y="88" width="12" height="7" rx="2" fill="#FF6B00" opacity="0.9"/>
+      <rect x="166" y="88" width="12" height="7" rx="2" fill="#FF6B00" opacity="0.9"/>
+      <rect x="184" y="88" width="12" height="7" rx="2"/><rect x="202" y="88" width="12" height="7" rx="2"/>
+    </g>
+    <!-- Floating 3D Isometric Cinema Ticket -->
+    <g class="anim-float">
+      <ellipse cx="144" cy="84" rx="54" ry="8" fill="#020617" opacity="0.72"/>
+      <!-- Ticket Extruded Edge -->
+      <polygon points="88,62 184,42 200,66 104,86" fill="url(#ticket-side)"/>
+      <!-- Ticket Main Isometric Face -->
+      <polygon points="88,56 184,36 200,60 104,80" fill="url(#ticket-top)" stroke="#FFF7ED" stroke-opacity="0.65" stroke-width="1"/>
+      <!-- Ticket Tear Line & Code -->
+      <line x1="158" y1="42" x2="173" y2="65" stroke="#431407" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+      <text x="114" y="65" transform="rotate(-11.8 114 65)" class="font-mono" font-size="9.5" font-weight="800" fill="#FFF7ED">SEAT A-07</text>
+    </g>
+  </g>
+  <rect x="14" y="14" width="260" height="106" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.1"/>
+
+  <!-- Card Metadata -->
+  <text x="20" y="148" class="font-display" font-size="18" font-weight="700" fill="#F8FAFC">Ticketez</text>
+  <rect x="196" y="132" width="72" height="20" rx="6" fill="#FF6B00" fill-opacity="0.16" stroke="#FB923C" stroke-opacity="0.4"/>
+  <text x="232" y="145.5" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="#FDBA74">FULL-STACK</text>
+
+  <text x="20" y="172" class="font-body" font-size="12.2" fill="#CBD5E1">Movie ticket booking system with auth,</text>
+  <text x="20" y="189" class="font-body" font-size="12.2" fill="#94A3B8">CRUD operations &amp; clean architecture.</text>
+
+  <!-- Tech Pills -->
+  <g transform="translate(20, 203)" class="font-mono" font-size="10" font-weight="600">
+    <rect x="0" y="0" width="66" height="22" rx="6" fill="#172033" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="33" y="14.5" text-anchor="middle" fill="#E2E8F0">Angular</text>
+    <rect x="72" y="0" width="90" height="22" rx="6" fill="#172033" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="117" y="14.5" text-anchor="middle" fill="#E2E8F0">Spring Boot</text>
+    <rect x="168" y="0" width="56" height="22" rx="6" fill="#172033" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="196" y="14.5" text-anchor="middle" fill="#E2E8F0">MySQL</text>
+  </g>
+
+  <!-- 3D Pill CTA Button -->
+  <g transform="translate(20, 236)">
+    <rect x="0" y="3" width="248" height="28" rx="9" fill="#7C2D12"/>
+    <rect x="0" y="0" width="248" height="28" rx="9" fill="#FF6B00" fill-opacity="0.92"/>
+    <text x="124" y="18" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="#FFFFFF">View Repository  →</text>
+  </g>
+</svg>

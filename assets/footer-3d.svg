@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 132" width="900" height="132" role="img" aria-labelledby="f-title f-desc">
+  <title id="f-title">Nguyễn Hoàng Dinh — Spatial Footer</title>
+  <desc id="f-desc">Crafted with passion and precision. Open to freelance projects and high-impact engineering collaborations.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="wave1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#FF6B00" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+    <clipPath id="foot-clip">
+      <rect x="8" y="4" width="884" height="118" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .font-display { font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .font-body { font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace; }
+  </style>
+
+  <!-- 3D Extruded Bottom Ledge -->
+  <rect x="8" y="10" width="884" height="118" rx="18" fill="#020617" opacity="0.88"/>
+  <g clip-path="url(#foot-clip)">
+    <rect x="8" y="4" width="884" height="118" rx="18" fill="url(#bg)"/>
+    <!-- Layered 3D Aurora Horizon Waves -->
+    <path d="M8,100 C180,76 340,118 520,94 C680,74 780,108 892,90 L892,122 L8,122 Z" fill="url(#wave1)"/>
+    <path d="M8,108 C210,92 370,124 560,102 C720,86 800,116 892,100 L892,122 L8,122 Z" fill="url(#wave2)"/>
+    <!-- Crisp Wireframe Ridge Line -->
+    <path d="M8,100 C180,76 340,118 520,94 C680,74 780,108 892,90" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+
+    <text x="450" y="42" text-anchor="middle" class="font-display" font-size="16" font-weight="700" fill="#F8FAFC" letter-spacing="0.2">
+      Crafted with passion and precision
+    </text>
+    <text x="450" y="65" text-anchor="middle" class="font-body" font-size="13" fill="#CBD5E1">
+      Open to freelance projects &amp; high-impact collaboration opportunities
+    </text>
+    <text x="450" y="92" text-anchor="middle" class="font-mono" font-size="10.8" font-weight="700" fill="#E2E8F0" letter-spacing="1.3">
+      NGUYỄN HOÀNG DINH  ·  FULL-STACK PRODUCT ENGINEER  ·  VIETNAM
+    </text>
+  </g>
+  <rect x="8" y="4" width="884" height="118" rx="18" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
+</svg>
