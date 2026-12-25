@@ -1,128 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img" aria-labelledby="hero-title hero-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 344" width="900" height="344" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">Nguyễn Hoàng Dinh — Web Developer and Digital Product Engineer</title>
-  <desc id="hero-desc">3D spatial obsidian glass hero banner featuring Nguyễn Hoàng Dinh, Full-Stack Web Developer from Vietnam, with a floating isometric multi-layer architecture stack.</desc>
+  <desc id="hero-desc">Deep OLED obsidian 3D spatial hero banner with levitating isometric multi-layer architecture, streaming data energy packets, and sweeping glass specular reflections.</desc>
   <defs>
-    <!-- Canvas & Glass Surfaces -->
+    <!-- Ultra-Deep OLED Obsidian Surfaces -->
     <linearGradient id="bg-stage" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090D16"/>
-      <stop offset="52%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#0B1120"/>
+      <stop offset="0%" stop-color="#030508"/>
+      <stop offset="50%" stop-color="#070A11"/>
+      <stop offset="100%" stop-color="#04060B"/>
     </linearGradient>
     <linearGradient id="frame-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
-      <stop offset="40%" stop-color="#38BDF8" stop-opacity="0.16"/>
-      <stop offset="75%" stop-color="#FF6B00" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="72%" stop-color="#FF6B00" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
     </linearGradient>
     <linearGradient id="top-specular" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#FFFFFF" stop-opacity="0.35"/>
-      <stop offset="70%" stop-color="#FB923C" stop-opacity="0.35"/>
+      <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.4"/>
+      <stop offset="68%" stop-color="#FF6B00" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glass-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="title-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="65%" stop-color="#F1F5F9"/>
-      <stop offset="100%" stop-color="#CBD5E1"/>
+      <stop offset="68%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
     </linearGradient>
     <linearGradient id="accent-bar" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#FF6B00"/>
       <stop offset="100%" stop-color="#06B6D4"/>
     </linearGradient>
     <linearGradient id="chip-bg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.96"/>
+      <stop offset="0%" stop-color="#121722"/>
+      <stop offset="100%" stop-color="#080B12"/>
     </linearGradient>
 
-    <!-- Ambient Aurora Orbs -->
+    <!-- Ambient Deep Aurora Orbs -->
     <radialGradient id="orb-orange" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#FF6B00" stop-opacity="0.09"/>
+      <stop offset="52%" stop-color="#FF6B00" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#FF6B00" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="orb-cyan" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>
-      <stop offset="55%" stop-color="#06B6D4" stop-opacity="0.08"/>
+      <stop offset="55%" stop-color="#06B6D4" stop-opacity="0.07"/>
       <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="orb-violet" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/>
-      <stop offset="60%" stop-color="#8B5CF6" stop-opacity="0.05"/>
+      <stop offset="55%" stop-color="#8B5CF6" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- 3D Isometric Slabs Gradients -->
+    <!-- 3D Isometric Slabs (Dark Glass + Luminous Edges) -->
     <!-- Slab 1: Backend Cyan -->
     <linearGradient id="slab1-top" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#164E63" stop-opacity="0.88"/>
-      <stop offset="50%" stop-color="#0F172A" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#0E7490" stop-opacity="0.72"/>
+      <stop offset="0%" stop-color="#0E3A4D" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#070C15" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0C4A6E" stop-opacity="0.82"/>
     </linearGradient>
     <linearGradient id="slab1-left" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0E7490"/>
+      <stop offset="0%" stop-color="#06B6D4"/>
       <stop offset="100%" stop-color="#083344"/>
     </linearGradient>
     <linearGradient id="slab1-right" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#082F49"/>
-      <stop offset="100%" stop-color="#041524"/>
+      <stop offset="0%" stop-color="#0C4A6E"/>
+      <stop offset="100%" stop-color="#020B14"/>
     </linearGradient>
 
     <!-- Slab 2: Architecture Violet -->
     <linearGradient id="slab2-top" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4C1D95" stop-opacity="0.72"/>
-      <stop offset="50%" stop-color="#1E1B4B" stop-opacity="0.76"/>
-      <stop offset="100%" stop-color="#312E81" stop-opacity="0.64"/>
+      <stop offset="0%" stop-color="#3B0764" stop-opacity="0.78"/>
+      <stop offset="50%" stop-color="#0D0A1E" stop-opacity="0.84"/>
+      <stop offset="100%" stop-color="#312E81" stop-opacity="0.72"/>
     </linearGradient>
     <linearGradient id="slab2-left" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.88"/>
-      <stop offset="100%" stop-color="#312E81" stop-opacity="0.9"/>
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#312E81"/>
     </linearGradient>
     <linearGradient id="slab2-right" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#3730A3" stop-opacity="0.88"/>
-      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.92"/>
+      <stop offset="0%" stop-color="#4C1D95"/>
+      <stop offset="100%" stop-color="#0F0A24"/>
     </linearGradient>
 
     <!-- Slab 3: Frontend Orange Glass -->
     <linearGradient id="slab3-top" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#431407" stop-opacity="0.78"/>
-      <stop offset="45%" stop-color="#1E293B" stop-opacity="0.82"/>
-      <stop offset="100%" stop-color="#7C2D12" stop-opacity="0.68"/>
+      <stop offset="0%" stop-color="#431407" stop-opacity="0.84"/>
+      <stop offset="48%" stop-color="#0E1118" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#7C2D12" stop-opacity="0.74"/>
     </linearGradient>
     <linearGradient id="slab3-left" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FB923C"/>
-      <stop offset="100%" stop-color="#C2410C"/>
+      <stop offset="0%" stop-color="#FF7A1A"/>
+      <stop offset="100%" stop-color="#9A3412"/>
     </linearGradient>
     <linearGradient id="slab3-right" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#9A3412"/>
-      <stop offset="100%" stop-color="#431407"/>
+      <stop offset="100%" stop-color="#270B03"/>
     </linearGradient>
 
-    <!-- Floating Core Cube -->
+    <!-- Floating Core Prism Cube -->
     <linearGradient id="cube-top" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FED7AA"/>
-      <stop offset="100%" stop-color="#FF6B00"/>
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="55%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#EA580C"/>
     </linearGradient>
     <linearGradient id="cube-left" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="0%" stop-color="#FF6B00"/>
       <stop offset="100%" stop-color="#9A3412"/>
     </linearGradient>
     <linearGradient id="cube-right" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#7C2D12"/>
-      <stop offset="100%" stop-color="#431407"/>
+      <stop offset="100%" stop-color="#2B0B03"/>
     </linearGradient>
 
-    <!-- Filters & Clips -->
     <clipPath id="stage-clip">
-      <rect x="8" y="6" width="884" height="322" rx="22"/>
+      <rect x="6" y="4" width="888" height="328" rx="22"/>
     </clipPath>
     <filter id="soft-blur" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="12"/>
     </filter>
-    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="120%">
-      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#020617" flood-opacity="0.65"/>
-    </filter>
-    <filter id="glow-orange" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="5" result="b"/>
+    <filter id="glow-bright" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5.5" result="b"/>
       <feMerge>
         <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
@@ -131,210 +135,265 @@
   </defs>
 
   <style>
-    .font-display { font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    .font-body { font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    .font-mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace; }
+    .font-ui { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .font-code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
 
-    @keyframes floatSlow {
+    @keyframes levitateBase {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-5px); }
     }
-    @keyframes floatCube {
+    @keyframes levitateMid {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
     }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+    @keyframes levitateTop {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+    @keyframes levitateCube {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-18px); }
+    }
+    @keyframes shadowBreathe {
+      0%, 100% { opacity: 0.82; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.9; }
+      50% { transform: translate(-18px, 12px) scale(1.08); opacity: 1; }
+    }
+    @keyframes sweepGlass {
+      0% { transform: translateX(-520px) skewX(-22deg); }
+      38%, 100% { transform: translateX(1280px) skewX(-22deg); }
+    }
+    @keyframes radarPing {
+      0% { r: 3.5; opacity: 0.9; }
+      70%, 100% { r: 10.5; opacity: 0; }
+    }
+    @keyframes laserDash {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
     }
 
-    .anim-mid { animation: floatSlow 6.5s ease-in-out infinite; }
-    .anim-top { animation: floatSlow 6.5s ease-in-out 0.9s infinite; }
-    .anim-cube { animation: floatCube 5.5s ease-in-out 0.3s infinite; }
-    .anim-dot { animation: pulseDot 2.4s ease-in-out infinite; }
+    .anim-base { animation: levitateBase 4.8s ease-in-out infinite; }
+    .anim-mid { animation: levitateMid 4.8s ease-in-out 0.35s infinite; }
+    .anim-top { animation: levitateTop 4.8s ease-in-out 0.7s infinite; }
+    .anim-cube { animation: levitateCube 4.2s ease-in-out 0.2s infinite; }
+    .anim-shadow { transform-origin: 708px 288px; animation: shadowBreathe 4.8s ease-in-out infinite; }
+    .anim-aurora { animation: auroraDrift 7s ease-in-out infinite; }
+    .anim-sheen { animation: sweepGlass 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .anim-laser { animation: laserDash 1.4s linear infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .anim-mid, .anim-top, .anim-cube, .anim-dot { animation: none !important; }
+      .anim-base, .anim-mid, .anim-top, .anim-cube, .anim-shadow, .anim-aurora, .anim-sheen, .anim-laser {
+        animation: none !important;
+      }
     }
   </style>
 
-  <!-- 3D Extruded Outer Base Shadow Ledge -->
-  <rect x="8" y="13" width="884" height="321" rx="22" fill="#020617" opacity="0.88"/>
-  <rect x="8" y="10" width="884" height="322" rx="22" fill="#1E293B" opacity="0.5"/>
+  <!-- Pure OLED 3D Extruded Bottom Ledge -->
+  <rect x="6" y="12" width="888" height="328" rx="22" fill="#000000" opacity="0.95"/>
+  <rect x="6" y="8" width="888" height="328" rx="22" fill="#161C28" opacity="0.6"/>
 
-  <!-- Main Spatial Stage -->
+  <!-- Main Deep Spatial Stage -->
   <g clip-path="url(#stage-clip)">
-    <rect x="8" y="6" width="884" height="322" rx="22" fill="url(#bg-stage)"/>
+    <rect x="6" y="4" width="888" height="328" rx="22" fill="url(#bg-stage)"/>
 
-    <!-- Ambient Aurora Mesh -->
-    <circle cx="715" cy="145" r="210" fill="url(#orb-orange)"/>
-    <circle cx="755" cy="255" r="180" fill="url(#orb-cyan)"/>
-    <circle cx="145" cy="70" r="170" fill="url(#orb-violet)"/>
-
-    <!-- Perspective 3D Grid Floor (Z0) -->
-    <g stroke="#38BDF8" stroke-opacity="0.09" stroke-width="1">
-      <!-- Horizontal receding lines -->
-      <line x1="8" y1="226" x2="892" y2="226"/>
-      <line x1="8" y1="248" x2="892" y2="248"/>
-      <line x1="8" y1="276" x2="892" y2="276"/>
-      <line x1="8" y1="310" x2="892" y2="310"/>
-      <!-- Vanishing perspective rays toward (705, 130) -->
-      <line x1="50" y1="330" x2="430" y2="226"/>
-      <line x1="190" y1="330" x2="495" y2="226"/>
-      <line x1="330" y1="330" x2="560" y2="226"/>
-      <line x1="470" y1="330" x2="625" y2="226"/>
-      <line x1="610" y1="330" x2="690" y2="226"/>
-      <line x1="750" y1="330" x2="755" y2="226"/>
-      <line x1="885" y1="330" x2="820" y2="226"/>
+    <!-- Breathing Aurora Mesh -->
+    <g class="anim-aurora">
+      <circle cx="712" cy="140" r="215" fill="url(#orb-orange)"/>
+      <circle cx="755" cy="255" r="185" fill="url(#orb-cyan)"/>
+      <circle cx="150" cy="65" r="175" fill="url(#orb-violet)"/>
     </g>
 
-    <!-- Subtle Top Specular Glass Reflection -->
-    <rect x="70" y="6" width="760" height="2" fill="url(#top-specular)"/>
+    <!-- 3D Perspective Grid Floor (Z0) -->
+    <g stroke="#38BDF8" stroke-opacity="0.1" stroke-width="1">
+      <line x1="6" y1="228" x2="894" y2="228"/>
+      <line x1="6" y1="250" x2="894" y2="250"/>
+      <line x1="6" y1="278" x2="894" y2="278"/>
+      <line x1="6" y1="312" x2="894" y2="312"/>
+      <line x1="48" y1="334" x2="430" y2="228"/>
+      <line x1="188" y1="334" x2="495" y2="228"/>
+      <line x1="328" y1="334" x2="560" y2="228"/>
+      <line x1="468" y1="334" x2="625" y2="228"/>
+      <line x1="608" y1="334" x2="690" y2="228"/>
+      <line x1="748" y1="334" x2="755" y2="228"/>
+      <line x1="886" y1="334" x2="820" y2="228"/>
+    </g>
 
-    <!-- LEFT CONTENT COLUMN (Z2) -->
-    <!-- Status Glass Pill -->
+    <!-- Animated Horizon Scan Line on 3D Floor -->
+    <line x1="6" y1="228" x2="894" y2="228" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.35">
+      <animate attributeName="y1" values="228;330;228" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="228;330;228" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.05;0.38;0.05" dur="6s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- Sweeping VisionOS Specular Glass Beam -->
+    <rect x="0" y="0" width="240" height="340" fill="url(#glass-sheen)" class="anim-sheen"/>
+    <rect x="64" y="4" width="772" height="2" fill="url(#top-specular)"/>
+
+    <!-- LEFT CONTENT COLUMN -->
+    <!-- Live Status Obsidian Pill with Expanding Radar Ring -->
     <g transform="translate(46, 36)">
-      <rect x="0" y="2" width="234" height="30" rx="15" fill="#020617" opacity="0.65"/>
-      <rect x="0" y="0" width="234" height="30" rx="15" fill="#111827" fill-opacity="0.88" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
-      <circle cx="18" cy="15" r="7" fill="#10B981" fill-opacity="0.22" class="anim-dot"/>
+      <rect x="0" y="3" width="224" height="30" rx="15" fill="#000000" opacity="0.85"/>
+      <rect x="0" y="0" width="224" height="30" rx="15" fill="#0B0F18" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <circle cx="18" cy="15" r="3.5" fill="none" stroke="#34D399" stroke-width="1.5">
+        <animate attributeName="r" values="3.5;10;10" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.9;0;0" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
       <circle cx="18" cy="15" r="3.6" fill="#34D399"/>
-      <text x="33" y="19" class="font-mono" font-size="11.2" font-weight="600" fill="#E2E8F0" letter-spacing="0.9">OPEN TO WORK · VIETNAM</text>
+      <text x="33" y="19" class="font-ui" font-size="11" font-weight="700" fill="#E2E8F0" letter-spacing="1.1">OPEN TO WORK · VIETNAM</text>
     </g>
 
     <!-- 3D Extruded Display Headline -->
     <g>
-      <text x="46" y="123" class="font-display" font-size="42" font-weight="800" fill="#020617" opacity="0.85" letter-spacing="-0.8">Nguyễn Hoàng Dinh</text>
-      <text x="46" y="120.5" class="font-display" font-size="42" font-weight="800" fill="#475569" opacity="0.55" letter-spacing="-0.8">Nguyễn Hoàng Dinh</text>
-      <text x="46" y="118" class="font-display" font-size="42" font-weight="800" fill="url(#title-grad)" letter-spacing="-0.8">Nguyễn Hoàng Dinh</text>
+      <text x="46" y="123" class="font-ui" font-size="43" font-weight="800" fill="#000000" opacity="0.92" letter-spacing="-0.8">Nguyễn Hoàng Dinh</text>
+      <text x="46" y="120.5" class="font-ui" font-size="43" font-weight="800" fill="#334155" opacity="0.6" letter-spacing="-0.8">Nguyễn Hoàng Dinh</text>
+      <text x="46" y="118" class="font-ui" font-size="43" font-weight="800" fill="url(#title-grad)" letter-spacing="-0.8">Nguyễn Hoàng Dinh</text>
     </g>
 
-    <!-- Role Subheading with Luminous Vertical Bar -->
+    <!-- Role Subheading -->
     <rect x="46" y="139" width="3.5" height="20" rx="1.75" fill="url(#accent-bar)"/>
-    <text x="59" y="154" class="font-mono" font-size="14.5" font-weight="600" letter-spacing="0.2">
-      <tspan fill="#FB923C">Web Developer</tspan>
-      <tspan fill="#64748B">  /  </tspan>
+    <text x="59" y="154" class="font-ui" font-size="15.5" font-weight="700" letter-spacing="0.1">
+      <tspan fill="#FF7A1A">Web Developer</tspan>
+      <tspan fill="#475569">  /  </tspan>
       <tspan fill="#38BDF8">Digital Product Engineer</tspan>
     </text>
 
     <!-- Value Statement -->
-    <text x="46" y="192" class="font-body" font-size="14" fill="#CBD5E1">
+    <text x="46" y="192" class="font-ui" font-size="14.2" fill="#E2E8F0">
       Turning ideas into finished, scalable full-stack web products
     </text>
-    <text x="46" y="213" class="font-body" font-size="14" fill="#94A3B8">
+    <text x="46" y="214" class="font-ui" font-size="14.2" fill="#94A3B8">
       with TypeScript, Java Spring Boot, Angular &amp; React.
     </text>
 
-    <!-- 3D Beveled Capability Chips (Z2) -->
-    <g transform="translate(46, 246)">
-      <!-- Chip 1: Full-Stack -->
-      <rect x="0" y="4" width="134" height="38" rx="11" fill="#020617" opacity="0.85"/>
-      <rect x="0" y="0" width="134" height="38" rx="11" fill="url(#chip-bg)" stroke="#FF6B00" stroke-opacity="0.38" stroke-width="1"/>
-      <path d="M18 14 L13 19 L18 24 M26 14 L31 19 L26 24 M23 13 L21 25" fill="none" stroke="#FB923C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="41" y="23.5" class="font-mono" font-size="12" font-weight="600" fill="#F8FAFC">Full-Stack</text>
+    <!-- 3D Beveled Capability Chips -->
+    <g transform="translate(46, 248)">
+      <!-- Chip 1 -->
+      <rect x="0" y="4" width="132" height="38" rx="11" fill="#000000" opacity="0.95"/>
+      <rect x="0" y="0" width="132" height="38" rx="11" fill="url(#chip-bg)" stroke="#FF6B00" stroke-opacity="0.45" stroke-width="1"/>
+      <line x1="14" y1="1" x2="118" y2="1" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+      <path d="M18 14 L13 19 L18 24 M26 14 L31 19 L26 24 M23 13 L21 25" fill="none" stroke="#FF7A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="41" y="23.5" class="font-ui" font-size="12.5" font-weight="700" fill="#F8FAFC">Full-Stack</text>
 
-      <!-- Chip 2: API Design -->
-      <g transform="translate(146, 0)">
-        <rect x="0" y="4" width="144" height="38" rx="11" fill="#020617" opacity="0.85"/>
-        <rect x="0" y="0" width="144" height="38" rx="11" fill="url(#chip-bg)" stroke="#06B6D4" stroke-opacity="0.38" stroke-width="1"/>
+      <!-- Chip 2 -->
+      <g transform="translate(144, 0)">
+        <rect x="0" y="4" width="142" height="38" rx="11" fill="#000000" opacity="0.95"/>
+        <rect x="0" y="0" width="142" height="38" rx="11" fill="url(#chip-bg)" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="1"/>
+        <line x1="14" y1="1" x2="128" y2="1" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
         <polygon points="22,12 29,15.5 22,19 15,15.5" fill="none" stroke="#38BDF8" stroke-width="1.7" stroke-linejoin="round"/>
         <polyline points="15,20 22,23.5 29,20" fill="none" stroke="#38BDF8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
         <polyline points="15,24 22,27.5 29,24" fill="none" stroke="#38BDF8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="41" y="23.5" class="font-mono" font-size="12" font-weight="600" fill="#F8FAFC">API Systems</text>
+        <text x="41" y="23.5" class="font-ui" font-size="12.5" font-weight="700" fill="#F8FAFC">API Systems</text>
       </g>
 
-      <!-- Chip 3: Always Building -->
-      <g transform="translate(302, 0)">
-        <rect x="0" y="4" width="160" height="38" rx="11" fill="#020617" opacity="0.85"/>
-        <rect x="0" y="0" width="160" height="38" rx="11" fill="url(#chip-bg)" stroke="#8B5CF6" stroke-opacity="0.38" stroke-width="1"/>
+      <!-- Chip 3 -->
+      <g transform="translate(298, 0)">
+        <rect x="0" y="4" width="154" height="38" rx="11" fill="#000000" opacity="0.95"/>
+        <rect x="0" y="0" width="154" height="38" rx="11" fill="url(#chip-bg)" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1"/>
+        <line x1="14" y1="1" x2="140" y2="1" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
         <path d="M22 12 L22 26 M15 19 L29 19 M17.5 14.5 L26.5 23.5 M26.5 14.5 L17.5 23.5" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round"/>
-        <text x="40" y="23.5" class="font-mono" font-size="12" font-weight="600" fill="#F8FAFC">Always Building</text>
+        <text x="40" y="23.5" class="font-ui" font-size="12.5" font-weight="700" fill="#F8FAFC">Always Building</text>
       </g>
     </g>
 
     <!-- RIGHT 3D ISOMETRIC SPATIAL ARCHITECTURE STACK (cx=708) -->
     <g>
-      <!-- Ambient Ground Shadow & Caustic Glow -->
-      <ellipse cx="708" cy="288" rx="122" ry="26" fill="#020617" opacity="0.85" filter="url(#soft-blur)"/>
-      <ellipse cx="708" cy="283" rx="84" ry="16" fill="#06B6D4" opacity="0.16" filter="url(#soft-blur)"/>
-
-      <!-- Vertical Spatial Alignment Laser Guides -->
-      <g stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3 4">
-        <line x1="608" y1="126" x2="608" y2="230"/>
-        <line x1="808" y1="126" x2="808" y2="230"/>
-        <line x1="708" y1="68" x2="708" y2="266"/>
+      <!-- Synced Breathing 3D Ground Shadow & Caustic Glow -->
+      <g class="anim-shadow">
+        <ellipse cx="708" cy="292" rx="126" ry="26" fill="#000000" opacity="0.95" filter="url(#soft-blur)"/>
+        <ellipse cx="708" cy="286" rx="88" ry="16" fill="#06B6D4" opacity="0.24" filter="url(#soft-blur)"/>
       </g>
 
+      <!-- Animated Vertical Laser Energy Beams -->
+      <g stroke-width="1.2" stroke-dasharray="4 4" class="anim-laser">
+        <line x1="608" y1="115" x2="608" y2="232" stroke="#38BDF8" stroke-opacity="0.45"/>
+        <line x1="808" y1="115" x2="808" y2="232" stroke="#A78BFA" stroke-opacity="0.45"/>
+        <line x1="708" y1="62" x2="708" y2="268" stroke="#FF7A1A" stroke-opacity="0.55"/>
+      </g>
+
+      <!-- Streaming Glowing Data Packets (SMIL 60fps) -->
+      <circle cx="608" cy="230" r="3" fill="#38BDF8" filter="url(#glow-bright)">
+        <animate attributeName="cy" values="230;118;230" dur="3.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;1;0" dur="3.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="808" cy="118" r="3" fill="#A78BFA" filter="url(#glow-bright)">
+        <animate attributeName="cy" values="118;230;118" dur="3.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;1;0" dur="3.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="708" cy="250" r="3.4" fill="#FF7A1A" filter="url(#glow-bright)">
+        <animate attributeName="cy" values="250;78;250" dur="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.2;1;0.2" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+
       <!-- LAYER 1 (BASE): BACKEND & DATA ISOMETRIC SLAB -->
-      <g>
-        <!-- Left & Right Extruded Sides -->
-        <polygon points="604,230 708,269 708,284 604,245" fill="url(#slab1-left)"/>
-        <polygon points="708,269 812,230 812,245 708,284" fill="url(#slab1-right)"/>
-        <!-- Top Lit Face -->
-        <polygon points="708,191 812,230 708,269 604,230" fill="url(#slab1-top)" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
-        <!-- Isometric Circuit Pattern on Top Face -->
-        <g stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1">
-          <line x1="656" y1="210.5" x2="760" y2="249.5"/>
-          <line x1="656" y1="249.5" x2="760" y2="210.5"/>
-          <circle cx="708" cy="230" r="3" fill="#38BDF8"/>
+      <g class="anim-base">
+        <polygon points="604,232 708,271 708,286 604,247" fill="url(#slab1-left)"/>
+        <polygon points="708,271 812,232 812,247 708,286" fill="url(#slab1-right)"/>
+        <polygon points="708,193 812,232 708,271 604,232" fill="url(#slab1-top)" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.2"/>
+        <g stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1">
+          <line x1="656" y1="212.5" x2="760" y2="251.5"/>
+          <line x1="656" y1="251.5" x2="760" y2="212.5"/>
+          <circle cx="708" cy="232" r="3.2" fill="#38BDF8"/>
         </g>
-        <!-- Crisp Specular Front Ridge -->
-        <polyline points="604,230 708,269 812,230" fill="none" stroke="#BAE6FD" stroke-opacity="0.65" stroke-width="1.1"/>
+        <polyline points="604,232 708,271 812,232" fill="none" stroke="#BAE6FD" stroke-opacity="0.75" stroke-width="1.2"/>
       </g>
 
       <!-- LAYER 2 (MIDDLE): API & ARCHITECTURE GLASS SLAB -->
       <g class="anim-mid">
-        <polygon points="604,174 708,213 708,225 604,186" fill="url(#slab2-left)"/>
-        <polygon points="708,213 812,174 812,186 708,225" fill="url(#slab2-right)"/>
-        <polygon points="708,135 812,174 708,213 604,174" fill="url(#slab2-top)" stroke="#A78BFA" stroke-opacity="0.6" stroke-width="1.2"/>
-        <!-- Inner Isometric API Graph Nodes -->
-        <g stroke="#C4B5FD" stroke-opacity="0.55" stroke-width="1.2">
-          <line x1="668" y1="174" x2="708" y2="159"/>
-          <line x1="708" y1="159" x2="748" y2="174"/>
-          <line x1="708" y1="159" x2="708" y2="189"/>
-          <circle cx="668" cy="174" r="3.2" fill="#A78BFA"/>
-          <circle cx="748" cy="174" r="3.2" fill="#38BDF8"/>
-          <circle cx="708" cy="189" r="3.2" fill="#FB923C"/>
+        <polygon points="604,176 708,215 708,227 604,188" fill="url(#slab2-left)"/>
+        <polygon points="708,215 812,176 812,188 708,227" fill="url(#slab2-right)"/>
+        <polygon points="708,137 812,176 708,215 604,176" fill="url(#slab2-top)" stroke="#A78BFA" stroke-opacity="0.68" stroke-width="1.2"/>
+        <g stroke="#C4B5FD" stroke-opacity="0.6" stroke-width="1.2">
+          <line x1="668" y1="176" x2="708" y2="161"/>
+          <line x1="708" y1="161" x2="748" y2="176"/>
+          <line x1="708" y1="161" x2="708" y2="191"/>
+          <circle cx="668" cy="176" r="3.4" fill="#A78BFA"/>
+          <circle cx="748" cy="176" r="3.4" fill="#38BDF8"/>
+          <circle cx="708" cy="191" r="3.4" fill="#FF7A1A"/>
         </g>
-        <polyline points="604,174 708,213 812,174" fill="none" stroke="#DDD6FE" stroke-opacity="0.7" stroke-width="1.1"/>
+        <polyline points="604,176 708,215 812,176" fill="none" stroke="#DDD6FE" stroke-opacity="0.8" stroke-width="1.2"/>
       </g>
 
       <!-- LAYER 3 (TOP): FRONTEND PRODUCT UI GLASS SLAB -->
       <g class="anim-top">
-        <polygon points="604,118 708,157 708,169 604,130" fill="url(#slab3-left)"/>
-        <polygon points="708,157 812,118 812,130 708,169" fill="url(#slab3-right)"/>
-        <polygon points="708,79 812,118 708,157 604,118" fill="url(#slab3-top)" stroke="#FB923C" stroke-opacity="0.75" stroke-width="1.3"/>
-        <!-- Isometric Projected UI Wireframe Bars -->
-        <polygon points="708,94 762,114 708,134 654,114" fill="#FFFFFF" fill-opacity="0.08" stroke="#FDBA74" stroke-opacity="0.5" stroke-width="0.9"/>
-        <line x1="674" y1="114" x2="708" y2="127" stroke="#FB923C" stroke-width="3" stroke-linecap="round"/>
-        <line x1="690" y1="108" x2="728" y2="122" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
-        <polyline points="604,118 708,157 812,118" fill="none" stroke="#FED7AA" stroke-opacity="0.8" stroke-width="1.2"/>
+        <polygon points="604,120 708,159 708,171 604,132" fill="url(#slab3-left)"/>
+        <polygon points="708,159 812,120 812,132 708,171" fill="url(#slab3-right)"/>
+        <polygon points="708,81 812,120 708,159 604,120" fill="url(#slab3-top)" stroke="#FF7A1A" stroke-opacity="0.82" stroke-width="1.3"/>
+        <polygon points="708,96 762,116 708,136 654,116" fill="#FFFFFF" fill-opacity="0.09" stroke="#FDBA74" stroke-opacity="0.55" stroke-width="0.9"/>
+        <line x1="674" y1="116" x2="708" y2="129" stroke="#FF7A1A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="690" y1="110" x2="728" y2="124" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+        <polyline points="604,120 708,159 812,120" fill="none" stroke="#FED7AA" stroke-opacity="0.88" stroke-width="1.2"/>
       </g>
 
       <!-- Z3 FLOATING ISOMETRIC CORE PRISM CUBE -->
-      <g class="anim-cube" filter="url(#glow-orange)">
-        <polygon points="708,38 734,51 708,64 682,51" fill="url(#cube-top)"/>
-        <polygon points="682,51 708,64 708,91 682,78" fill="url(#cube-left)"/>
-        <polygon points="708,64 734,51 734,78 708,91" fill="url(#cube-right)"/>
-        <!-- Specular Cube Edges -->
-        <polyline points="682,51 708,64 734,51" fill="none" stroke="#FFF7ED" stroke-width="1.2" stroke-opacity="0.9"/>
-        <line x1="708" y1="64" x2="708" y2="91" stroke="#FED7AA" stroke-width="1" stroke-opacity="0.6"/>
+      <g class="anim-cube" filter="url(#glow-bright)">
+        <polygon points="708,42 735,55.5 708,69 681,55.5" fill="url(#cube-top)"/>
+        <polygon points="681,55.5 708,69 708,96 681,82.5" fill="url(#cube-left)"/>
+        <polygon points="708,69 735,55.5 735,82.5 708,96" fill="url(#cube-right)"/>
+        <polyline points="681,55.5 708,69 735,55.5" fill="none" stroke="#FFF7ED" stroke-width="1.3" stroke-opacity="0.95"/>
+        <line x1="708" y1="69" x2="708" y2="96" stroke="#FED7AA" stroke-width="1" stroke-opacity="0.7"/>
       </g>
 
-      <!-- Floating Spatial Callout Tags (Crisp Monospace HUD) -->
-      <g class="font-mono" font-size="10" font-weight="600">
-        <!-- UI Tag -->
-        <rect x="790" y="76" width="76" height="22" rx="6" fill="#0F172A" fill-opacity="0.9" stroke="#FB923C" stroke-opacity="0.5"/>
-        <text x="828" y="90.5" text-anchor="middle" fill="#FDBA74">UI / 3D</text>
-        <!-- API Tag -->
-        <rect x="546" y="156" width="62" height="22" rx="6" fill="#0F172A" fill-opacity="0.9" stroke="#8B5CF6" stroke-opacity="0.5"/>
-        <text x="577" y="170.5" text-anchor="middle" fill="#C4B5FD">API</text>
-        <!-- Core Tag -->
-        <rect x="786" y="250" width="80" height="22" rx="6" fill="#0F172A" fill-opacity="0.9" stroke="#06B6D4" stroke-opacity="0.5"/>
-        <text x="826" y="264.5" text-anchor="middle" fill="#67E8F9">CORE DB</text>
+      <!-- Floating Spatial Callout HUD Tags -->
+      <g class="font-ui" font-size="10.2" font-weight="700" letter-spacing="0.6">
+        <g class="anim-top">
+          <rect x="794" y="76" width="74" height="22" rx="6" fill="#06080F" stroke="#FF7A1A" stroke-opacity="0.6"/>
+          <text x="831" y="90.5" text-anchor="middle" fill="#FDBA74">UI / 3D</text>
+        </g>
+        <g class="anim-mid">
+          <rect x="544" y="156" width="58" height="22" rx="6" fill="#06080F" stroke="#8B5CF6" stroke-opacity="0.6"/>
+          <text x="573" y="170.5" text-anchor="middle" fill="#C4B5FD">API</text>
+        </g>
+        <g class="anim-base">
+          <rect x="788" y="252" width="80" height="22" rx="6" fill="#06080F" stroke="#06B6D4" stroke-opacity="0.6"/>
+          <text x="828" y="266.5" text-anchor="middle" fill="#67E8F9">CORE DB</text>
+        </g>
       </g>
     </g>
   </g>
 
   <!-- Crisp Outer Glass Border -->
-  <rect x="8" y="6" width="884" height="322" rx="22" fill="none" stroke="url(#frame-stroke)" stroke-width="1.2"/>
+  <rect x="6" y="4" width="888" height="328" rx="22" fill="none" stroke="url(#frame-stroke)" stroke-width="1.2"/>
 </svg>

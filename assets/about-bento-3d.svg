@@ -1,179 +1,208 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 314" width="900" height="314" role="img" aria-labelledby="about-title about-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 318" width="900" height="318" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-labelledby="about-title about-desc">
   <title id="about-title">About Nguyễn Hoàng Dinh — Engineering Profile Bento Grid</title>
-  <desc id="about-desc">3D Bento grid displaying Nguyễn Hoàng Dinh's engineering focus, core stack, interactive code preview, Vietnam location, and Open to Work status.</desc>
+  <desc id="about-desc">Deep OLED obsidian 3D Bento grid displaying Nguyễn Hoàng Dinh's core engineering focus, animated terminal configuration, location, and live work availability.</desc>
   <defs>
     <linearGradient id="card-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0B1120"/>
+      <stop offset="0%" stop-color="#0A0E17"/>
+      <stop offset="100%" stop-color="#05070C"/>
     </linearGradient>
     <linearGradient id="term-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1424"/>
-      <stop offset="100%" stop-color="#090D16"/>
+      <stop offset="0%" stop-color="#070A12"/>
+      <stop offset="100%" stop-color="#030508"/>
     </linearGradient>
     <linearGradient id="glass-rim" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20"/>
       <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.18"/>
     </linearGradient>
     <linearGradient id="header-rule" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.8"/>
-      <stop offset="40%" stop-color="#06B6D4" stop-opacity="0.4"/>
+      <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#06B6D4" stop-opacity="0.45"/>
       <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="term-glow" cx="85%" cy="15%" r="65%">
-      <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.18"/>
-      <stop offset="60%" stop-color="#06B6D4" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    <radialGradient id="term-glow" cx="85%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#06B6D4" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#030508" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="scan-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FF6B00" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="card-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip-main">
+      <rect x="6" y="46" width="534" height="258" rx="18"/>
+    </clipPath>
     <clipPath id="clip-term">
-      <rect x="554" y="44" width="338" height="162" rx="18"/>
+      <rect x="554" y="46" width="340" height="164" rx="18"/>
     </clipPath>
   </defs>
 
   <style>
-    .font-display { font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    .font-body { font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    .font-mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace; }
+    .font-ui { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .font-code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
 
     @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
+      0%, 48% { opacity: 1; }
+      52%, 100% { opacity: 0; }
     }
-    .cursor-blink { animation: blink 1.15s steps(1, end) infinite; }
+    @keyframes sheenGlide {
+      0% { transform: translateX(-260px) skewX(-20deg); }
+      35%, 100% { transform: translateX(760px) skewX(-20deg); }
+    }
+    .cursor-blink { animation: blink 1.1s steps(1, end) infinite; }
+    .anim-sheen { animation: sheenGlide 8.5s ease-in-out 1.2s infinite; }
+
     @media (prefers-reduced-motion: reduce) {
-      .cursor-blink { animation: none !important; opacity: 1; }
+      .cursor-blink, .anim-sheen { animation: none !important; opacity: 1; }
     }
   </style>
 
-  <!-- SECTION EYEBROW HEADER (Dual-Theme Obsidian 3D Capsule) -->
-  <g transform="translate(8, 4)">
-    <rect x="0" y="3" width="278" height="30" rx="10" fill="#020617" opacity="0.85"/>
-    <rect x="0" y="0" width="278" height="30" rx="10" fill="#0F172A" stroke="#FF6B00" stroke-opacity="0.38" stroke-width="1"/>
-    <rect x="6" y="4" width="22" height="22" rx="6" fill="#172033" stroke="#FF6B00" stroke-opacity="0.45"/>
-    <path d="M13 12.5 L16 15 L13 17.5 M18 17.5 L21.5 17.5" fill="none" stroke="#FB923C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="38" y="19.5" class="font-mono" font-size="11.5" font-weight="700" fill="#FB923C" letter-spacing="1.2">01 //</text>
-    <text x="88" y="19.5" class="font-display" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="0.8">ENGINEERING PROFILE</text>
-    <rect x="290" y="14" width="594" height="2" rx="1" fill="url(#header-rule)"/>
+  <!-- SECTION EYEBROW HEADER (OLED Obsidian 3D Capsule) -->
+  <g transform="translate(6, 4)">
+    <rect x="0" y="3" width="276" height="30" rx="10" fill="#000000" opacity="0.92"/>
+    <rect x="0" y="0" width="276" height="30" rx="10" fill="#070A12" stroke="#FF6B00" stroke-opacity="0.45" stroke-width="1"/>
+    <rect x="6" y="4" width="22" height="22" rx="6" fill="#121722" stroke="#FF6B00" stroke-opacity="0.5"/>
+    <path d="M13 12.5 L16 15 L13 17.5 M18 17.5 L21.5 17.5" fill="none" stroke="#FF7A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="38" y="19.5" class="font-ui" font-size="11.5" font-weight="800" fill="#FF7A1A" letter-spacing="1.2">01 //</text>
+    <text x="86" y="19.5" class="font-ui" font-size="12.5" font-weight="700" fill="#F8FAFC" letter-spacing="1">ENGINEERING PROFILE</text>
+    <rect x="288" y="14" width="600" height="2" rx="1" fill="url(#header-rule)"/>
   </g>
 
-  <!-- BENTO CARD A (LEFT: MAIN PROFILE, 530x256) -->
+  <!-- BENTO CARD A (LEFT: MAIN PROFILE, 534x258) -->
   <g>
-    <!-- 3D Extruded Bottom Shadow Ledge -->
-    <rect x="8" y="50" width="530" height="256" rx="18" fill="#020617" opacity="0.85"/>
-    <rect x="8" y="44" width="530" height="256" rx="18" fill="url(#card-grad)" stroke="url(#glass-rim)" stroke-width="1.2"/>
-    <!-- Specular Top Highlight -->
-    <line x1="36" y1="45" x2="260" y2="45" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2"/>
+    <rect x="6" y="53" width="534" height="258" rx="18" fill="#000000" opacity="0.95"/>
+    <g clip-path="url(#clip-main)">
+      <rect x="6" y="46" width="534" height="258" rx="18" fill="url(#card-grad)"/>
+      <rect x="0" y="46" width="160" height="260" fill="url(#card-sheen)" class="anim-sheen"/>
+      <line x1="34" y1="47" x2="270" y2="47" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.2"/>
 
-    <text x="32" y="80" class="font-display" font-size="18.5" font-weight="700" fill="#F8FAFC">Web Developer &amp; Digital Product Engineer</text>
-    <text x="32" y="103" class="font-body" font-size="13" font-style="italic" fill="#94A3B8">Turning ideas into finished, unique and excellent products.</text>
-    <line x1="32" y1="119" x2="514" y2="119" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+      <text x="30" y="82" class="font-ui" font-size="19" font-weight="700" fill="#F8FAFC">Web Developer &amp; Digital Product Engineer</text>
+      <text x="30" y="105" class="font-ui" font-size="13.2" font-style="italic" fill="#94A3B8">Turning ideas into finished, unique and excellent products.</text>
+      <line x1="30" y1="121" x2="516" y2="121" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
 
-    <!-- Spec Row 1: Core Stack -->
-    <g transform="translate(32, 134)">
-      <rect x="0" y="0" width="26" height="26" rx="8" fill="#FF6B00" fill-opacity="0.14" stroke="#FF6B00" stroke-opacity="0.38"/>
-      <path d="M10.5 9.5 L7.5 13 L10.5 16.5 M15.5 9.5 L18.5 13 L15.5 16.5" fill="none" stroke="#FB923C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="38" y="17.5" class="font-body" font-size="13.2">
-        <tspan font-weight="700" fill="#F8FAFC">Core Stack:</tspan>
-        <tspan fill="#CBD5E1"> TypeScript, Java Spring Boot, Angular, React</tspan>
-      </text>
+      <!-- Row 1 -->
+      <g transform="translate(30, 136)">
+        <rect x="0" y="0" width="26" height="26" rx="8" fill="#FF6B00" fill-opacity="0.16" stroke="#FF6B00" stroke-opacity="0.45"/>
+        <path d="M10.5 9.5 L7.5 13 L10.5 16.5 M15.5 9.5 L18.5 13 L15.5 16.5" fill="none" stroke="#FF7A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="38" y="17.5" class="font-ui" font-size="13.5">
+          <tspan font-weight="700" fill="#F8FAFC">Core Stack:</tspan>
+          <tspan fill="#CBD5E1"> TypeScript, Java Spring Boot, Angular, React</tspan>
+        </text>
+      </g>
+
+      <!-- Row 2 -->
+      <g transform="translate(30, 174)">
+        <rect x="0" y="0" width="26" height="26" rx="8" fill="#06B6D4" fill-opacity="0.16" stroke="#06B6D4" stroke-opacity="0.45"/>
+        <circle cx="13" cy="13" r="6" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+        <circle cx="13" cy="13" r="2.2" fill="#38BDF8"/>
+        <text x="38" y="17.5" class="font-ui" font-size="13.5">
+          <tspan font-weight="700" fill="#F8FAFC">Focus Areas:</tspan>
+          <tspan fill="#CBD5E1"> Full-Stack Development &amp; Clean API Design</tspan>
+        </text>
+      </g>
+
+      <!-- Row 3 -->
+      <g transform="translate(30, 212)">
+        <rect x="0" y="0" width="26" height="26" rx="8" fill="#8B5CF6" fill-opacity="0.16" stroke="#8B5CF6" stroke-opacity="0.45"/>
+        <polygon points="13,7 19,10 13,13 7,10" fill="none" stroke="#A78BFA" stroke-width="1.5" stroke-linejoin="round"/>
+        <polyline points="7,13.5 13,16.5 19,13.5" fill="none" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="38" y="17.5" class="font-ui" font-size="13.5">
+          <tspan font-weight="700" fill="#F8FAFC">Building:</tspan>
+          <tspan fill="#CBD5E1"> Scalable, maintainable web applications</tspan>
+        </text>
+      </g>
+
+      <!-- Row 4 -->
+      <g transform="translate(30, 250)">
+        <rect x="0" y="0" width="26" height="26" rx="8" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.45"/>
+        <path d="M8.5 16.5 C6.8 16.5 6 15 6.8 13.7 C7.2 13 8 12.8 8.6 12.8 C9.2 10.3 11.4 8.8 13.8 9.2 C15.8 9.5 17.2 11 17.4 12.8 C18.8 13 19.6 14 19.4 15.2 C19.2 16 18.4 16.5 17.4 16.5 Z" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linejoin="round"/>
+        <text x="38" y="17.5" class="font-ui" font-size="13.5">
+          <tspan font-weight="700" fill="#F8FAFC">Exploring:</tspan>
+          <tspan fill="#CBD5E1"> Cloud Architecture, Microservices, DevOps</tspan>
+        </text>
+      </g>
     </g>
-
-    <!-- Spec Row 2: Focus Areas -->
-    <g transform="translate(32, 172)">
-      <rect x="0" y="0" width="26" height="26" rx="8" fill="#06B6D4" fill-opacity="0.14" stroke="#06B6D4" stroke-opacity="0.38"/>
-      <circle cx="13" cy="13" r="6" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
-      <circle cx="13" cy="13" r="2.2" fill="#38BDF8"/>
-      <text x="38" y="17.5" class="font-body" font-size="13.2">
-        <tspan font-weight="700" fill="#F8FAFC">Focus Areas:</tspan>
-        <tspan fill="#CBD5E1"> Full-Stack Development &amp; Clean API Design</tspan>
-      </text>
-    </g>
-
-    <!-- Spec Row 3: Currently Building -->
-    <g transform="translate(32, 210)">
-      <rect x="0" y="0" width="26" height="26" rx="8" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6" stroke-opacity="0.38"/>
-      <polygon points="13,7 19,10 13,13 7,10" fill="none" stroke="#A78BFA" stroke-width="1.5" stroke-linejoin="round"/>
-      <polyline points="7,13.5 13,16.5 19,13.5" fill="none" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="38" y="17.5" class="font-body" font-size="13.2">
-        <tspan font-weight="700" fill="#F8FAFC">Building:</tspan>
-        <tspan fill="#CBD5E1"> Scalable, maintainable web applications</tspan>
-      </text>
-    </g>
-
-    <!-- Spec Row 4: Continuous Learning -->
-    <g transform="translate(32, 248)">
-      <rect x="0" y="0" width="26" height="26" rx="8" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.38"/>
-      <path d="M8.5 16.5 C6.8 16.5 6 15 6.8 13.7 C7.2 13 8 12.8 8.6 12.8 C9.2 10.3 11.4 8.8 13.8 9.2 C15.8 9.5 17.2 11 17.4 12.8 C18.8 13 19.6 14 19.4 15.2 C19.2 16 18.4 16.5 17.4 16.5 Z" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linejoin="round"/>
-      <text x="38" y="17.5" class="font-body" font-size="13.2">
-        <tspan font-weight="700" fill="#F8FAFC">Exploring:</tspan>
-        <tspan fill="#CBD5E1"> Cloud Architecture, Microservices, DevOps</tspan>
-      </text>
-    </g>
+    <rect x="6" y="46" width="534" height="258" rx="18" fill="none" stroke="url(#glass-rim)" stroke-width="1.2"/>
   </g>
 
-  <!-- BENTO CARD B (TOP-RIGHT: 3D TERMINAL HUD, 338x162) -->
+  <!-- BENTO CARD B (TOP-RIGHT: 3D TERMINAL HUD WITH LIVE SCANNER) -->
   <g>
-    <rect x="554" y="50" width="338" height="162" rx="18" fill="#020617" opacity="0.85"/>
+    <rect x="554" y="53" width="340" height="164" rx="18" fill="#000000" opacity="0.95"/>
     <g clip-path="url(#clip-term)">
-      <rect x="554" y="44" width="338" height="162" rx="18" fill="url(#term-grad)"/>
-      <rect x="554" y="44" width="338" height="162" fill="url(#term-glow)"/>
+      <rect x="554" y="46" width="340" height="164" rx="18" fill="url(#term-grad)"/>
+      <rect x="554" y="46" width="340" height="164" fill="url(#term-glow)"/>
+
       <!-- Terminal Top Bar -->
-      <rect x="554" y="44" width="338" height="32" fill="#111827" fill-opacity="0.9"/>
-      <line x1="554" y1="76" x2="892" y2="76" stroke="#FFFFFF" stroke-opacity="0.08"/>
-      <circle cx="574" cy="60" r="4.5" fill="#EF4444" opacity="0.85"/>
-      <circle cx="589" cy="60" r="4.5" fill="#F59E0B" opacity="0.85"/>
-      <circle cx="604" cy="60" r="4.5" fill="#10B981" opacity="0.85"/>
-      <text x="622" y="64" class="font-mono" font-size="11" fill="#94A3B8">engineer.config.ts</text>
+      <rect x="554" y="46" width="340" height="32" fill="#0B0F18"/>
+      <line x1="554" y1="78" x2="894" y2="78" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <circle cx="574" cy="62" r="4.5" fill="#EF4444" opacity="0.9"/>
+      <circle cx="589" cy="62" r="4.5" fill="#F59E0B" opacity="0.9"/>
+      <circle cx="604" cy="62" r="4.5" fill="#10B981" opacity="0.9"/>
+      <text x="622" y="66" class="font-code" font-size="11" fill="#94A3B8">engineer.config.ts</text>
+
+      <!-- Live Code Line Highlight Scanner -->
+      <rect x="554" y="88" width="340" height="19" fill="url(#scan-bar)">
+        <animate attributeName="y" values="88;108;128;148;168;88" dur="5.5s" repeatCount="indefinite"/>
+      </rect>
 
       <!-- Code Lines -->
-      <g class="font-mono" font-size="11.8">
-        <text x="572" y="100">
+      <g class="font-code" font-size="12">
+        <text x="572" y="102">
           <tspan fill="#C084FC">const</tspan>
           <tspan fill="#F8FAFC"> dev </tspan>
           <tspan fill="#64748B">= {</tspan>
         </text>
-        <text x="586" y="120">
+        <text x="586" y="122">
           <tspan fill="#38BDF8">role</tspan><tspan fill="#64748B">: </tspan>
           <tspan fill="#FDBA74">"Full-Stack Engineer"</tspan><tspan fill="#64748B">,</tspan>
         </text>
-        <text x="586" y="140">
+        <text x="586" y="142">
           <tspan fill="#38BDF8">debug</tspan><tspan fill="#64748B">: () =&gt; </tspan>
           <tspan fill="#34D399">console</tspan><tspan fill="#CBD5E1">.log(</tspan><tspan fill="#FDBA74">"pro"</tspan><tspan fill="#CBD5E1">)</tspan><tspan fill="#64748B">,</tspan>
         </text>
-        <text x="586" y="160">
+        <text x="586" y="162">
           <tspan fill="#38BDF8">mindset</tspan><tspan fill="#64748B">: </tspan>
           <tspan fill="#FDBA74">"Always Building"</tspan>
         </text>
-        <text x="572" y="180" fill="#64748B">};</text>
-        <rect x="592" y="170" width="7" height="12" rx="1.5" fill="#FF6B00" class="cursor-blink"/>
+        <text x="572" y="182" fill="#64748B">};</text>
+        <rect x="593" y="172" width="7" height="12.5" rx="1.5" fill="#FF6B00" class="cursor-blink"/>
       </g>
     </g>
-    <rect x="554" y="44" width="338" height="162" rx="18" fill="none" stroke="url(#glass-rim)" stroke-width="1.2"/>
+    <rect x="554" y="46" width="340" height="164" rx="18" fill="none" stroke="url(#glass-rim)" stroke-width="1.2"/>
   </g>
 
-  <!-- BENTO CARD C1 & C2 (BOTTOM-RIGHT: COORDINATES & STATUS, 2x161x80) -->
-  <!-- C1: Location -->
-  <g transform="translate(554, 220)">
-    <rect x="0" y="6" width="161" height="80" rx="16" fill="#020617" opacity="0.85"/>
-    <rect x="0" y="0" width="161" height="80" rx="16" fill="url(#card-grad)" stroke="url(#glass-rim)" stroke-width="1.2"/>
-    <line x1="20" y1="1" x2="105" y2="1" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
-    <!-- Location Pin Vector -->
-    <path d="M24 20 C20.7 20 18 22.6 18 25.8 C18 30.2 24 35.5 24 35.5 C24 35.5 30 30.2 30 25.8 C30 22.6 27.3 20 24 20 Z" fill="none" stroke="#FB923C" stroke-width="1.6"/>
-    <circle cx="24" cy="25.8" r="2.1" fill="#FB923C"/>
-    <text x="40" y="29" class="font-mono" font-size="10.5" font-weight="600" fill="#94A3B8" letter-spacing="1">LOCATION</text>
-    <text x="18" y="60" class="font-display" font-size="15" font-weight="700" fill="#F8FAFC">Vietnam</text>
-    <text x="86" y="60" class="font-mono" font-size="11.5" fill="#94A3B8">UTC+7</text>
+  <!-- BENTO CARD C1: LOCATION -->
+  <g transform="translate(554, 224)">
+    <rect x="0" y="6" width="162" height="80" rx="16" fill="#000000" opacity="0.95"/>
+    <rect x="0" y="0" width="162" height="80" rx="16" fill="url(#card-grad)" stroke="url(#glass-rim)" stroke-width="1.2"/>
+    <line x1="20" y1="1" x2="108" y2="1" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+    <path d="M24 20 C20.7 20 18 22.6 18 25.8 C18 30.2 24 35.5 24 35.5 C24 35.5 30 30.2 30 25.8 C30 22.6 27.3 20 24 20 Z" fill="none" stroke="#FF7A1A" stroke-width="1.6"/>
+    <circle cx="24" cy="25.8" r="2.2" fill="#FF7A1A">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="40" y="29" class="font-ui" font-size="10.2" font-weight="700" fill="#94A3B8" letter-spacing="1.2">LOCATION</text>
+    <text x="18" y="60" class="font-ui" font-size="15.5" font-weight="700" fill="#F8FAFC">Vietnam</text>
+    <text x="86" y="60" class="font-ui" font-size="11.5" font-weight="600" fill="#64748B">UTC+7</text>
   </g>
 
-  <!-- C2: Availability -->
-  <g transform="translate(731, 220)">
-    <rect x="0" y="6" width="161" height="80" rx="16" fill="#020617" opacity="0.85"/>
-    <rect x="0" y="0" width="161" height="80" rx="16" fill="url(#card-grad)" stroke="#10B981" stroke-opacity="0.32" stroke-width="1.2"/>
-    <line x1="20" y1="1" x2="105" y2="1" stroke="#34D399" stroke-opacity="0.35" stroke-width="1"/>
-    <!-- Check / Status Vector -->
+  <!-- BENTO CARD C2: AVAILABILITY WITH LIVE PULSE -->
+  <g transform="translate(732, 224)">
+    <rect x="0" y="6" width="162" height="80" rx="16" fill="#000000" opacity="0.95"/>
+    <rect x="0" y="0" width="162" height="80" rx="16" fill="url(#card-grad)" stroke="#10B981" stroke-opacity="0.4" stroke-width="1.2"/>
+    <line x1="20" y1="1" x2="108" y2="1" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
     <circle cx="24" cy="26" r="7" fill="#10B981" fill-opacity="0.18" stroke="#34D399" stroke-width="1.5"/>
+    <circle cx="24" cy="26" r="7" fill="none" stroke="#34D399" stroke-width="1.2">
+      <animate attributeName="r" values="7;13;13" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0;0" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
     <polyline points="20.8,26 23.1,28.3 27.5,23.8" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="40" y="29" class="font-mono" font-size="10.5" font-weight="600" fill="#94A3B8" letter-spacing="1">STATUS</text>
-    <text x="18" y="60" class="font-display" font-size="15" font-weight="700" fill="#34D399">Open to Work</text>
+    <text x="40" y="29" class="font-ui" font-size="10.2" font-weight="700" fill="#94A3B8" letter-spacing="1.2">STATUS</text>
+    <text x="18" y="60" class="font-ui" font-size="15.5" font-weight="700" fill="#34D399">Open to Work</text>
   </g>
 </svg>

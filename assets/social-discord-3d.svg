@@ -1,18 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 48" width="164" height="48" role="img" aria-label="Connect on Discord">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 50" width="166" height="50" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-label="Connect on Discord">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1E293B"/>
-      <stop offset="100%" stop-color="#0F172A"/>
+      <stop offset="0%" stop-color="#131824"/>
+      <stop offset="100%" stop-color="#070A12"/>
     </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="c"><rect x="4" y="2" width="158" height="40" rx="12"/></clipPath>
   </defs>
-  <rect x="2" y="6" width="160" height="40" rx="12" fill="#020617" opacity="0.9"/>
-  <rect x="2" y="2" width="160" height="40" rx="12" fill="url(#bg)" stroke="#818CF8" stroke-opacity="0.48" stroke-width="1.1"/>
-  <line x1="16" y1="3" x2="148" y2="3" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
-  <rect x="14" y="10" width="24" height="24" rx="7" fill="#5865F2" fill-opacity="0.24" stroke="#818CF8" stroke-opacity="0.55"/>
-  <!-- Stylized Discord Visor Vector -->
-  <path d="M21,18 C22.8,17.2 24.4,17 26,17 C27.6,17 29.2,17.2 31,18 C32.3,20.2 32.8,22.8 32.5,25.5 C31.2,26.5 29.8,27 28.4,27.3 L27.6,25.8 C26.5,26.1 25.5,26.1 24.4,25.8 L23.6,27.3 C22.2,27 20.8,26.5 19.5,25.5 C19.2,22.8 19.7,20.2 21,18 Z" fill="#818CF8"/>
-  <circle cx="23.6" cy="22.3" r="1.35" fill="#0F172A"/>
-  <circle cx="28.4" cy="22.3" r="1.35" fill="#0F172A"/>
-  <text x="48" y="26.5" font-family="'Space Grotesk','Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">Discord</text>
-  <text x="148" y="26.5" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="12" fill="#818CF8">↗</text>
+  <style>
+    @keyframes glint { 0% { transform: translateX(-70px) skewX(-20deg); } 30%, 100% { transform: translateX(220px) skewX(-20deg); } }
+    .g { animation: glint 6s ease-in-out 2.4s infinite; }
+    @media (prefers-reduced-motion: reduce) { .g { animation: none !important; opacity: 0; } }
+  </style>
+  <rect x="4" y="6.5" width="158" height="40" rx="12" fill="#000000" opacity="0.95"/>
+  <g clip-path="url(#c)">
+    <rect x="4" y="2" width="158" height="40" rx="12" fill="url(#bg)"/>
+    <rect x="0" y="0" width="48" height="46" fill="url(#sheen)" class="g"/>
+  </g>
+  <rect x="4" y="2" width="158" height="40" rx="12" fill="none" stroke="#818CF8" stroke-opacity="0.54" stroke-width="1.1"/>
+  <line x1="18" y1="3" x2="148" y2="3" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+  <rect x="16" y="10" width="24" height="24" rx="7" fill="#5865F2" fill-opacity="0.26" stroke="#818CF8" stroke-opacity="0.58"/>
+  <path d="M23,18 C24.8,17.2 26.4,17 28,17 C29.6,17 31.2,17.2 33,18 C34.3,20.2 34.8,22.8 34.5,25.5 C33.2,26.5 31.8,27 30.4,27.3 L29.6,25.8 C28.5,26.1 27.5,26.1 26.4,25.8 L25.6,27.3 C24.2,27 22.8,26.5 21.5,25.5 C21.2,22.8 21.7,20.2 23,18 Z" fill="#818CF8"/>
+  <circle cx="25.6" cy="22.3" r="1.35" fill="#070A12"/>
+  <circle cx="30.4" cy="22.3" r="1.35" fill="#070A12"/>
+  <text x="50" y="26.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">Discord</text>
+  <text x="148" y="26.5" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12.5" font-weight="700" fill="#818CF8">↗</text>
 </svg>

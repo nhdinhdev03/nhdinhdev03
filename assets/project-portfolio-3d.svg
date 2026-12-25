@@ -1,104 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 286" width="288" height="286" role="img" aria-labelledby="p-title p-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 290" width="288" height="290" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-labelledby="p-title p-desc">
   <title id="p-title">Portfolio — Featured 3D Project Card</title>
   <desc id="p-desc">Personal portfolio website with modern UI/UX and responsive design. Built with React, TypeScript, and Tailwind CSS.</desc>
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0B1120"/>
+      <stop offset="0%" stop-color="#0A0E17"/>
+      <stop offset="100%" stop-color="#05070C"/>
     </linearGradient>
     <linearGradient id="stage" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1A122E"/>
-      <stop offset="100%" stop-color="#0C0F1C"/>
+      <stop offset="0%" stop-color="#140D26"/>
+      <stop offset="100%" stop-color="#06080E"/>
     </linearGradient>
     <linearGradient id="win-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2E1065" stop-opacity="0.88"/>
-      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.92"/>
+      <stop offset="0%" stop-color="#2E1065" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#141133" stop-opacity="0.95"/>
     </linearGradient>
     <linearGradient id="card-accent" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#A78BFA"/>
       <stop offset="100%" stop-color="#6366F1"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.38"/>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.42"/>
       <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.45"/>
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.52"/>
       <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.16"/>
     </linearGradient>
-    <clipPath id="vp-clip">
-      <rect x="14" y="14" width="260" height="106" rx="13"/>
-    </clipPath>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="card-clip"><rect x="5" y="3" width="278" height="277" rx="18"/></clipPath>
+    <clipPath id="vp-clip"><rect x="15" y="14" width="258" height="106" rx="13"/></clipPath>
   </defs>
 
   <style>
-    .font-display { font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    .font-body { font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    .font-mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace; }
+    .font-ui { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     @keyframes floatUI {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4.5px); }
+      50% { transform: translateY(-8px); }
     }
-    .anim-float { animation: floatUI 5.8s ease-in-out 1s infinite; }
-    @media (prefers-reduced-motion: reduce) { .anim-float { animation: none !important; } }
+    @keyframes cardSheen {
+      0%, 56% { transform: translateX(-140px) skewX(-22deg); }
+      91%, 100% { transform: translateX(420px) skewX(-22deg); }
+    }
+    .anim-float { animation: floatUI 4.6s ease-in-out 0.8s infinite; }
+    .anim-sheen { animation: cardSheen 7s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-float, .anim-sheen { animation: none !important; }
+    }
   </style>
 
   <!-- 3D Extruded Bottom Ledge -->
-  <rect x="4" y="9" width="280" height="273" rx="18" fill="#020617" opacity="0.9"/>
-  <rect x="4" y="3" width="280" height="273" rx="18" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.2"/>
-  <line x1="28" y1="4" x2="210" y2="4" stroke="#C4B5FD" stroke-opacity="0.4" stroke-width="1.1"/>
+  <rect x="5" y="10" width="278" height="277" rx="18" fill="#000000" opacity="0.96"/>
+  <g clip-path="url(#card-clip)">
+    <rect x="5" y="3" width="278" height="277" rx="18" fill="url(#bg)"/>
+    <rect x="0" y="0" width="90" height="290" fill="url(#sheen)" class="anim-sheen"/>
+  </g>
+  <rect x="5" y="3" width="278" height="277" rx="18" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
+  <line x1="28" y1="4" x2="212" y2="4" stroke="#C4B5FD" stroke-opacity="0.48" stroke-width="1.1"/>
 
   <!-- 3D Spatial Browser Window Viewport -->
   <g clip-path="url(#vp-clip)">
-    <rect x="14" y="14" width="260" height="106" rx="13" fill="url(#stage)"/>
+    <rect x="15" y="14" width="258" height="106" rx="13" fill="url(#stage)"/>
     <circle cx="144" cy="58" r="95" fill="url(#glow)"/>
-    <!-- Background Shadowed Backplane -->
-    <rect x="52" y="34" width="160" height="72" rx="10" fill="#090D16" stroke="#8B5CF6" stroke-opacity="0.3"/>
+    <rect x="52" y="36" width="160" height="72" rx="10" fill="#05070C" stroke="#8B5CF6" stroke-opacity="0.34"/>
 
     <!-- Floating Layered 3D Glass Browser -->
     <g class="anim-float">
-      <rect x="66" y="28" width="168" height="76" rx="10" fill="#020617" opacity="0.65"/>
-      <rect x="64" y="24" width="168" height="76" rx="10" fill="url(#win-grad)" stroke="#C4B5FD" stroke-opacity="0.55" stroke-width="1.1"/>
-      <!-- Header Dots -->
-      <circle cx="76" cy="34" r="2.5" fill="#F43F5E"/>
-      <circle cx="85" cy="34" r="2.5" fill="#F59E0B"/>
-      <circle cx="94" cy="34" r="2.5" fill="#10B981"/>
-      <line x1="64" y1="43" x2="232" y2="43" stroke="#FFFFFF" stroke-opacity="0.12"/>
-      <!-- Mini Bento Layout inside Browser -->
-      <rect x="74" y="51" width="84" height="39" rx="6" fill="url(#card-accent)" fill-opacity="0.32" stroke="#C4B5FD" stroke-opacity="0.4"/>
-      <rect x="82" y="60" width="46" height="5" rx="2.5" fill="#FFFFFF" opacity="0.85"/>
-      <rect x="82" y="70" width="62" height="4" rx="2" fill="#CBD5E1" opacity="0.5"/>
-      <rect x="82" y="78" width="38" height="4" rx="2" fill="#FB923C" opacity="0.85"/>
-      <!-- Right Mini Stack -->
-      <rect x="165" y="51" width="57" height="17" rx="5" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-opacity="0.45"/>
-      <rect x="165" y="73" width="57" height="17" rx="5" fill="#FF6B00" fill-opacity="0.22" stroke="#FB923C" stroke-opacity="0.45"/>
+      <rect x="66" y="30" width="168" height="76" rx="10" fill="#000000" opacity="0.72"/>
+      <rect x="64" y="25" width="168" height="76" rx="10" fill="url(#win-grad)" stroke="#C4B5FD" stroke-opacity="0.62" stroke-width="1.1"/>
+      <circle cx="76" cy="35" r="2.5" fill="#F43F5E"/>
+      <circle cx="85" cy="35" r="2.5" fill="#F59E0B"/>
+      <circle cx="94" cy="35" r="2.5" fill="#10B981"/>
+      <line x1="64" y1="44" x2="232" y2="44" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <rect x="74" y="52" width="84" height="39" rx="6" fill="url(#card-accent)" fill-opacity="0.34" stroke="#C4B5FD" stroke-opacity="0.42"/>
+      <rect x="82" y="61" width="46" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+      <rect x="82" y="71" width="62" height="4" rx="2" fill="#CBD5E1" opacity="0.55"/>
+      <rect x="82" y="79" width="38" height="4" rx="2" fill="#FF7A1A">
+        <animate attributeName="width" values="28;56;28" dur="3.4s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="165" y="52" width="57" height="17" rx="5" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-opacity="0.5"/>
+      <rect x="165" y="74" width="57" height="17" rx="5" fill="#FF6B00" fill-opacity="0.24" stroke="#FF7A1A" stroke-opacity="0.5"/>
     </g>
   </g>
-  <rect x="14" y="14" width="260" height="106" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="15" y="14" width="258" height="106" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.1"/>
 
   <!-- Card Metadata -->
-  <text x="20" y="148" class="font-display" font-size="18" font-weight="700" fill="#F8FAFC">Portfolio</text>
-  <rect x="196" y="132" width="72" height="20" rx="6" fill="#8B5CF6" fill-opacity="0.18" stroke="#A78BFA" stroke-opacity="0.45"/>
-  <text x="232" y="145.5" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="#DDD6FE">UI / UX 3D</text>
+  <text x="20" y="149" class="font-ui" font-size="18.5" font-weight="700" fill="#F8FAFC">Portfolio</text>
+  <rect x="194" y="133" width="74" height="20" rx="6" fill="#8B5CF6" fill-opacity="0.2" stroke="#A78BFA" stroke-opacity="0.5"/>
+  <text x="231" y="146.5" text-anchor="middle" class="font-ui" font-size="9.5" font-weight="700" fill="#DDD6FE" letter-spacing="0.5">UI / UX 3D</text>
 
-  <text x="20" y="172" class="font-body" font-size="12.2" fill="#CBD5E1">Personal portfolio website with modern</text>
-  <text x="20" y="189" class="font-body" font-size="12.2" fill="#94A3B8">spatial UI/UX &amp; responsive design.</text>
+  <text x="20" y="173" class="font-ui" font-size="12.5" fill="#CBD5E1">Personal portfolio website with modern</text>
+  <text x="20" y="191" class="font-ui" font-size="12.5" fill="#94A3B8">spatial UI/UX &amp; responsive design.</text>
 
   <!-- Tech Pills -->
-  <g transform="translate(20, 203)" class="font-mono" font-size="10" font-weight="600">
-    <rect x="0" y="0" width="54" height="22" rx="6" fill="#172033" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <g transform="translate(20, 205)" class="font-ui" font-size="10.2" font-weight="600">
+    <rect x="0" y="0" width="54" height="22" rx="6" fill="#121722" stroke="#FFFFFF" stroke-opacity="0.1"/>
     <text x="27" y="14.5" text-anchor="middle" fill="#E2E8F0">React</text>
-    <rect x="60" y="0" width="84" height="22" rx="6" fill="#172033" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <rect x="60" y="0" width="84" height="22" rx="6" fill="#121722" stroke="#FFFFFF" stroke-opacity="0.1"/>
     <text x="102" y="14.5" text-anchor="middle" fill="#E2E8F0">TypeScript</text>
-    <rect x="150" y="0" width="94" height="22" rx="6" fill="#172033" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <rect x="150" y="0" width="94" height="22" rx="6" fill="#121722" stroke="#FFFFFF" stroke-opacity="0.1"/>
     <text x="197" y="14.5" text-anchor="middle" fill="#E2E8F0">Tailwind CSS</text>
   </g>
 
   <!-- 3D Pill CTA Button -->
-  <g transform="translate(20, 236)">
-    <rect x="0" y="3" width="248" height="28" rx="9" fill="#4C1D95"/>
-    <rect x="0" y="0" width="248" height="28" rx="9" fill="#7C3AED"/>
-    <text x="124" y="18" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="#FFFFFF">View Repository  →</text>
+  <g transform="translate(20, 238)">
+    <rect x="0" y="3.5" width="248" height="29" rx="9" fill="#4C1D95"/>
+    <rect x="0" y="0" width="248" height="29" rx="9" fill="#7C3AED"/>
+    <line x1="12" y1="1" x2="236" y2="1" stroke="#DDD6FE" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="124" y="19" text-anchor="middle" class="font-ui" font-size="12.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.2">View Repository  →</text>
   </g>
 </svg>

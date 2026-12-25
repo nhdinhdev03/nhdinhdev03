@@ -1,137 +1,152 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-labelledby="c-title c-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 226" width="900" height="226" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-labelledby="c-title c-desc">
   <title id="c-title">3D Isometric GitHub Contribution Skyline</title>
-  <desc id="c-desc">Isometric 3D contribution terrain visualization on an obsidian spatial stage, ready for automatic daily updates via GitHub Actions.</desc>
+  <desc id="c-desc">Animated deep OLED obsidian 3D isometric contribution terrain with breathing harmonic towers and holographic grid scan.</desc>
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="100%" stop-color="#111827"/>
+      <stop offset="0%" stop-color="#05070C"/>
+      <stop offset="100%" stop-color="#0A0E17"/>
     </linearGradient>
     <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
-      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.22"/>
     </linearGradient>
     <radialGradient id="floor-glow" cx="50%" cy="62%" r="48%">
-      <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.18"/>
-      <stop offset="55%" stop-color="#06B6D4" stop-opacity="0.09"/>
-      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#06B6D4" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#05070C" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="scan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip-plate">
+      <polygon points="450,64 786,128 450,192 114,128"/>
+    </clipPath>
   </defs>
 
   <style>
-    .font-mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace; }
-    .font-display { font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif; }
+    .font-ui { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    @keyframes waveA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    @keyframes waveB { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes waveC { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes scanSweep {
+      0% { transform: translateX(-220px); }
+      100% { transform: translateX(740px); }
+    }
+    .t-a { animation: waveA 3.6s ease-in-out infinite; }
+    .t-b { animation: waveB 3.6s ease-in-out 0.6s infinite; }
+    .t-c { animation: waveC 3.6s ease-in-out 1.2s infinite; }
+    .t-d { animation: waveB 3.6s ease-in-out 1.8s infinite; }
+    .t-e { animation: waveA 3.6s ease-in-out 2.4s infinite; }
+    .plate-scan { animation: scanSweep 5.5s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .t-a, .t-b, .t-c, .t-d, .t-e, .plate-scan { animation: none !important; }
+    }
   </style>
 
-  <!-- 3D Outer Base -->
-  <rect x="8" y="8" width="884" height="206" rx="18" fill="#020617" opacity="0.88"/>
-  <rect x="8" y="3" width="884" height="206" rx="18" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.2"/>
-  <ellipse cx="450" cy="136" rx="340" ry="62" fill="url(#floor-glow)"/>
+  <!-- 3D OLED Outer Base -->
+  <rect x="6" y="10" width="888" height="210" rx="18" fill="#000000" opacity="0.95"/>
+  <rect x="6" y="4" width="888" height="210" rx="18" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.2"/>
+  <ellipse cx="450" cy="138" rx="345" ry="64" fill="url(#floor-glow)"/>
 
   <!-- Header Meta -->
-  <text x="28" y="30" class="font-mono" font-size="11" font-weight="700" fill="#94A3B8" letter-spacing="1.2">3D ISOMETRIC CONTRIBUTION SKYLINE</text>
-  <rect x="668" y="16" width="204" height="22" rx="6" fill="#172033" stroke="#06B6D4" stroke-opacity="0.35"/>
-  <circle cx="681" cy="27" r="3" fill="#34D399"/>
-  <text x="691" y="30.5" class="font-mono" font-size="10" font-weight="600" fill="#CBD5E1">AUTO-SYNC: GITHUB ACTIONS</text>
+  <text x="28" y="31" class="font-ui" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">3D ISOMETRIC CONTRIBUTION SKYLINE</text>
+  <rect x="672" y="16" width="202" height="23" rx="7" fill="#0D111C" stroke="#06B6D4" stroke-opacity="0.4"/>
+  <circle cx="685" cy="27.5" r="3.2" fill="#34D399">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="696" y="31" class="font-ui" font-size="10.2" font-weight="700" fill="#E2E8F0" letter-spacing="0.6">3D SPATIAL VISUALIZER</text>
 
-  <!-- Isometric Base Plate -->
-  <polygon points="450,64 780,126 450,188 120,126" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1"/>
-  <polygon points="120,126 450,188 450,196 120,134" fill="#1E293B"/>
-  <polygon points="450,188 780,126 780,134 450,196" fill="#090D16"/>
+  <!-- Isometric Base Plate with Holographic Scan -->
+  <polygon points="450,64 786,128 450,192 114,128" fill="#080C15" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1.1"/>
+  <g clip-path="url(#clip-plate)">
+    <rect x="114" y="64" width="130" height="128" fill="url(#scan)" class="plate-scan"/>
+  </g>
+  <polygon points="114,128 450,192 450,201 114,137" fill="#131A28"/>
+  <polygon points="450,192 786,128 786,137 450,201" fill="#04060A"/>
 
-  <!-- Sample Isometric 3D Contribution Towers (Replaced live by profile-3d-contrib workflow) -->
-  <!-- Row A (Back-left to Front-right) -->
-  <!-- Tower helper coordinates: center (cx, cy), top diamond +/-14w +/-5.5h, height H -->
-  <!-- Low Cyan -->
-  <g>
+  <!-- Living Isometric 3D Towers (Harmonic Wave Animation) -->
+  <g class="t-a">
     <polygon points="230,118 244,123 230,128 216,123" fill="#38BDF8"/>
-    <polygon points="216,123 230,128 230,142 216,137" fill="#0284C7"/>
-    <polygon points="230,128 244,123 244,137 230,142" fill="#075985"/>
+    <polygon points="216,123 230,128 230,144 216,139" fill="#0284C7"/>
+    <polygon points="230,128 244,123 244,139 230,144" fill="#075985"/>
   </g>
-  <!-- Med Violet -->
-  <g>
+  <g class="t-b">
     <polygon points="274,104 288,109 274,114 260,109" fill="#A78BFA"/>
-    <polygon points="260,109 274,114 274,142 260,137" fill="#7C3AED"/>
-    <polygon points="274,114 288,109 288,137 274,142" fill="#4C1D95"/>
+    <polygon points="260,109 274,114 274,144 260,139" fill="#7C3AED"/>
+    <polygon points="274,114 288,109 288,139 274,144" fill="#4C1D95"/>
   </g>
-  <!-- Tall Orange Peak -->
-  <g>
+  <g class="t-c">
     <polygon points="322,74 336,79 322,84 308,79" fill="#FDBA74"/>
-    <polygon points="308,79 322,84 322,138 308,133" fill="#FF6B00"/>
-    <polygon points="322,84 336,79 336,133 322,138" fill="#9A3412"/>
+    <polygon points="308,79 322,84 322,140 308,135" fill="#FF6B00"/>
+    <polygon points="322,84 336,79 336,135 322,140" fill="#9A3412"/>
   </g>
-  <!-- Med Cyan -->
-  <g>
+  <g class="t-d">
     <polygon points="368,94 382,99 368,104 354,99" fill="#67E8F9"/>
-    <polygon points="354,99 368,104 368,134 354,129" fill="#06B6D4"/>
-    <polygon points="368,104 382,99 382,129 368,134" fill="#0E7490"/>
+    <polygon points="354,99 368,104 368,136 354,131" fill="#06B6D4"/>
+    <polygon points="368,104 382,99 382,131 368,136" fill="#0E7490"/>
   </g>
-  <!-- High Emerald -->
-  <g>
+  <g class="t-e">
     <polygon points="414,82 428,87 414,92 400,87" fill="#6EE7B7"/>
-    <polygon points="400,87 414,92 414,134 400,129" fill="#10B981"/>
-    <polygon points="414,92 428,87 428,129 414,134" fill="#047857"/>
+    <polygon points="400,87 414,92 414,136 400,131" fill="#10B981"/>
+    <polygon points="414,92 428,87 428,131 414,136" fill="#047857"/>
   </g>
-  <!-- Hero Center Peak Orange -->
-  <g>
+  <g class="t-b">
     <polygon points="454,60 468,65 454,70 440,65" fill="#FED7AA"/>
-    <polygon points="440,65 454,70 454,142 440,137" fill="#FB923C"/>
-    <polygon points="454,70 468,65 468,137 454,142" fill="#C2410C"/>
+    <polygon points="440,65 454,70 454,144 440,139" fill="#FF7A1A"/>
+    <polygon points="454,70 468,65 468,139 454,144" fill="#C2410C"/>
   </g>
-  <!-- Tall Violet -->
-  <g>
+  <g class="t-c">
     <polygon points="498,78 512,83 498,88 484,83" fill="#C4B5FD"/>
-    <polygon points="484,83 498,88 498,144 484,139" fill="#8B5CF6"/>
-    <polygon points="498,88 512,83 512,139 498,144" fill="#5B21B6"/>
+    <polygon points="484,83 498,88 498,146 484,141" fill="#8B5CF6"/>
+    <polygon points="498,88 512,83 512,141 498,146" fill="#5B21B6"/>
   </g>
-  <!-- Med Orange -->
-  <g>
+  <g class="t-d">
     <polygon points="542,96 556,101 542,106 528,101" fill="#FDBA74"/>
-    <polygon points="528,101 542,106 542,146 528,141" fill="#F97316"/>
-    <polygon points="542,106 556,101 556,141 542,146" fill="#9A3412"/>
+    <polygon points="528,101 542,106 542,148 528,143" fill="#F97316"/>
+    <polygon points="542,106 556,101 556,143 542,148" fill="#9A3412"/>
   </g>
-  <!-- Tall Cyan Peak -->
-  <g>
+  <g class="t-e">
     <polygon points="586,74 600,79 586,84 572,79" fill="#BAE6FD"/>
-    <polygon points="572,79 586,84 586,144 572,139" fill="#38BDF8"/>
-    <polygon points="586,84 600,79 600,139 586,144" fill="#0369A1"/>
+    <polygon points="572,79 586,84 586,146 572,141" fill="#38BDF8"/>
+    <polygon points="586,84 600,79 600,141 586,146" fill="#0369A1"/>
   </g>
-  <!-- Low Violet -->
-  <g>
+  <g class="t-a">
     <polygon points="632,108 646,113 632,118 618,113" fill="#A78BFA"/>
-    <polygon points="618,113 632,118 632,142 618,137" fill="#6366F1"/>
-    <polygon points="632,118 646,113 646,137 632,142" fill="#3730A3"/>
+    <polygon points="618,113 632,118 632,144 618,139" fill="#6366F1"/>
+    <polygon points="632,118 646,113 646,139 632,144" fill="#3730A3"/>
   </g>
-  <!-- Low Emerald -->
-  <g>
+  <g class="t-c">
     <polygon points="676,116 690,121 676,126 662,121" fill="#6EE7B7"/>
-    <polygon points="662,121 676,126 676,140 662,135" fill="#10B981"/>
-    <polygon points="676,126 690,121 690,135 676,140" fill="#065F46"/>
+    <polygon points="662,121 676,126 676,142 662,137" fill="#10B981"/>
+    <polygon points="676,126 690,121 690,137 676,142" fill="#065F46"/>
   </g>
-  <!-- Foreground Secondary Towers -->
-  <g>
+  <!-- Foreground Towers -->
+  <g class="t-d">
     <polygon points="396,126 410,131 396,136 382,131" fill="#FDBA74"/>
-    <polygon points="382,131 396,136 396,162 382,157" fill="#EA580C"/>
-    <polygon points="396,136 410,131 410,157 396,162" fill="#7C2D12"/>
+    <polygon points="382,131 396,136 396,164 382,159" fill="#EA580C"/>
+    <polygon points="396,136 410,131 410,159 396,164" fill="#7C2D12"/>
   </g>
-  <g>
+  <g class="t-a">
     <polygon points="452,118 466,123 452,128 438,123" fill="#67E8F9"/>
-    <polygon points="438,123 452,128 452,166 438,161" fill="#06B6D4"/>
-    <polygon points="452,128 466,123 466,161 452,166" fill="#164E63"/>
+    <polygon points="438,123 452,128 452,168 438,163" fill="#06B6D4"/>
+    <polygon points="452,128 466,123 466,163 452,168" fill="#164E63"/>
   </g>
-  <g>
+  <g class="t-e">
     <polygon points="510,130 524,135 510,140 496,135" fill="#C4B5FD"/>
-    <polygon points="496,135 510,140 510,162 496,157" fill="#7C3AED"/>
-    <polygon points="510,140 524,135 524,157 510,162" fill="#4C1D95"/>
+    <polygon points="496,135 510,140 510,164 496,159" fill="#7C3AED"/>
+    <polygon points="510,140 524,135 524,159 510,164" fill="#4C1D95"/>
   </g>
 
-  <!-- Subtle Legend Bottom-Left -->
-  <g transform="translate(28, 184)" class="font-mono" font-size="10" fill="#94A3B8">
+  <!-- Legend -->
+  <g transform="translate(28, 188)" class="font-ui" font-size="10.2" font-weight="700" fill="#94A3B8" letter-spacing="0.8">
     <text x="0" y="9">INTENSITY</text>
-    <rect x="66" y="1" width="10" height="10" rx="2.5" fill="#1E293B"/>
-    <rect x="80" y="1" width="10" height="10" rx="2.5" fill="#0E7490"/>
-    <rect x="94" y="1" width="10" height="10" rx="2.5" fill="#7C3AED"/>
-    <rect x="108" y="1" width="10" height="10" rx="2.5" fill="#06B6D4"/>
-    <rect x="122" y="1" width="10" height="10" rx="2.5" fill="#FF6B00"/>
+    <rect x="70" y="1" width="10" height="10" rx="2.5" fill="#182030"/>
+    <rect x="84" y="1" width="10" height="10" rx="2.5" fill="#0E7490"/>
+    <rect x="98" y="1" width="10" height="10" rx="2.5" fill="#7C3AED"/>
+    <rect x="112" y="1" width="10" height="10" rx="2.5" fill="#06B6D4"/>
+    <rect x="126" y="1" width="10" height="10" rx="2.5" fill="#FF6B00"/>
   </g>
 </svg>
