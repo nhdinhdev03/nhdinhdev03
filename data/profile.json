@@ -1,0 +1,93 @@
+{
+  "name": "NGUYỄN HOÀNG DINH",
+  "handle": "@nhdinhdev03",
+  "role": "Full-Stack Developer & Digital Product Engineer",
+  "location": "Vietnam (UTC+7)",
+  "status": "Open to Work",
+  "about": {
+    "kicker": "01 // IDENTITY",
+    "title": "Nguyễn Hoàng Dinh",
+    "subtitle": "Full-Stack Developer · UI/UX Craft",
+    "summary": "Turning ideas into finished, scalable web products — pairing clean backend architecture with dark, tactile, spatial interfaces.",
+    "highlights": [
+      { "label": "Focus", "value": "Full-Stack Web & REST API Design" },
+      { "label": "Philosophy", "value": "Clarity, speed, zero clutter, real craft" },
+      { "label": "Exploring", "value": "Cloud Architecture, Microservices, AI Workflows" },
+      { "label": "Fun Fact", "value": "Still debugging with console.log() like a pro" }
+    ]
+  },
+  "stack": {
+    "kicker": "02 // TECH ARSENAL",
+    "title": "Core Stack",
+    "subtitle": "Languages, frameworks & creative tooling",
+    "groups": [
+      {
+        "label": "Backend & Systems",
+        "items": ["Java", "Spring Boot", "Spring Security / JWT", "Node.js", "C / C++"]
+      },
+      {
+        "label": "Frontend & 3D",
+        "items": ["React", "Vite", "Angular", "TypeScript", "Tailwind CSS", "Three.js", "Sass"]
+      },
+      {
+        "label": "Data, Design & Workflow",
+        "items": ["SQL Server", "MySQL", "Git", "Figma", "Photoshop", "AI Workflow"]
+      }
+    ]
+  },
+  "works": {
+    "kicker": "03 // SELECTED WORKS",
+    "title": "Featured Projects",
+    "subtitle": "Public repositories on GitHub",
+    "projects": [
+      {
+        "name": "StyleStore",
+        "desc": "Nền tảng thương mại điện tử thời trang với trải nghiệm mua sắm nhanh chóng, hiện đại và cá nhân hóa.",
+        "tags": ["JavaScript", "E-Commerce", "Web App"],
+        "url": "https://github.com/nhdinhdev03/StyleStore",
+        "stars": 3
+      },
+      {
+        "name": "Ticketez",
+        "desc": "Nền tảng bán vé sự kiện toàn diện với kiến trúc backend dễ mở rộng và bảo trì.",
+        "tags": ["React", "Spring Boot", "SQL Server"],
+        "url": "https://github.com/nhdinhdev03/ticketez",
+        "stars": 2
+      },
+      {
+        "name": "BookWorld",
+        "desc": "Nền tảng thương mại điện tử sách bảo mật, tích hợp giỏ hàng và thanh toán.",
+        "tags": ["Angular", "Java", "Spring Boot", "SQL Server"],
+        "url": "https://github.com/nhdinhdev03/BookWorld",
+        "stars": 2
+      },
+      {
+        "name": "nhdinh-profile",
+        "desc": "Hồ sơ cá nhân với giao diện hiện đại và thiết kế responsive đa thiết bị.",
+        "tags": ["React", "TypeScript", "Tailwind CSS"],
+        "url": "https://github.com/nhdinhdev03/nhdinh-profile",
+        "stars": 3
+      },
+      {
+        "name": "Spring Security JWT",
+        "desc": "Hệ thống xác thực & phân quyền người dùng chuẩn REST API bằng JWT.",
+        "tags": ["Java", "Spring Security", "JWT"],
+        "url": "https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token",
+        "stars": 1
+      }
+    ]
+  },
+  "connect": {
+    "kicker": "04 // CONNECT",
+    "title": "Let's Build Together",
+    "subtitle": "Open to freelance projects & high-impact collaborations",
+    "email": "nhdinh.dev03@gmail.com",
+    "links": [
+      { "label": "GitHub", "handle": "@nhdinhdev03", "url": "https://github.com/nhdinhdev03", "accent": "#f8fafc" },
+      { "label": "Facebook", "handle": "fb.com/nhdinh.dev", "url": "https://fb.com/nhdinh.dev", "accent": "#60a5fa" },
+      { "label": "Instagram", "handle": "@nhdinh.dev", "url": "https://instagram.com/nhdinh.dev", "accent": "#f472b6" },
+      { "label": "TikTok", "handle": "@nhdinh.dev", "url": "https://www.tiktok.com/@nhdinh.dev", "accent": "#22d3ee" },
+      { "label": "Discord", "handle": "Join server", "url": "https://discord.gg/6UbbDqKKQN", "accent": "#818cf8" }
+    ]
+  }
+}

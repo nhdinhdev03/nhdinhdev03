@@ -3,20 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>NGUYỄN HOÀNG DINH — Interactive 3D 360°</title>
-  <meta name="description" content="Interactive 3D 360° sculptural typography of NGUYỄN HOÀNG DINH powered by Three.js WebGL." />
+  <title>NGUYỄN HOÀNG DINH — Interactive 3D Spatial Showcase</title>
+  <meta name="description" content="Interactive 3D 360° spatial showcase of NGUYỄN HOÀNG DINH powered by Three.js WebGL. Drag to orbit, click 3D nodes to inspect." />
   <meta name="theme-color" content="#030508" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030508'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ff6b00' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-oled: #030508;
-      --glass-bg: rgba(10, 14, 24, 0.62);
+      --glass-bg: rgba(8, 12, 22, 0.72);
+      --glass-card: rgba(7, 10, 18, 0.80);
       --glass-border: rgba(255, 255, 255, 0.12);
       --glass-border-strong: rgba(255, 255, 255, 0.28);
       --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --accent-orange: #ff6b00;
+      --accent-orange-bright: #ff7a1a;
       --accent-cyan: #38bdf8;
+      --accent-violet: #a78bfa;
+      --accent-emerald: #34d399;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     *, *::before, *::after {
@@ -34,7 +41,7 @@
         radial-gradient(60% 55% at 50% 48%, rgba(255, 107, 0, 0.085) 0%, rgba(6, 182, 212, 0.045) 42%, rgba(3, 5, 8, 0) 76%),
         radial-gradient(100% 100% at 50% 50%, #070b14 0%, #030508 100%);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
       user-select: none;
       -webkit-user-select: none;
@@ -53,6 +60,10 @@
       cursor: grabbing;
     }
 
+    #stage.hovering {
+      cursor: pointer;
+    }
+
     canvas {
       display: block;
       width: 100%;
@@ -60,81 +71,583 @@
       outline: none;
     }
 
-    /* Ultra-minimalist bottom glass pill HUD */
-    .hud {
+    /* GPU-projected 3D Hover Floating Label Pill */
+    .floating-label {
       position: fixed;
-      left: 50%;
-      bottom: max(22px, env(safe-area-inset-bottom, 22px));
-      transform: translateX(-50%);
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 10px 7px 14px;
-      border-radius: 999px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .hud.dimmed {
-      opacity: 0.28;
-    }
-
-    .hud:hover,
-    .hud:focus-within {
-      opacity: 1;
-    }
-
-    .hud-hint {
+      left: 0;
+      top: 0;
+      z-index: 18;
       display: flex;
       align-items: center;
       gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(6, 9, 17, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-family: var(--mono);
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      padding-right: 6px;
+      color: var(--text-primary);
       white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 160ms ease;
     }
 
-    .hud-dot {
+    .floating-label.visible {
+      opacity: 1;
+    }
+
+    .floating-label .fl-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: var(--accent-orange);
-      box-shadow: 0 0 10px var(--accent-orange);
+      box-shadow: 0 0 8px var(--accent-orange);
+    }
+
+    /* Subtle degree telemetry top-right */
+    .angle-pill {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top, 18px));
+      right: 20px;
+      z-index: 20;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(10, 14, 24, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+
+    body.panel-open .angle-pill {
+      opacity: 0.25;
+    }
+
+    /* Spatial Info Card (Desktop Right Slide-in / Mobile Bottom Sheet) */
+    .info-panel {
+      position: fixed;
+      top: max(20px, env(safe-area-inset-top, 20px));
+      right: 20px;
+      bottom: max(92px, calc(env(safe-area-inset-bottom, 20px) + 74px));
+      z-index: 25;
+      width: clamp(328px, 30vw, 384px);
+      max-height: calc(100vh - 116px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: var(--text-primary);
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(28px, 0, 0);
+      transition: opacity 280ms ease, transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: pan-y;
+    }
+
+    .info-panel.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .sheet-handle {
+      display: none;
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      margin: 10px auto 2px;
+      flex-shrink: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 18px 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .panel-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-orange-bright);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .panel-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .panel-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .close-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .close-btn:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .panel-body {
+      padding: 16px 20px 20px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+    }
+
+    .panel-summary {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+    }
+
+    .status-chip.live {
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.36);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .status-chip.live::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .meta-row {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .meta-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    /* Stack Groups */
+    .stack-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stack-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tech-chip {
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Works Cards */
+    .project-card {
+      display: block;
+      text-decoration: none;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: inherit;
+      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    .project-card:hover {
+      border-color: rgba(255, 107, 0, 0.5);
+      background: rgba(255, 107, 0, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .project-card:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .project-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .project-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .project-star {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #fbbf24;
+      white-space: nowrap;
+    }
+
+    .project-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-bottom: 9px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mini-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Connect Section */
+    .email-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 10px 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 107, 0, 0.08);
+      border: 1px solid rgba(255, 107, 0, 0.34);
+    }
+
+    .email-addr {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #fed7aa;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 107, 0, 0.9);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, transform 140ms ease;
+    }
+
+    .copy-btn:hover {
+      background: #ff7a1a;
+      transform: translateY(-1px);
+    }
+
+    .copy-btn:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .social-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-primary);
+      transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+    }
+
+    .social-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .social-item:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .social-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .social-name {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .social-handle {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: max(20px, env(safe-area-inset-top, 20px));
+      transform: translate3d(-50%, -14px, 0);
+      z-index: 40;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    /* Dual-Cluster Minimalist Bottom Micro-HUD */
+    .hud-dock {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom, 18px));
+      transform: translateX(-50%);
+      z-index: 22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 10px;
+      max-width: calc(100vw - 20px);
+      transition: opacity 240ms ease;
+    }
+
+    .hud-dock.dimmed {
+      opacity: 0.28;
+    }
+
+    .hud-dock:hover,
+    .hud-dock:focus-within {
+      opacity: 1;
+    }
+
+    .hud-cluster {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 6px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .node-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .node-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .node-btn[aria-pressed="true"] {
+      color: #ffffff;
+      background: rgba(255, 107, 0, 0.16);
+      border-color: rgba(255, 107, 0, 0.48);
+    }
+
+    .node-btn .nb-idx {
+      color: var(--accent-orange-bright);
     }
 
     .divider {
       width: 1px;
-      height: 20px;
+      height: 18px;
       background: rgba(255, 255, 255, 0.12);
-    }
-
-    .swatches {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      margin: 0 2px;
     }
 
     .swatch-btn {
-      position: relative;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 1px solid transparent;
       background: transparent;
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
     }
 
     .swatch-btn:hover {
@@ -148,10 +661,10 @@
     }
 
     .swatch-orb {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 0 10px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 0 8px rgba(0, 0, 0, 0.5);
     }
 
     .orb-obsidian { background: linear-gradient(135deg, #334155 0%, #0f172a 52%, #ff6b00 100%); }
@@ -160,12 +673,12 @@
     .orb-glass    { background: linear-gradient(135deg, #ffffff 0%, #93c5fd 50%, #c084fc 100%); }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid transparent;
       background: transparent;
-      color: #cbd5e1;
+      color: var(--text-secondary);
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -183,37 +696,18 @@
       background: rgba(255, 107, 0, 0.12);
     }
 
+    .node-btn:focus-visible,
     .swatch-btn:focus-visible,
     .icon-btn:focus-visible {
       outline: 2px solid var(--accent-cyan);
       outline-offset: 2px;
     }
 
-    /* Subtle degree telemetry top-right (ultra clean) */
-    .angle-pill {
-      position: fixed;
-      top: max(18px, env(safe-area-inset-top, 18px));
-      right: 20px;
-      z-index: 20;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: rgba(10, 14, 24, 0.46);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: #94a3b8;
-      pointer-events: none;
-    }
-
-    /* Loading fadeveil */
+    /* Loading veil */
     .loader {
       position: fixed;
       inset: 0;
-      z-index: 30;
+      z-index: 35;
       display: grid;
       place-items: center;
       background: var(--bg-oled);
@@ -235,25 +729,92 @@
       animation: spin 0.9s linear infinite;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Studio capture mode hides all chrome for pure 3D WebP rendering */
-    body.capture-mode .hud,
+    /* Capture Mode hides ALL UI chrome for pure 3D WebP rendering */
+    body.capture-mode .hud-dock,
     body.capture-mode .angle-pill,
+    body.capture-mode .floating-label,
+    body.capture-mode .info-panel,
+    body.capture-mode .toast,
     body.capture-mode .loader {
       display: none !important;
     }
 
-    @media (max-width: 600px) {
-      .hud-hint, .divider-first { display: none; }
-      .hud { padding: 6px 10px; gap: 6px; }
-      .angle-pill { top: 14px; right: 14px; font-size: 10px; }
+    /* Tablet & Mobile Responsive Layouts */
+    @media (max-width: 900px) {
+      .hud-dock {
+        flex-wrap: wrap;
+        gap: 6px;
+        bottom: max(12px, env(safe-area-inset-bottom, 12px));
+      }
+      .info-panel {
+        bottom: max(126px, calc(env(safe-area-inset-bottom, 12px) + 114px));
+        max-height: calc(100vh - 152px);
+      }
+      .node-btn {
+        min-height: 34px;
+        padding: 0 9px;
+        font-size: 10.5px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .angle-pill {
+        top: max(12px, env(safe-area-inset-top, 12px));
+        right: 12px;
+        font-size: 10px;
+      }
+      .info-panel {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 48vh;
+        border-radius: 22px 22px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        transform: translate3d(0, 102%, 0);
+        padding-bottom: env(safe-area-inset-bottom, 10px);
+      }
+      .info-panel.open {
+        transform: translate3d(0, 0, 0);
+      }
+      .sheet-handle {
+        display: block;
+      }
+      .panel-header {
+        padding: 10px 16px 12px 18px;
+      }
+      .panel-body {
+        padding: 12px 16px 18px;
+      }
+      .hud-dock {
+        width: calc(100vw - 16px);
+      }
+      .hud-cluster {
+        padding: 4px 5px;
+        gap: 2px;
+      }
+      .node-btn {
+        min-height: 36px;
+        padding: 0 9px;
+        font-size: 10px;
+      }
+      .node-btn .nb-label {
+        display: none;
+      }
+      body.panel-open .hud-dock {
+        opacity: 0;
+        pointer-events: none;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .loader-ring { animation: none; }
+      .info-panel, .floating-label, .hud-dock, .toast { transition: none; }
     }
   </style>
 
@@ -274,41 +835,78 @@
 
   <div id="stage"></div>
 
+  <div id="floating-label" class="floating-label" aria-hidden="true">
+    <span id="fl-dot" class="fl-dot"></span>
+    <span id="fl-text">ABOUT</span>
+  </div>
+
   <div id="angle-pill" class="angle-pill" aria-hidden="true">360° · 000°</div>
 
-  <nav id="hud" class="hud" aria-label="3D view controls">
-    <div class="hud-hint" aria-hidden="true">
-      <span class="hud-dot"></span>
-      <span>Drag 360°</span>
+  <div id="toast" class="toast" role="status" aria-live="polite">Email copied</div>
+
+  <!-- Spatial Info Card (Desktop Right Drawer / Mobile Bottom Sheet) -->
+  <aside id="info-panel" class="info-panel" role="dialog" aria-modal="false" aria-labelledby="panel-title" aria-hidden="true">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <header class="panel-header">
+      <div>
+        <div id="panel-kicker" class="panel-kicker">01 // IDENTITY</div>
+        <h2 id="panel-title" class="panel-title">Nguyễn Hoàng Dinh</h2>
+        <p id="panel-subtitle" class="panel-subtitle"></p>
+      </div>
+      <button id="btn-close" class="close-btn" type="button" aria-label="Close info panel and reset camera">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </header>
+    <div id="panel-body" class="panel-body"></div>
+  </aside>
+
+  <!-- Minimalist Dual-Cluster Micro-HUD -->
+  <nav id="hud-dock" class="hud-dock" aria-label="Spatial navigation and 3D controls">
+    <div class="hud-cluster" role="group" aria-label="Interactive 3D nodes">
+      <button class="node-btn" type="button" data-node="about" aria-pressed="false" aria-label="01 About">
+        <span class="nb-idx">01</span><span class="nb-label">About</span>
+      </button>
+      <button class="node-btn" type="button" data-node="stack" aria-pressed="false" aria-label="02 Stack">
+        <span class="nb-idx">02</span><span class="nb-label">Stack</span>
+      </button>
+      <button class="node-btn" type="button" data-node="works" aria-pressed="false" aria-label="03 Works">
+        <span class="nb-idx">03</span><span class="nb-label">Works</span>
+      </button>
+      <button class="node-btn" type="button" data-node="connect" aria-pressed="false" aria-label="04 Connect">
+        <span class="nb-idx">04</span><span class="nb-label">Connect</span>
+      </button>
     </div>
-    <div class="divider divider-first" aria-hidden="true"></div>
-    <div class="swatches" role="group" aria-label="Material finish">
-      <button class="swatch-btn" data-preset="obsidian" aria-label="Obsidian Chrome finish" aria-pressed="true" title="Obsidian Chrome">
+
+    <div class="hud-cluster" role="group" aria-label="Material and camera controls">
+      <button class="swatch-btn" type="button" data-preset="obsidian" aria-label="Obsidian Chrome finish" aria-pressed="true" title="Obsidian Chrome">
         <span class="swatch-orb orb-obsidian" aria-hidden="true"></span>
       </button>
-      <button class="swatch-btn" data-preset="gold" aria-label="Solar Gold finish" aria-pressed="false" title="Solar Gold">
+      <button class="swatch-btn" type="button" data-preset="gold" aria-label="Solar Gold finish" aria-pressed="false" title="Solar Gold">
         <span class="swatch-orb orb-gold" aria-hidden="true"></span>
       </button>
-      <button class="swatch-btn" data-preset="cyber" aria-label="Cyber Cyan finish" aria-pressed="false" title="Cyber Cyan">
+      <button class="swatch-btn" type="button" data-preset="cyber" aria-label="Cyber Cyan finish" aria-pressed="false" title="Cyber Cyan">
         <span class="swatch-orb orb-cyber" aria-hidden="true"></span>
       </button>
-      <button class="swatch-btn" data-preset="glass" aria-label="Liquid Glass finish" aria-pressed="false" title="Liquid Glass">
+      <button class="swatch-btn" type="button" data-preset="glass" aria-label="Liquid Glass finish" aria-pressed="false" title="Liquid Glass">
         <span class="swatch-orb orb-glass" aria-hidden="true"></span>
       </button>
+      <div class="divider" aria-hidden="true"></div>
+      <button id="btn-spin" class="icon-btn" type="button" aria-label="Toggle 360 degree auto rotation" aria-pressed="true" title="Auto-rotate 360°">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <polyline points="21 3 21 9 15 9"/>
+        </svg>
+      </button>
+      <button id="btn-reset" class="icon-btn" type="button" aria-label="Reset camera view" title="Reset view (Esc / Double-click)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+        </svg>
+      </button>
     </div>
-    <div class="divider" aria-hidden="true"></div>
-    <button id="btn-spin" class="icon-btn" aria-label="Toggle 360 degree auto rotation" aria-pressed="true" title="Auto-rotate 360°">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-        <polyline points="21 3 21 9 15 9"/>
-      </svg>
-    </button>
-    <button id="btn-reset" class="icon-btn" aria-label="Reset camera view" title="Reset view (Double-click canvas)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
-      </svg>
-    </button>
   </nav>
 
   <script type="module">
@@ -318,17 +916,92 @@
     import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+    // Inline fallback mirrors ./data/profile.json so file:// local opens always work
+    let PROFILE_DATA = {
+      name: 'NGUYỄN HOÀNG DINH',
+      handle: '@nhdinhdev03',
+      role: 'Full-Stack Developer & Digital Product Engineer',
+      location: 'Vietnam (UTC+7)',
+      status: 'Open to Work',
+      about: {
+        kicker: '01 // IDENTITY',
+        title: 'Nguyễn Hoàng Dinh',
+        subtitle: 'Full-Stack Developer · UI/UX Craft',
+        summary: 'Turning ideas into finished, scalable web products — pairing clean backend architecture with dark, tactile, spatial interfaces.',
+        highlights: [
+          { label: 'Focus', value: 'Full-Stack Web & REST API Design' },
+          { label: 'Philosophy', value: 'Clarity, speed, zero clutter, real craft' },
+          { label: 'Exploring', value: 'Cloud Architecture, Microservices, AI Workflows' },
+          { label: 'Fun Fact', value: 'Still debugging with console.log() like a pro' }
+        ]
+      },
+      stack: {
+        kicker: '02 // TECH ARSENAL',
+        title: 'Core Stack',
+        subtitle: 'Languages, frameworks & creative tooling',
+        groups: [
+          { label: 'Backend & Systems', items: ['Java', 'Spring Boot', 'Spring Security / JWT', 'Node.js', 'C / C++'] },
+          { label: 'Frontend & 3D', items: ['React', 'Vite', 'Angular', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Sass'] },
+          { label: 'Data, Design & Workflow', items: ['SQL Server', 'MySQL', 'Git', 'Figma', 'Photoshop', 'AI Workflow'] }
+        ]
+      },
+      works: {
+        kicker: '03 // SELECTED WORKS',
+        title: 'Featured Projects',
+        subtitle: 'Public repositories on GitHub',
+        projects: [
+          { name: 'StyleStore', desc: 'Nền tảng thương mại điện tử thời trang với trải nghiệm mua sắm nhanh chóng, hiện đại và cá nhân hóa.', tags: ['JavaScript', 'E-Commerce', 'Web App'], url: 'https://github.com/nhdinhdev03/StyleStore', stars: 3 },
+          { name: 'Ticketez', desc: 'Nền tảng bán vé sự kiện toàn diện với kiến trúc backend dễ mở rộng và bảo trì.', tags: ['React', 'Spring Boot', 'SQL Server'], url: 'https://github.com/nhdinhdev03/ticketez', stars: 2 },
+          { name: 'BookWorld', desc: 'Nền tảng thương mại điện tử sách bảo mật, tích hợp giỏ hàng và thanh toán.', tags: ['Angular', 'Java', 'Spring Boot', 'SQL Server'], url: 'https://github.com/nhdinhdev03/BookWorld', stars: 2 },
+          { name: 'nhdinh-profile', desc: 'Hồ sơ cá nhân với giao diện hiện đại và thiết kế responsive đa thiết bị.', tags: ['React', 'TypeScript', 'Tailwind CSS'], url: 'https://github.com/nhdinhdev03/nhdinh-profile', stars: 3 },
+          { name: 'Spring Security JWT', desc: 'Hệ thống xác thực & phân quyền người dùng chuẩn REST API bằng JWT.', tags: ['Java', 'Spring Security', 'JWT'], url: 'https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token', stars: 1 }
+        ]
+      },
+      connect: {
+        kicker: '04 // CONNECT',
+        title: "Let's Build Together",
+        subtitle: 'Open to freelance projects & high-impact collaborations',
+        email: 'nhdinh.dev03@gmail.com',
+        links: [
+          { label: 'GitHub', handle: '@nhdinhdev03', url: 'https://github.com/nhdinhdev03', accent: '#f8fafc' },
+          { label: 'Facebook', handle: 'fb.com/nhdinh.dev', url: 'https://fb.com/nhdinh.dev', accent: '#60a5fa' },
+          { label: 'Instagram', handle: '@nhdinh.dev', url: 'https://instagram.com/nhdinh.dev', accent: '#f472b6' },
+          { label: 'TikTok', handle: '@nhdinh.dev', url: 'https://www.tiktok.com/@nhdinh.dev', accent: '#22d3ee' },
+          { label: 'Discord', handle: 'Join server', url: 'https://discord.gg/6UbbDqKKQN', accent: '#818cf8' }
+        ]
+      }
+    };
+
+    // Load external ./data/profile.json silently when served over HTTP(S)
+    if (location.protocol.startsWith('http')) {
+      fetch('./data/profile.json')
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => { if (data && data.about) PROFILE_DATA = data; })
+        .catch(() => {});
+    }
+
     const params = new URLSearchParams(window.location.search);
     const isCapture = params.get('capture') === '1';
     if (isCapture) document.body.classList.add('capture-mode');
 
     const stageEl = document.getElementById('stage');
     const loaderEl = document.getElementById('loader');
-    const hudEl = document.getElementById('hud');
+    const hudDockEl = document.getElementById('hud-dock');
     const anglePillEl = document.getElementById('angle-pill');
+    const floatingLabelEl = document.getElementById('floating-label');
+    const flDotEl = document.getElementById('fl-dot');
+    const flTextEl = document.getElementById('fl-text');
+    const toastEl = document.getElementById('toast');
+    const infoPanelEl = document.getElementById('info-panel');
+    const panelKickerEl = document.getElementById('panel-kicker');
+    const panelTitleEl = document.getElementById('panel-title');
+    const panelSubtitleEl = document.getElementById('panel-subtitle');
+    const panelBodyEl = document.getElementById('panel-body');
+    const btnClose = document.getElementById('btn-close');
     const btnSpin = document.getElementById('btn-spin');
     const btnReset = document.getElementById('btn-reset');
     const swatchBtns = Array.from(document.querySelectorAll('.swatch-btn'));
+    const nodeBtns = Array.from(document.querySelectorAll('.node-btn'));
 
     // Motion accessibility
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -343,27 +1016,27 @@
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.24;
+    renderer.toneMappingExposure = 1.26;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.setAttribute('role', 'img');
     renderer.domElement.setAttribute(
       'aria-label',
-      'NGUYỄN HOÀNG DINH interactive 3D 360 degree sculpture. Drag to orbit 360 degrees, scroll or pinch to zoom.'
+      'NGUYỄN HOÀNG DINH interactive 3D 360 degree sculpture. Drag to orbit, click 3D name or orbital artifacts to inspect About, Stack, Works, and Connect.'
     );
     stageEl.appendChild(renderer.domElement);
 
-    // Scene & Studio Environment Map for crisp metallic/glass PBR reflections
+    // Scene & Studio Environment Map
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x030508, 0.018);
+    scene.fog = new THREE.FogExp2(0x030508, 0.016);
 
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
-    scene.environmentIntensity = 1.15;
+    scene.environmentIntensity = 1.18;
 
-    // Camera (FOV 40° for architectural sculptural proportions)
+    // Camera
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 180);
-    camera.position.set(0, 1.35, 13.5);
+    camera.position.set(0, 1.4, 14);
     camera.lookAt(0, 0, 0);
 
     // Full 360° Interactive OrbitControls
@@ -376,13 +1049,13 @@
     controls.zoomSpeed = 0.8;
     controls.minPolarAngle = 0.15;
     controls.maxPolarAngle = Math.PI - 0.15;
-    controls.minDistance = 5.2;
+    controls.minDistance = 4.5;
     controls.maxDistance = 64;
     controls.autoRotate = !isCapture && !prefersReducedMotion;
-    controls.autoRotateSpeed = 1.65;
+    controls.autoRotateSpeed = 1.5;
     controls.target.set(0, 0, 0);
 
-    // Lighting Rig (Ambient fill + Key + Front/Back Titanium Fill + Dual Chromatic Rim + Pointer Light)
+    // Lighting Rig
     const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.55);
     scene.add(ambientLight);
 
@@ -398,15 +1071,15 @@
     backFill.position.set(2, 2.2, -11);
     scene.add(backFill);
 
-    const rimOrange = new THREE.PointLight(0xff6b00, 42, 32, 1.55);
+    const rimOrange = new THREE.PointLight(0xff6b00, 44, 34, 1.5);
     rimOrange.position.set(-7.5, 2.8, 5.2);
     scene.add(rimOrange);
 
-    const rimCyan = new THREE.PointLight(0x38bdf8, 38, 32, 1.55);
+    const rimCyan = new THREE.PointLight(0x38bdf8, 40, 34, 1.5);
     rimCyan.position.set(7.6, -2.0, -5.2);
     scene.add(rimCyan);
 
-    const backRimViolet = new THREE.PointLight(0x8b5cf6, 28, 30, 1.65);
+    const backRimViolet = new THREE.PointLight(0x8b5cf6, 28, 32, 1.65);
     backRimViolet.position.set(0, 4.0, -7.5);
     scene.add(backRimViolet);
 
@@ -414,11 +1087,10 @@
     pointerLight.position.set(0, 1.4, 6.4);
     scene.add(pointerLight);
 
-    // Shared sculptural group (centers everything at world origin)
     const sculptureGroup = new THREE.Group();
     scene.add(sculptureGroup);
 
-    // Material Presets (Dual material array: [0] = front/back faces, [1] = extruded 3D bevel sides)
+    // Material Presets
     const presetDefs = {
       obsidian: {
         face: { color: 0x263248, metalness: 0.90, roughness: 0.16, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 1.95 },
@@ -430,8 +1102,8 @@
         pointer: 0xff944d
       },
       gold: {
-        face: { color: 0xf7d070, metalness: 0.98, roughness: 0.14, clearcoat: 0.9, clearcoatRoughness: 0.1, envMapIntensity: 1.65 },
-        side: { color: 0x92400e, emissive: 0xb45309, emissiveIntensity: 0.22, metalness: 0.96, roughness: 0.22, clearcoat: 0.6 },
+        face: { color: 0xf7d070, metalness: 0.98, roughness: 0.14, clearcoat: 0.9, clearcoatRoughness: 0.1, envMapIntensity: 1.7 },
+        side: { color: 0x92400e, emissive: 0xb45309, emissiveIntensity: 0.24, metalness: 0.96, roughness: 0.22, clearcoat: 0.65 },
         ringA: 0xfbbf24,
         ringB: 0xfde68a,
         rimA: 0xf59e0b,
@@ -439,8 +1111,8 @@
         pointer: 0xfde047
       },
       cyber: {
-        face: { color: 0x0b1120, metalness: 0.92, roughness: 0.14, clearcoat: 1.0, clearcoatRoughness: 0.07, envMapIntensity: 1.5 },
-        side: { color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.34, metalness: 0.9, roughness: 0.16, clearcoat: 0.9 },
+        face: { color: 0x162238, metalness: 0.92, roughness: 0.14, clearcoat: 1.0, clearcoatRoughness: 0.07, envMapIntensity: 1.85 },
+        side: { color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.36, metalness: 0.9, roughness: 0.16, clearcoat: 0.9 },
         ringA: 0x38bdf8,
         ringB: 0xa78bfa,
         rimA: 0x06b6d4,
@@ -459,12 +1131,12 @@
           iridescenceIOR: 1.35,
           clearcoat: 1.0,
           clearcoatRoughness: 0.04,
-          envMapIntensity: 1.85
+          envMapIntensity: 1.9
         },
         side: {
           color: 0x93c5fd,
           emissive: 0x6366f1,
-          emissiveIntensity: 0.24,
+          emissiveIntensity: 0.26,
           metalness: 0.25,
           roughness: 0.1,
           transmission: 0.55,
@@ -483,40 +1155,38 @@
     const faceMat = new THREE.MeshPhysicalMaterial(presetDefs.obsidian.face);
     const sideMat = new THREE.MeshPhysicalMaterial(presetDefs.obsidian.side);
 
-    // 3D Spatial Orbital Halo Rings + Orbiting Micro-Nodes
+    // Orbital Rings
     const ringAMat = new THREE.MeshStandardMaterial({
       color: presetDefs.obsidian.ringA,
       emissive: presetDefs.obsidian.ringA,
       emissiveIntensity: 0.45,
       metalness: 0.9,
-      roughness: 0.2
+      roughness: 0.2,
+      transparent: true,
+      opacity: 0.92
     });
     const ringBMat = new THREE.MeshStandardMaterial({
       color: presetDefs.obsidian.ringB,
       emissive: presetDefs.obsidian.ringB,
       emissiveIntensity: 0.45,
       metalness: 0.9,
-      roughness: 0.2
+      roughness: 0.2,
+      transparent: true,
+      opacity: 0.85
     });
 
-    const ringAGeo = new THREE.TorusGeometry(6.95, 0.022, 16, 180);
+    const RING_A_RADIUS = 6.95;
+    const RING_B_RADIUS = 7.55;
+
+    const ringAGeo = new THREE.TorusGeometry(RING_A_RADIUS, 0.02, 16, 180);
     const ringAMesh = new THREE.Mesh(ringAGeo, ringAMat);
     const ringAGroup = new THREE.Group();
     ringAGroup.position.y = -0.42;
     ringAGroup.rotation.set(Math.PI * 0.485, 0.10, 0.04);
     ringAGroup.add(ringAMesh);
-
-    // Luminous satellite nodes riding Ring A
-    const satGeo = new THREE.SphereGeometry(0.078, 16, 16);
-    const satMatA = new THREE.MeshBasicMaterial({ color: 0xffedd5 });
-    const sat1 = new THREE.Mesh(satGeo, satMatA);
-    sat1.position.set(6.95, 0, 0);
-    const sat2 = new THREE.Mesh(satGeo, satMatA);
-    sat2.position.set(-6.95, 0, 0);
-    ringAGroup.add(sat1, sat2);
     sculptureGroup.add(ringAGroup);
 
-    const ringBGeo = new THREE.TorusGeometry(7.55, 0.014, 16, 180);
+    const ringBGeo = new THREE.TorusGeometry(RING_B_RADIUS, 0.014, 16, 180);
     const ringBMesh = new THREE.Mesh(ringBGeo, ringBMat);
     const ringBGroup = new THREE.Group();
     ringBGroup.position.y = -0.42;
@@ -524,25 +1194,7 @@
     ringBGroup.add(ringBMesh);
     sculptureGroup.add(ringBGroup);
 
-    // Subtle spatial floor reflection halo (anchors 3D depth cleanly)
-    const floorRings = new THREE.Group();
-    floorRings.position.y = -1.68;
-    const floorMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.12,
-      side: THREE.DoubleSide
-    });
-    const floorGeo1 = new THREE.RingGeometry(4.4, 4.44, 128);
-    const floorMesh1 = new THREE.Mesh(floorGeo1, floorMat);
-    floorMesh1.rotation.x = -Math.PI / 2;
-    const floorGeo2 = new THREE.RingGeometry(6.2, 6.225, 128);
-    const floorMesh2 = new THREE.Mesh(floorGeo2, floorMat);
-    floorMesh2.rotation.x = -Math.PI / 2;
-    floorRings.add(floorMesh1, floorMesh2);
-    scene.add(floorRings);
-
-    // Volumetric Deep-Space Particle Dust (Points + BufferGeometry, soft circular sprite)
+    // Shared glow sprite texture (reused by particles + node halos)
     function createGlowSpriteTexture() {
       const c = document.createElement('canvas');
       c.width = 64;
@@ -559,6 +1211,169 @@
       return tex;
     }
 
+    const spriteTex = createGlowSpriteTexture();
+
+    // =====================================================================
+    // INTERACTIVE 3D ORBITAL ARTIFACTS (4 Hotspots with Invisible Hitboxes)
+    // =====================================================================
+    const sharedHitGeo = new THREE.SphereGeometry(0.68, 12, 12);
+    const sharedHitMat = new THREE.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0,
+      depthWrite: false
+    });
+    const sharedHaloRingGeo = new THREE.TorusGeometry(0.46, 0.012, 10, 48);
+
+    const artifactSpecs = [
+      {
+        id: 'about',
+        index: '01',
+        label: 'ABOUT',
+        colorHex: 0xff7a1a,
+        cssColor: '#ff7a1a',
+        ringGroup: ringAGroup,
+        radius: RING_A_RADIUS,
+        baseAngle: 0.42, // Front-right foreground on landing
+        speed: 0.12,
+        buildGeo: () => new THREE.OctahedronGeometry(0.31, 0)
+      },
+      {
+        id: 'stack',
+        index: '02',
+        label: 'STACK',
+        colorHex: 0x38bdf8,
+        cssColor: '#38bdf8',
+        ringGroup: ringBGroup,
+        radius: RING_B_RADIUS,
+        baseAngle: 2.38, // Back-left
+        speed: -0.095,
+        buildGeo: () => new THREE.IcosahedronGeometry(0.30, 0)
+      },
+      {
+        id: 'works',
+        index: '03',
+        label: 'WORKS',
+        colorHex: 0xa78bfa,
+        cssColor: '#a78bfa',
+        ringGroup: ringAGroup,
+        radius: RING_A_RADIUS,
+        baseAngle: 3.55, // Back-left balanced opposite About
+        speed: 0.12,
+        buildGeo: () => new THREE.TorusKnotGeometry(0.20, 0.062, 64, 10, 2, 3)
+      },
+      {
+        id: 'connect',
+        index: '04',
+        label: 'CONNECT',
+        colorHex: 0x34d399,
+        cssColor: '#34d399',
+        ringGroup: ringBGroup,
+        radius: RING_B_RADIUS,
+        baseAngle: -0.58, // Front-left balanced
+        speed: -0.095,
+        buildGeo: () => new THREE.DodecahedronGeometry(0.29, 0)
+      }
+    ];
+
+    const artifacts = [];
+    const raycastTargets = [];
+    const disposableGeos = [ringAGeo, ringBGeo, sharedHitGeo, sharedHaloRingGeo];
+    const disposableMats = [faceMat, sideMat, ringAMat, ringBMat, sharedHitMat];
+
+    for (const spec of artifactSpecs) {
+      const container = new THREE.Group();
+      const geo = spec.buildGeo();
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: spec.colorHex,
+        emissive: spec.colorHex,
+        emissiveIntensity: 0.42,
+        metalness: 0.85,
+        roughness: 0.16,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08,
+        transparent: true,
+        opacity: 0.96
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      container.add(mesh);
+
+      // Sleek orbital jewel halo around each artifact
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: spec.colorHex,
+        transparent: true,
+        opacity: 0.42,
+        side: THREE.DoubleSide
+      });
+      const haloMesh = new THREE.Mesh(sharedHaloRingGeo, haloMat);
+      container.add(haloMesh);
+
+      // Lightweight emissive glow sprite (no heavy post-processing bloom!)
+      const glowMat = new THREE.SpriteMaterial({
+        map: spriteTex,
+        color: spec.colorHex,
+        transparent: true,
+        opacity: 0.42,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const glowSprite = new THREE.Sprite(glowMat);
+      glowSprite.scale.set(1.25, 1.25, 1);
+      container.add(glowSprite);
+
+      // Invisible 1.7x hitbox for effortless mobile tapping & raycasting
+      const hitbox = new THREE.Mesh(sharedHitGeo, sharedHitMat);
+      hitbox.userData.nodeId = spec.id;
+      container.add(hitbox);
+
+      // Initial placement on tilted orbital ring
+      container.position.set(
+        Math.cos(spec.baseAngle) * spec.radius,
+        Math.sin(spec.baseAngle) * spec.radius,
+        0
+      );
+      spec.ringGroup.add(container);
+
+      disposableGeos.push(geo);
+      disposableMats.push(mat, haloMat, glowMat);
+      raycastTargets.push(hitbox);
+
+      artifacts.push({
+        ...spec,
+        container,
+        mesh,
+        mat,
+        haloMesh,
+        haloMat,
+        glowSprite,
+        glowMat,
+        hitbox,
+        angle: spec.baseAngle,
+        currentScale: 1,
+        targetScale: 1
+      });
+    }
+
+    // Subtle spatial floor reflection rings
+    const floorRings = new THREE.Group();
+    floorRings.position.y = -1.7;
+    const floorMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.11,
+      side: THREE.DoubleSide
+    });
+    const floorGeo1 = new THREE.RingGeometry(4.4, 4.44, 128);
+    const floorMesh1 = new THREE.Mesh(floorGeo1, floorMat);
+    floorMesh1.rotation.x = -Math.PI / 2;
+    const floorGeo2 = new THREE.RingGeometry(6.2, 6.225, 128);
+    const floorMesh2 = new THREE.Mesh(floorGeo2, floorMat);
+    floorMesh2.rotation.x = -Math.PI / 2;
+    floorRings.add(floorMesh1, floorMesh2);
+    scene.add(floorRings);
+    disposableGeos.push(floorGeo1, floorGeo2);
+    disposableMats.push(floorMat);
+
+    // Volumetric Deep-Space Dust Particles (deterministic PRNG)
     const particleCount = 720;
     const pPositions = new Float32Array(particleCount * 3);
     const pColors = new Float32Array(particleCount * 3);
@@ -566,7 +1381,6 @@
     const cCyan = new THREE.Color(0x38bdf8);
     const cWhite = new THREE.Color(0xe2e8f0);
 
-    // Deterministic pseudo-random for crisp reproducible capture frames
     let seed = 4207;
     const rand = () => {
       seed = (seed * 16807) % 2147483647;
@@ -591,7 +1405,6 @@
     const particleGeo = new THREE.BufferGeometry();
     particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
     particleGeo.setAttribute('color', new THREE.BufferAttribute(pColors, 3));
-    const spriteTex = createGlowSpriteTexture();
     const particleMat = new THREE.PointsMaterial({
       size: 0.13,
       map: spriteTex,
@@ -603,8 +1416,10 @@
     });
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
+    disposableGeos.push(particleGeo);
+    disposableMats.push(particleMat);
 
-    // Responsive camera distance calculation so "NGUYỄN HOÀNG DINH" always fits cleanly
+    // Responsive camera math
     let baseRadius = 14.2;
     let textHalfWidth = 6.2;
 
@@ -619,33 +1434,65 @@
 
     function syncCameraBounds(dist) {
       controls.maxDistance = Math.max(dist * 1.9, 32);
-      controls.minDistance = Math.max(Math.min(dist * 0.42, 7.5), 4.5);
+      controls.minDistance = Math.max(Math.min(dist * 0.42, 7.5), 4.2);
       scene.fog.density = 0.016 * Math.min(1, 14.5 / Math.max(dist, 14.5));
     }
 
-    function resetCamera(instant = false) {
+    function getOverviewPose() {
       const w = stageEl.clientWidth || window.innerWidth;
       const h = stageEl.clientHeight || window.innerHeight;
-      baseRadius = computeIdealDistance(w, h);
-      syncCameraBounds(baseRadius);
-      const targetPos = new THREE.Vector3(baseRadius * 0.14, baseRadius * 0.22, baseRadius * 0.965);
-      if (instant) {
-        camera.position.copy(targetPos);
-        controls.target.set(0, 0, 0);
+      const dist = computeIdealDistance(w, h);
+      return {
+        dist,
+        pos: new THREE.Vector3(dist * 0.14, dist * 0.22, dist * 0.965),
+        target: new THREE.Vector3(0, 0, 0)
+      };
+    }
+
+    // State: Fly-To camera, selection, hover, dragging
+    const flyTo = {
+      active: false,
+      targetPos: new THREE.Vector3(),
+      targetLook: new THREE.Vector3()
+    };
+
+    let selectedId = null; // 'about' | 'stack' | 'works' | 'connect' | 'identity' | null
+    let hoveredId = null;
+    let isDragging = false;
+    let savedAutoRotate = !isCapture && !prefersReducedMotion;
+    let textMesh = null;
+    let textGeo = null;
+    let textScaleCurrent = 1;
+    let textHitTarget = null;
+    let currentRingScale = 1;
+
+    function startFlyTo(pos, look) {
+      flyTo.active = true;
+      flyTo.targetPos.copy(pos);
+      flyTo.targetLook.copy(look);
+      if (prefersReducedMotion) {
+        camera.position.copy(pos);
+        controls.target.copy(look);
         controls.update();
-      } else {
-        resetAnim = {
-          active: true,
-          from: camera.position.clone(),
-          to: targetPos,
-          t: 0
-        };
+        flyTo.active = false;
       }
     }
 
-    let resetAnim = { active: false, from: new THREE.Vector3(), to: new THREE.Vector3(), t: 0 };
+    function resetCamera(instant = false) {
+      const pose = getOverviewPose();
+      baseRadius = pose.dist;
+      syncCameraBounds(baseRadius);
+      if (instant || prefersReducedMotion) {
+        flyTo.active = false;
+        camera.position.copy(pose.pos);
+        controls.target.copy(pose.target);
+        controls.update();
+      } else {
+        startFlyTo(pose.pos, pose.target);
+      }
+    }
 
-    // ResizeObserver (ui-ux-pro-max guideline #47)
+    // ResizeObserver (ui-ux-pro-max #47)
     function handleResize() {
       const width = stageEl.clientWidth || window.innerWidth;
       const height = stageEl.clientHeight || window.innerHeight;
@@ -654,11 +1501,11 @@
       renderer.setSize(width, height, false);
       const nextDist = computeIdealDistance(width, height);
       syncCameraBounds(nextDist);
-      if (Math.abs(nextDist - baseRadius) > 0.25) {
+      if (!selectedId && Math.abs(nextDist - baseRadius) > 0.25) {
         baseRadius = nextDist;
-        const dir = camera.position.clone().normalize();
+        const dir = camera.position.clone().sub(controls.target).normalize();
         if (dir.lengthSq() < 0.001) dir.set(0.14, 0.22, 0.965).normalize();
-        camera.position.copy(dir.multiplyScalar(baseRadius));
+        camera.position.copy(controls.target).add(dir.multiplyScalar(baseRadius));
         controls.update();
         renderer.render(scene, camera);
       }
@@ -667,9 +1514,7 @@
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(stageEl);
 
-    // Load custom Vietnamese Be Vietnam Pro ExtraBold 3D typeface JSON
-    let textMesh = null;
-    let textGeo = null;
+    // Load custom Vietnamese 3D font JSON
     let resolveReady;
     window.__captureReady = new Promise(r => { resolveReady = r; });
 
@@ -691,20 +1536,34 @@
 
         textGeo.computeBoundingBox();
         const box = textGeo.boundingBox;
-        const centerX = (box.max.x + box.min.x) * 0.5;
-        const centerY = (box.max.y + box.min.y) * 0.5;
-        const centerZ = (box.max.z + box.min.z) * 0.5;
-        textGeo.translate(-centerX, -centerY, -centerZ);
+        const cx = (box.max.x + box.min.x) * 0.5;
+        const cy = (box.max.y + box.min.y) * 0.5;
+        const cz = (box.max.z + box.min.z) * 0.5;
+        textGeo.translate(-cx, -cy, -cz);
         textGeo.computeVertexNormals();
 
-        textHalfWidth = (box.max.x - box.min.x) * 0.52;
-        textMesh = new THREE.Mesh(textGeo, [faceMat, sideMat]);
-        sculptureGroup.add(textMesh);
+        const width = box.max.x - box.min.x;
+        const height = box.max.y - box.min.y;
+        const depth = box.max.z - box.min.z;
+        textHalfWidth = width * 0.52;
 
-        // Fit orbital rings precisely around actual measured text bounding radius
-        const ringScale = Math.max((box.max.x - box.min.x) / 11.4, 0.92);
-        ringAGroup.scale.setScalar(ringScale);
-        ringBGroup.scale.setScalar(ringScale);
+        textMesh = new THREE.Mesh(textGeo, [faceMat, sideMat]);
+        textMesh.userData.nodeId = 'identity';
+        sculptureGroup.add(textMesh);
+        disposableGeos.push(textGeo);
+
+        // Generous invisible box hitbox for effortless clicking on center 3D name
+        const nameHitGeo = new THREE.BoxGeometry(width + 0.35, height + 0.35, depth + 0.5);
+        textHitTarget = new THREE.Mesh(nameHitGeo, sharedHitMat);
+        textHitTarget.userData.nodeId = 'identity';
+        sculptureGroup.add(textHitTarget);
+        disposableGeos.push(nameHitGeo);
+        raycastTargets.push(textHitTarget);
+
+        // Fit orbital rings cleanly around measured text width
+        currentRingScale = Math.max(width / 11.4, 0.92);
+        ringAGroup.scale.setScalar(currentRingScale);
+        ringBGroup.scale.setScalar(currentRingScale);
 
         handleResize();
         resetCamera(true);
@@ -725,7 +1584,6 @@
       const p = presetDefs[name];
       if (!p) return;
 
-      // Reset optical transmission fields before applying next preset
       faceMat.transmission = 0;
       faceMat.thickness = 0;
       faceMat.iridescence = 0;
@@ -778,61 +1636,450 @@
       });
     }
 
-    swatchBtns.forEach(btn => {
-      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    swatchBtns.forEach(btn => btn.addEventListener('click', () => applyPreset(btn.dataset.preset)));
+
+    // =====================================================================
+    // SPATIAL INFO PANEL RENDERING (from PROFILE_DATA)
+    // =====================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderPanelContent(nodeId) {
+      const key = nodeId === 'identity' ? 'about' : nodeId;
+      panelBodyEl.innerHTML = '';
+
+      if (key === 'about') {
+        const d = PROFILE_DATA.about;
+        panelKickerEl.textContent = d.kicker;
+        panelTitleEl.textContent = d.title;
+        panelSubtitleEl.textContent = d.subtitle;
+        panelBodyEl.innerHTML = `
+          <div class="badge-row">
+            <span class="status-chip live">${escapeHtml(PROFILE_DATA.status)}</span>
+            <span class="status-chip">${escapeHtml(PROFILE_DATA.location)}</span>
+          </div>
+          <p class="panel-summary">${escapeHtml(d.summary)}</p>
+          <div class="meta-list">
+            ${d.highlights.map(h => `
+              <div class="meta-row">
+                <div class="meta-label">${escapeHtml(h.label)}</div>
+                <div class="meta-value">${escapeHtml(h.value)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (key === 'stack') {
+        const d = PROFILE_DATA.stack;
+        panelKickerEl.textContent = d.kicker;
+        panelTitleEl.textContent = d.title;
+        panelSubtitleEl.textContent = d.subtitle;
+        panelBodyEl.innerHTML = d.groups.map(g => `
+          <div class="stack-group">
+            <div class="stack-label">${escapeHtml(g.label)}</div>
+            <div class="chip-wrap">
+              ${g.items.map(item => `<span class="tech-chip">${escapeHtml(item)}</span>`).join('')}
+            </div>
+          </div>
+        `).join('');
+      } else if (key === 'works') {
+        const d = PROFILE_DATA.works;
+        panelKickerEl.textContent = d.kicker;
+        panelTitleEl.textContent = d.title;
+        panelSubtitleEl.textContent = d.subtitle;
+        panelBodyEl.innerHTML = d.projects.map(p => `
+          <a class="project-card" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+            <div class="project-head">
+              <span class="project-name">${escapeHtml(p.name)}</span>
+              <span class="project-star">★ ${p.stars}</span>
+            </div>
+            <p class="project-desc">${escapeHtml(p.desc)}</p>
+            <div class="project-tags">
+              ${p.tags.map(t => `<span class="mini-tag">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </a>
+        `).join('');
+      } else if (key === 'connect') {
+        const d = PROFILE_DATA.connect;
+        panelKickerEl.textContent = d.kicker;
+        panelTitleEl.textContent = d.title;
+        panelSubtitleEl.textContent = d.subtitle;
+        panelBodyEl.innerHTML = `
+          <div class="email-box">
+            <span class="email-addr">${escapeHtml(d.email)}</span>
+            <button id="btn-copy-email" class="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="social-grid">
+            ${d.links.map(l => `
+              <a class="social-item" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">
+                <span class="social-left">
+                  <span class="social-dot" style="background:${escapeHtml(l.accent)};box-shadow:0 0 8px ${escapeHtml(l.accent)}"></span>
+                  <span class="social-name">${escapeHtml(l.label)}</span>
+                </span>
+                <span class="social-handle">${escapeHtml(l.handle)}</span>
+              </a>
+            `).join('')}
+          </div>
+        `;
+        const copyBtn = document.getElementById('btn-copy-email');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(d.email);
+            } catch {
+              const ta = document.createElement('textarea');
+              ta.value = d.email;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            copyBtn.textContent = 'Copied';
+            showToast(`Copied ${d.email}`);
+            setTimeout(() => { if (copyBtn) copyBtn.textContent = 'Copy'; }, 1800);
+          });
+        }
+      }
+    }
+
+    // Compute camera Fly-To target with framing offset so Info Card never covers the focused object
+    function focusNodeCamera(nodeId) {
+      const w = stageEl.clientWidth || window.innerWidth;
+      const h = stageEl.clientHeight || window.innerHeight;
+      const isMobile = w < 768;
+
+      if (nodeId === 'identity') {
+        const pose = getOverviewPose();
+        const dist = isMobile ? pose.dist * 1.05 : pose.dist * 0.98;
+        const camPos = new THREE.Vector3(0, dist * 0.14, dist);
+        const look = new THREE.Vector3(
+          isMobile ? 0 : dist * 0.15,
+          isMobile ? -1.8 : -0.1,
+          0
+        );
+        startFlyTo(camPos, look);
+        return;
+      }
+
+      const art = artifacts.find(a => a.id === nodeId);
+      if (!art) return;
+
+      const worldPos = new THREE.Vector3();
+      art.container.getWorldPosition(worldPos);
+
+      // Keep toast clear of the right-hand info panel on mid-width screens
+      if (nodeId === 'connect' && w >= 768 && w <= 1180) {
+        toastEl.style.left = '28%';
+      } else {
+        toastEl.style.left = '50%';
+      }
+
+      // Outward radial vector + gentle diagonal tangential swing so the 3D jewel pops cleanly away from text spine
+      const outward = worldPos.clone().setY(0).normalize();
+      if (outward.lengthSq() < 0.001) outward.set(0, 0, 1);
+      const tangent = new THREE.Vector3(-outward.z, 0, outward.x);
+      const diagonalDir = outward.clone().multiplyScalar(0.84).addScaledVector(tangent, 0.54).normalize();
+
+      const focusDist = isMobile ? 5.9 : 5.2;
+      const camPos = worldPos.clone()
+        .addScaledVector(diagonalDir, focusDist)
+        .add(new THREE.Vector3(0, isMobile ? 1.55 : 1.75, 0));
+
+      // Compute camera right vector at destination so object shifts nicely to the left (desktop) or top (mobile)
+      const forward = worldPos.clone().sub(camPos).normalize();
+      const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+      const lookTarget = worldPos.clone();
+
+      if (isMobile) {
+        // Shift target downward so artifact sits cleanly above the 48vh bottom sheet
+        lookTarget.y -= 0.72;
+      } else {
+        // Shift target right so artifact sits in the visible left/center ~60%
+        lookTarget.addScaledVector(right, 0.96);
+      }
+
+      startFlyTo(camPos, lookTarget);
+    }
+
+    function syncNodeButtons() {
+      const activeKey = selectedId === 'identity' ? 'about' : selectedId;
+      nodeBtns.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.node === activeKey));
+      });
+    }
+
+    function selectNode(nodeId) {
+      if (isCapture) return;
+      if (!nodeId) {
+        closePanel();
+        return;
+      }
+
+      // Pause auto-rotate while inspecting
+      if (selectedId === null) {
+        savedAutoRotate = controls.autoRotate;
+      }
+      controls.autoRotate = false;
+      syncSpinButton();
+
+      selectedId = nodeId;
+      renderPanelContent(nodeId);
+      panelBodyEl.scrollTop = 0;
+
+      infoPanelEl.classList.add('open');
+      infoPanelEl.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('panel-open');
+      floatingLabelEl.classList.remove('visible');
+
+      syncNodeButtons();
+      focusNodeCamera(nodeId);
+    }
+
+    function closePanel() {
+      if (selectedId === null) return;
+      selectedId = null;
+      infoPanelEl.classList.remove('open');
+      infoPanelEl.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('panel-open');
+      syncNodeButtons();
+
+      controls.autoRotate = savedAutoRotate && !prefersReducedMotion;
+      toastEl.style.left = '50%';
+      syncSpinButton();
+      resetCamera(false);
+    }
+
+    // Quick-nav node buttons
+    nodeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.node;
+        if (selectedId === id) {
+          closePanel();
+        } else {
+          selectNode(id);
+        }
+      });
     });
 
-    // Spin toggle & Reset actions
+    btnClose.addEventListener('click', closePanel);
+
+    // Spin & Reset controls
     function syncSpinButton() {
       btnSpin.setAttribute('aria-pressed', String(controls.autoRotate));
     }
 
     btnSpin.addEventListener('click', () => {
-      controls.autoRotate = !controls.autoRotate;
+      if (selectedId) {
+        savedAutoRotate = !savedAutoRotate;
+        controls.autoRotate = savedAutoRotate;
+      } else {
+        controls.autoRotate = !controls.autoRotate;
+        savedAutoRotate = controls.autoRotate;
+      }
       syncSpinButton();
     });
 
-    btnReset.addEventListener('click', () => resetCamera(false));
-    renderer.domElement.addEventListener('dblclick', () => resetCamera(false));
+    btnReset.addEventListener('click', () => {
+      if (selectedId) {
+        closePanel();
+      } else {
+        resetCamera(false);
+      }
+    });
 
-    // Drag UX feedback
+    // Full Keyboard Accessibility: ArrowLeft/ArrowRight cycle nodes, Enter opens, Esc closes & resets
+    const nodeOrder = ['about', 'stack', 'works', 'connect'];
+    window.addEventListener('keydown', e => {
+      if (isCapture) return;
+      if (e.key === 'Escape') {
+        if (selectedId) {
+          closePanel();
+        } else {
+          resetCamera(false);
+        }
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const activeKey = selectedId === 'identity' ? 'about' : selectedId;
+        const idx = activeKey ? nodeOrder.indexOf(activeKey) : (dir === 1 ? -1 : 0);
+        const nextIdx = (idx + dir + nodeOrder.length) % nodeOrder.length;
+        selectNode(nodeOrder[nextIdx]);
+      } else if (e.key === 'Enter' && document.activeElement === renderer.domElement) {
+        selectNode(hoveredId || selectedId || 'about');
+      }
+    });
+
+    // OrbitControls interrupt — immediately yields Fly-To authority to user!
     controls.addEventListener('start', () => {
-      resetAnim.active = false;
+      flyTo.active = false;
+      isDragging = true;
+      hoveredId = null;
+      floatingLabelEl.classList.remove('visible');
       stageEl.classList.add('dragging');
-      hudEl.classList.add('dimmed');
+      stageEl.classList.remove('hovering');
+      hudDockEl.classList.add('dimmed');
     });
+
     controls.addEventListener('end', () => {
+      isDragging = false;
       stageEl.classList.remove('dragging');
-      hudEl.classList.remove('dimmed');
+      hudDockEl.classList.remove('dimmed');
     });
 
-    // Smooth pointer-tracking rim highlight
-    const pointerTarget = new THREE.Vector2(0, 0);
-    const pointerCurrent = new THREE.Vector2(0, 0);
+    // =====================================================================
+    // SINGLE SHARED RAYCASTER — DRAG VS CLICK DISTINCTION (< 6px, < 300ms)
+    // =====================================================================
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2(-10, -10);
+    const pointerTargetLight = new THREE.Vector2(0, 0);
+    const pointerCurrentLight = new THREE.Vector2(0, 0);
 
-    window.addEventListener('pointermove', e => {
+    let downPos = { x: 0, y: 0, t: 0 };
+    let pointerInside = false;
+
+    function updatePointerNDC(e) {
       const rect = renderer.domElement.getBoundingClientRect();
-      pointerTarget.x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
-      pointerTarget.y = -((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 + 1;
+      pointerNDC.x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
+      pointerNDC.y = -((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 + 1;
+      pointerTargetLight.copy(pointerNDC);
+    }
+
+    function pickNode(e) {
+      if (!raycastTargets.length) return null;
+      updatePointerNDC(e);
+      raycaster.setFromCamera(pointerNDC, camera);
+      const hits = raycaster.intersectObjects(raycastTargets, false);
+      if (hits.length === 0) return null;
+      // Prioritize small orbital artifacts over giant center name box when overlapping
+      const artHit = hits.find(h => h.object.userData.nodeId !== 'identity');
+      return (artHit || hits[0]).object.userData.nodeId || null;
+    }
+
+    renderer.domElement.addEventListener('pointerdown', e => {
+      downPos = { x: e.clientX, y: e.clientY, t: performance.now() };
+      updatePointerNDC(e);
+    });
+
+    renderer.domElement.addEventListener('pointermove', e => {
+      pointerInside = true;
+      updatePointerNDC(e);
+      if (isDragging || isCapture || e.pointerType === 'touch') return;
+
+      const hitId = pickNode(e);
+      if (hitId !== hoveredId) {
+        hoveredId = hitId;
+        stageEl.classList.toggle('hovering', Boolean(hoveredId));
+      }
     }, { passive: true });
+
+    renderer.domElement.addEventListener('pointerleave', () => {
+      pointerInside = false;
+      hoveredId = null;
+      stageEl.classList.remove('hovering');
+      floatingLabelEl.classList.remove('visible');
+    });
+
+    renderer.domElement.addEventListener('pointerup', e => {
+      const dx = e.clientX - downPos.x;
+      const dy = e.clientY - downPos.y;
+      const dist = Math.hypot(dx, dy);
+      const elapsedMs = performance.now() - downPos.t;
+
+      // Only treat as intentional click if displacement < 6px and hold < 300ms
+      if (dist < 6 && elapsedMs < 300) {
+        const hitId = pickNode(e);
+        if (hitId) {
+          selectNode(hitId);
+        } else if (selectedId) {
+          closePanel();
+        }
+      }
+    });
+
+    renderer.domElement.addEventListener('dblclick', e => {
+      const hitId = pickNode(e);
+      if (!hitId) {
+        if (selectedId) closePanel();
+        else resetCamera(false);
+      }
+    });
+
+    // GPU-projected 3D Floating Label Pill update (no CSS2DRenderer!)
+    const projVec = new THREE.Vector3();
+    function updateFloatingLabel() {
+      if (!hoveredId || isDragging || isCapture || hoveredId === selectedId || !pointerInside) {
+        floatingLabelEl.classList.remove('visible');
+        return;
+      }
+
+      let labelText = '';
+      let dotColor = '#ff7a1a';
+
+      if (hoveredId === 'identity') {
+        labelText = 'IDENTITY · CLICK';
+        dotColor = '#ff7a1a';
+        projVec.set(0, 1.38, 0);
+      } else {
+        const art = artifacts.find(a => a.id === hoveredId);
+        if (!art) {
+          floatingLabelEl.classList.remove('visible');
+          return;
+        }
+        labelText = `${art.index} · ${art.label}`;
+        dotColor = art.cssColor;
+        art.container.getWorldPosition(projVec);
+        projVec.y += 0.58;
+      }
+
+      projVec.project(camera);
+      if (projVec.z > 1) {
+        floatingLabelEl.classList.remove('visible');
+        return;
+      }
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      const x = (projVec.x * 0.5 + 0.5) * rect.width + rect.left;
+      const y = (-projVec.y * 0.5 + 0.5) * rect.height + rect.top;
+
+      flTextEl.textContent = labelText;
+      flDotEl.style.background = dotColor;
+      flDotEl.style.boxShadow = `0 0 8px ${dotColor}`;
+      floatingLabelEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -100%)`;
+      floatingLabelEl.classList.add('visible');
+    }
 
     // Reduced motion listener
     reducedMotionQuery.addEventListener('change', e => {
       prefersReducedMotion = !isCapture && e.matches;
       if (prefersReducedMotion) {
         controls.autoRotate = false;
+        savedAutoRotate = false;
         syncSpinButton();
       }
     });
 
-    // Deterministic capture controller for baking seamless 360° WebP
+    // Deterministic capture controller for baking clean seamless 360° WebP
     window.__setCaptureProgress = t => {
       const angle = t * Math.PI * 2;
       const dist = computeIdealDistance(
         stageEl.clientWidth || 900,
         stageEl.clientHeight || 420
-      ) * 1.06;
-      const elev = 0.23 + Math.sin(angle) * 0.05;
+      ) * 1.18;
+      const elev = 0.25 + Math.sin(angle) * 0.05;
 
       camera.position.set(
         Math.sin(angle) * dist,
@@ -841,10 +2088,22 @@
       );
       camera.lookAt(0, -0.05, 0);
 
-      sculptureGroup.position.y = Math.sin(angle) * 0.11;
+      sculptureGroup.position.y = Math.sin(angle) * 0.1;
       ringAGroup.rotation.z = 0.04 + angle;
       ringBGroup.rotation.z = -0.05 - angle;
       particles.rotation.y = angle * 0.25;
+
+      // Keep 4 satellite jewels balanced around the rings during 360° capture
+      for (const art of artifacts) {
+        art.container.position.set(
+          Math.cos(art.baseAngle) * art.radius,
+          Math.sin(art.baseAngle) * art.radius,
+          0
+        );
+        art.mesh.rotation.x = angle;
+        art.mesh.rotation.y = angle * 2;
+        art.haloMesh.lookAt(camera.position);
+      }
 
       pointerLight.position.set(
         Math.sin(angle + 0.45) * 7.2,
@@ -855,7 +2114,7 @@
       renderer.render(scene, camera);
     };
 
-    // Main animation loop using THREE.Timer (ui-ux-pro-max #30 & #31)
+    // Main 60fps animation loop with THREE.Timer & frame-rate independent damping
     const timer = new THREE.Timer();
     let elapsed = 0;
 
@@ -866,32 +2125,98 @@
 
       if (!prefersReducedMotion) {
         elapsed += delta;
-        sculptureGroup.position.y = Math.sin(elapsed * 1.35) * 0.1;
-        ringAGroup.rotation.z += delta * 0.32;
-        ringBGroup.rotation.z -= delta * 0.22;
-        particles.rotation.y += delta * 0.035;
+        sculptureGroup.position.y = Math.sin(elapsed * 1.25) * 0.08;
+        particles.rotation.y += delta * 0.03;
+
+        // Keep rings gently turning unless user is inspecting/hovering a specific node
+        if (!selectedId && !hoveredId) {
+          ringAGroup.rotation.z += delta * 0.05;
+          ringBGroup.rotation.z -= delta * 0.035;
+        }
       }
 
-      // Smooth pointer highlight follow
-      pointerCurrent.lerp(pointerTarget, 0.08);
-      pointerLight.position.x = pointerCurrent.x * 6.5;
-      pointerLight.position.y = 1.1 + pointerCurrent.y * 2.8;
+      // Update 4 interactive orbital artifacts (hover freezes that node; focus dims unrelated nodes)
+      for (const art of artifacts) {
+        const isHovered = hoveredId === art.id;
+        const isSelected = selectedId === art.id;
+        const isDimmed = selectedId !== null && !isSelected;
 
-      // Smooth reset camera easing
-      if (resetAnim.active) {
-        resetAnim.t = Math.min(resetAnim.t + delta * 2.4, 1);
-        const ease = 1 - Math.pow(1 - resetAnim.t, 3);
-        camera.position.lerpVectors(resetAnim.from, resetAnim.to, ease);
-        if (resetAnim.t >= 1) resetAnim.active = false;
+        if (!prefersReducedMotion && !isHovered && !isSelected && !selectedId) {
+          art.angle += delta * art.speed;
+          art.container.position.set(
+            Math.cos(art.angle) * art.radius,
+            Math.sin(art.angle) * art.radius,
+            0
+          );
+        }
+
+        // Self-spin sculptural polyhedron
+        if (!prefersReducedMotion) {
+          art.mesh.rotation.x += delta * (isHovered || isSelected ? 0.9 : 0.42);
+          art.mesh.rotation.y += delta * (isHovered || isSelected ? 1.2 : 0.58);
+        }
+        art.haloMesh.lookAt(camera.position);
+
+        // Smooth scale & emissive focus/dimming
+        art.targetScale = isSelected ? 1.24 : isHovered ? 1.18 : isDimmed ? 0.86 : 1.0;
+        art.currentScale = THREE.MathUtils.damp(art.currentScale, art.targetScale, 10, delta);
+        art.container.scale.setScalar(art.currentScale);
+
+        const targetEmissive = isSelected ? 0.95 : isHovered ? 0.88 : isDimmed ? 0.14 : 0.44;
+        const targetOpacity = isDimmed ? 0.34 : 0.96;
+        art.mat.emissiveIntensity = THREE.MathUtils.damp(art.mat.emissiveIntensity, targetEmissive, 8, delta);
+        art.mat.opacity = THREE.MathUtils.damp(art.mat.opacity, targetOpacity, 8, delta);
+        art.haloMat.opacity = THREE.MathUtils.damp(art.haloMat.opacity, isSelected || isHovered ? 0.82 : isDimmed ? 0.1 : 0.38, 8, delta);
+        art.glowMat.opacity = THREE.MathUtils.damp(art.glowMat.opacity, isSelected || isHovered ? 0.78 : isDimmed ? 0.12 : 0.42, 8, delta);
+      }
+
+      // Dim orbital rings gently when focusing a satellite artifact
+      const ringDim = selectedId && selectedId !== 'identity';
+      ringAMat.opacity = THREE.MathUtils.damp(ringAMat.opacity, ringDim ? 0.35 : 0.92, 6, delta);
+      ringBMat.opacity = THREE.MathUtils.damp(ringBMat.opacity, ringDim ? 0.32 : 0.85, 6, delta);
+
+      // Subtle hover/dim response on center 3D name sculpture
+      if (textMesh) {
+        const nameHovered = hoveredId === 'identity';
+        const nameTargetScale = nameHovered ? 1.035 : 1.0;
+        textScaleCurrent = THREE.MathUtils.damp(textScaleCurrent, nameTargetScale, 9, delta);
+        textMesh.scale.setScalar(textScaleCurrent);
+        const sideBase = sideMat.emissiveIntensity;
+        const targetSideGlow = (nameHovered || selectedId === 'identity') ? 0.56 : (ringDim ? 0.14 : 0.30);
+        sideMat.emissiveIntensity = THREE.MathUtils.damp(sideBase, targetSideGlow, 7, delta);
+      }
+
+      // Pointer-tracking rim light
+      pointerCurrentLight.lerp(pointerTargetLight, 0.08);
+      pointerLight.position.x = pointerCurrentLight.x * 6.8;
+      pointerLight.position.y = 1.2 + pointerCurrentLight.y * 2.8;
+
+      // Frame-rate independent Camera Fly-To damping
+      if (flyTo.active) {
+        const lambda = 6.2;
+        camera.position.x = THREE.MathUtils.damp(camera.position.x, flyTo.targetPos.x, lambda, delta);
+        camera.position.y = THREE.MathUtils.damp(camera.position.y, flyTo.targetPos.y, lambda, delta);
+        camera.position.z = THREE.MathUtils.damp(camera.position.z, flyTo.targetPos.z, lambda, delta);
+        controls.target.x = THREE.MathUtils.damp(controls.target.x, flyTo.targetLook.x, lambda, delta);
+        controls.target.y = THREE.MathUtils.damp(controls.target.y, flyTo.targetLook.y, lambda, delta);
+        controls.target.z = THREE.MathUtils.damp(controls.target.z, flyTo.targetLook.z, lambda, delta);
+
+        if (
+          camera.position.distanceTo(flyTo.targetPos) < 0.03 &&
+          controls.target.distanceTo(flyTo.targetLook) < 0.03
+        ) {
+          flyTo.active = false;
+        }
       }
 
       controls.update();
 
-      // Live 360° azimuth readout
+      // Update live degree telemetry
       const az = controls.getAzimuthalAngle();
       const deg = ((Math.round(THREE.MathUtils.radToDeg(az)) % 360) + 360) % 360;
       anglePillEl.textContent = `360° · ${String(deg).padStart(3, '0')}°`;
 
+      updateFloatingLabel();
       renderer.render(scene, camera);
     }
 
@@ -899,7 +2224,7 @@
       renderer.setAnimationLoop(animate);
     }
 
-    // Pause render loop when tab is hidden (#34)
+    // Pause render loop on hidden tab (#34)
     document.addEventListener('visibilitychange', () => {
       if (isCapture) return;
       if (document.hidden) {
@@ -910,24 +2235,12 @@
       }
     });
 
-    // Explicit GPU cleanup on teardown (#15 & #20)
+    // Explicit GPU cleanup on unmount (#15 & #20)
     window.addEventListener('beforeunload', () => {
       resizeObserver.disconnect();
       controls.dispose();
-      if (textGeo) textGeo.dispose();
-      ringAGeo.dispose();
-      ringBGeo.dispose();
-      satGeo.dispose();
-      floorGeo1.dispose();
-      floorGeo2.dispose();
-      particleGeo.dispose();
-      faceMat.dispose();
-      sideMat.dispose();
-      ringAMat.dispose();
-      ringBMat.dispose();
-      satMatA.dispose();
-      floorMat.dispose();
-      particleMat.dispose();
+      disposableGeos.forEach(g => g.dispose());
+      disposableMats.forEach(m => m.dispose());
       spriteTex.dispose();
       envTex.dispose();
       pmremGenerator.dispose();
