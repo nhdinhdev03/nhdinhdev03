@@ -247,8 +247,8 @@
     }
 
     @media (max-width: 600px) {
-      .hud-hint { display: none; }
-      .hud { padding: 6px 9px; gap: 6px; }
+      .hud-hint, .divider-first { display: none; }
+      .hud { padding: 6px 10px; gap: 6px; }
       .angle-pill { top: 14px; right: 14px; font-size: 10px; }
     }
 
@@ -281,7 +281,7 @@
       <span class="hud-dot"></span>
       <span>Drag 360°</span>
     </div>
-    <div class="divider" aria-hidden="true"></div>
+    <div class="divider divider-first" aria-hidden="true"></div>
     <div class="swatches" role="group" aria-label="Material finish">
       <button class="swatch-btn" data-preset="obsidian" aria-label="Obsidian Chrome finish" aria-pressed="true" title="Obsidian Chrome">
         <span class="swatch-orb orb-obsidian" aria-hidden="true"></span>
@@ -362,7 +362,7 @@
     scene.environmentIntensity = 1.15;
 
     // Camera (FOV 40° for architectural sculptural proportions)
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 120);
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 180);
     camera.position.set(0, 1.35, 13.5);
     camera.lookAt(0, 0, 0);
 
@@ -377,7 +377,7 @@
     controls.minPolarAngle = 0.15;
     controls.maxPolarAngle = Math.PI - 0.15;
     controls.minDistance = 5.2;
-    controls.maxDistance = 26;
+    controls.maxDistance = 64;
     controls.autoRotate = !isCapture && !prefersReducedMotion;
     controls.autoRotateSpeed = 1.65;
     controls.target.set(0, 0, 0);
@@ -617,10 +617,17 @@
       return Math.max(distForWidth, distForHeight, 10.6);
     }
 
+    function syncCameraBounds(dist) {
+      controls.maxDistance = Math.max(dist * 1.9, 32);
+      controls.minDistance = Math.max(Math.min(dist * 0.42, 7.5), 4.5);
+      scene.fog.density = 0.016 * Math.min(1, 14.5 / Math.max(dist, 14.5));
+    }
+
     function resetCamera(instant = false) {
       const w = stageEl.clientWidth || window.innerWidth;
       const h = stageEl.clientHeight || window.innerHeight;
       baseRadius = computeIdealDistance(w, h);
+      syncCameraBounds(baseRadius);
       const targetPos = new THREE.Vector3(baseRadius * 0.14, baseRadius * 0.22, baseRadius * 0.965);
       if (instant) {
         camera.position.copy(targetPos);
@@ -646,12 +653,14 @@
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
       const nextDist = computeIdealDistance(width, height);
+      syncCameraBounds(nextDist);
       if (Math.abs(nextDist - baseRadius) > 0.25) {
         baseRadius = nextDist;
         const dir = camera.position.clone().normalize();
-        if (dir.lengthSq() < 0.001) dir.set(0, 0.11, 1).normalize();
+        if (dir.lengthSq() < 0.001) dir.set(0.14, 0.22, 0.965).normalize();
         camera.position.copy(dir.multiplyScalar(baseRadius));
         controls.update();
+        renderer.render(scene, camera);
       }
     }
 
