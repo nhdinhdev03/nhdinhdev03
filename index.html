@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NGUYỄN HOÀNG DINH — Interactive 3D 360°</title>
+  <meta name="description" content="Interactive 3D 360° sculptural typography of NGUYỄN HOÀNG DINH powered by Three.js WebGL." />
+  <meta name="theme-color" content="#030508" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030508'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ff6b00' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-oled: #030508;
+      --glass-bg: rgba(10, 14, 24, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-strong: rgba(255, 255, 255, 0.28);
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-orange: #ff6b00;
+      --accent-cyan: #38bdf8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-oled);
+      background-image:
+        radial-gradient(60% 55% at 50% 48%, rgba(255, 107, 0, 0.085) 0%, rgba(6, 182, 212, 0.045) 42%, rgba(3, 5, 8, 0) 76%),
+        radial-gradient(100% 100% at 50% 50%, #070b14 0%, #030508 100%);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #stage.dragging {
+      cursor: grabbing;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    /* Ultra-minimalist bottom glass pill HUD */
+    .hud {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom, 22px));
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px 7px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hud.dimmed {
+      opacity: 0.28;
+    }
+
+    .hud:hover,
+    .hud:focus-within {
+      opacity: 1;
+    }
+
+    .hud-hint {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-right: 6px;
+      white-space: nowrap;
+    }
+
+    .hud-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      box-shadow: 0 0 10px var(--accent-orange);
+    }
+
+    .divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .swatch-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .swatch-btn[aria-pressed="true"] {
+      border-color: var(--glass-border-strong);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .swatch-orb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .orb-obsidian { background: linear-gradient(135deg, #334155 0%, #0f172a 52%, #ff6b00 100%); }
+    .orb-gold     { background: linear-gradient(135deg, #fef08a 0%, #eab308 55%, #854d0e 100%); }
+    .orb-cyber    { background: linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #0f172a 100%); }
+    .orb-glass    { background: linear-gradient(135deg, #ffffff 0%, #93c5fd 50%, #c084fc 100%); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .icon-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .icon-btn[aria-pressed="true"] {
+      color: var(--accent-orange);
+      border-color: rgba(255, 107, 0, 0.45);
+      background: rgba(255, 107, 0, 0.12);
+    }
+
+    .swatch-btn:focus-visible,
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    /* Subtle degree telemetry top-right (ultra clean) */
+    .angle-pill {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top, 18px));
+      right: 20px;
+      z-index: 20;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(10, 14, 24, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    /* Loading fadeveil */
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      background: var(--bg-oled);
+      transition: opacity 420ms ease, visibility 420ms ease;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--accent-orange);
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Studio capture mode hides all chrome for pure 3D WebP rendering */
+    body.capture-mode .hud,
+    body.capture-mode .angle-pill,
+    body.capture-mode .loader {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .hud-hint { display: none; }
+      .hud { padding: 6px 9px; gap: 6px; }
+      .angle-pill { top: 14px; right: 14px; font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader-ring { animation: none; }
+    }
+  </style>
+
+  <!-- Pinned Three.js 0.185.1 ESM Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+  </div>
+
+  <div id="stage"></div>
+
+  <div id="angle-pill" class="angle-pill" aria-hidden="true">360° · 000°</div>
+
+  <nav id="hud" class="hud" aria-label="3D view controls">
+    <div class="hud-hint" aria-hidden="true">
+      <span class="hud-dot"></span>
+      <span>Drag 360°</span>
+    </div>
+    <div class="divider" aria-hidden="true"></div>
+    <div class="swatches" role="group" aria-label="Material finish">
+      <button class="swatch-btn" data-preset="obsidian" aria-label="Obsidian Chrome finish" aria-pressed="true" title="Obsidian Chrome">
+        <span class="swatch-orb orb-obsidian" aria-hidden="true"></span>
+      </button>
+      <button class="swatch-btn" data-preset="gold" aria-label="Solar Gold finish" aria-pressed="false" title="Solar Gold">
+        <span class="swatch-orb orb-gold" aria-hidden="true"></span>
+      </button>
+      <button class="swatch-btn" data-preset="cyber" aria-label="Cyber Cyan finish" aria-pressed="false" title="Cyber Cyan">
+        <span class="swatch-orb orb-cyber" aria-hidden="true"></span>
+      </button>
+      <button class="swatch-btn" data-preset="glass" aria-label="Liquid Glass finish" aria-pressed="false" title="Liquid Glass">
+        <span class="swatch-orb orb-glass" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="divider" aria-hidden="true"></div>
+    <button id="btn-spin" class="icon-btn" aria-label="Toggle 360 degree auto rotation" aria-pressed="true" title="Auto-rotate 360°">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+        <polyline points="21 3 21 9 15 9"/>
+      </svg>
+    </button>
+    <button id="btn-reset" class="icon-btn" aria-label="Reset camera view" title="Reset view (Double-click canvas)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+      </svg>
+    </button>
+  </nav>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+    import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const isCapture = params.get('capture') === '1';
+    if (isCapture) document.body.classList.add('capture-mode');
+
+    const stageEl = document.getElementById('stage');
+    const loaderEl = document.getElementById('loader');
+    const hudEl = document.getElementById('hud');
+    const anglePillEl = document.getElementById('angle-pill');
+    const btnSpin = document.getElementById('btn-spin');
+    const btnReset = document.getElementById('btn-reset');
+    const swatchBtns = Array.from(document.querySelectorAll('.swatch-btn'));
+
+    // Motion accessibility
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let prefersReducedMotion = !isCapture && reducedMotionQuery.matches;
+
+    // Renderer (single instance, pixel ratio capped at 2, ACES Filmic PBR)
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: isCapture
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.24;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.domElement.setAttribute('role', 'img');
+    renderer.domElement.setAttribute(
+      'aria-label',
+      'NGUYỄN HOÀNG DINH interactive 3D 360 degree sculpture. Drag to orbit 360 degrees, scroll or pinch to zoom.'
+    );
+    stageEl.appendChild(renderer.domElement);
+
+    // Scene & Studio Environment Map for crisp metallic/glass PBR reflections
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x030508, 0.018);
+
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+    scene.environmentIntensity = 1.15;
+
+    // Camera (FOV 40° for architectural sculptural proportions)
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 120);
+    camera.position.set(0, 1.35, 13.5);
+    camera.lookAt(0, 0, 0);
+
+    // Full 360° Interactive OrbitControls
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.enablePan = false;
+    controls.enableZoom = true;
+    controls.rotateSpeed = 0.85;
+    controls.zoomSpeed = 0.8;
+    controls.minPolarAngle = 0.15;
+    controls.maxPolarAngle = Math.PI - 0.15;
+    controls.minDistance = 5.2;
+    controls.maxDistance = 26;
+    controls.autoRotate = !isCapture && !prefersReducedMotion;
+    controls.autoRotateSpeed = 1.65;
+    controls.target.set(0, 0, 0);
+
+    // Lighting Rig (Ambient fill + Key + Front/Back Titanium Fill + Dual Chromatic Rim + Pointer Light)
+    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.55);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    keyLight.position.set(6, 9, 10);
+    scene.add(keyLight);
+
+    const frontFill = new THREE.DirectionalLight(0xe2e8f0, 0.95);
+    frontFill.position.set(-2, 2.2, 11);
+    scene.add(frontFill);
+
+    const backFill = new THREE.DirectionalLight(0xcbd5e1, 0.95);
+    backFill.position.set(2, 2.2, -11);
+    scene.add(backFill);
+
+    const rimOrange = new THREE.PointLight(0xff6b00, 42, 32, 1.55);
+    rimOrange.position.set(-7.5, 2.8, 5.2);
+    scene.add(rimOrange);
+
+    const rimCyan = new THREE.PointLight(0x38bdf8, 38, 32, 1.55);
+    rimCyan.position.set(7.6, -2.0, -5.2);
+    scene.add(rimCyan);
+
+    const backRimViolet = new THREE.PointLight(0x8b5cf6, 28, 30, 1.65);
+    backRimViolet.position.set(0, 4.0, -7.5);
+    scene.add(backRimViolet);
+
+    const pointerLight = new THREE.PointLight(0xffa04d, 26, 24, 1.45);
+    pointerLight.position.set(0, 1.4, 6.4);
+    scene.add(pointerLight);
+
+    // Shared sculptural group (centers everything at world origin)
+    const sculptureGroup = new THREE.Group();
+    scene.add(sculptureGroup);
+
+    // Material Presets (Dual material array: [0] = front/back faces, [1] = extruded 3D bevel sides)
+    const presetDefs = {
+      obsidian: {
+        face: { color: 0x263248, metalness: 0.90, roughness: 0.16, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 1.95 },
+        side: { color: 0xff6b00, emissive: 0xff4500, emissiveIntensity: 0.30, metalness: 0.92, roughness: 0.17, clearcoat: 0.85 },
+        ringA: 0xff7a1a,
+        ringB: 0x38bdf8,
+        rimA: 0xff6b00,
+        rimB: 0x38bdf8,
+        pointer: 0xff944d
+      },
+      gold: {
+        face: { color: 0xf7d070, metalness: 0.98, roughness: 0.14, clearcoat: 0.9, clearcoatRoughness: 0.1, envMapIntensity: 1.65 },
+        side: { color: 0x92400e, emissive: 0xb45309, emissiveIntensity: 0.22, metalness: 0.96, roughness: 0.22, clearcoat: 0.6 },
+        ringA: 0xfbbf24,
+        ringB: 0xfde68a,
+        rimA: 0xf59e0b,
+        rimB: 0xfef08a,
+        pointer: 0xfde047
+      },
+      cyber: {
+        face: { color: 0x0b1120, metalness: 0.92, roughness: 0.14, clearcoat: 1.0, clearcoatRoughness: 0.07, envMapIntensity: 1.5 },
+        side: { color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.34, metalness: 0.9, roughness: 0.16, clearcoat: 0.9 },
+        ringA: 0x38bdf8,
+        ringB: 0xa78bfa,
+        rimA: 0x06b6d4,
+        rimB: 0x8b5cf6,
+        pointer: 0x67e8f9
+      },
+      glass: {
+        face: {
+          color: 0xe0f2fe,
+          metalness: 0.08,
+          roughness: 0.06,
+          transmission: 0.86,
+          ior: 1.52,
+          thickness: 0.95,
+          iridescence: 1.0,
+          iridescenceIOR: 1.35,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.04,
+          envMapIntensity: 1.85
+        },
+        side: {
+          color: 0x93c5fd,
+          emissive: 0x6366f1,
+          emissiveIntensity: 0.24,
+          metalness: 0.25,
+          roughness: 0.1,
+          transmission: 0.55,
+          ior: 1.5,
+          thickness: 0.7,
+          iridescence: 0.9
+        },
+        ringA: 0x93c5fd,
+        ringB: 0xc084fc,
+        rimA: 0x60a5fa,
+        rimB: 0xc084fc,
+        pointer: 0xffffff
+      }
+    };
+
+    const faceMat = new THREE.MeshPhysicalMaterial(presetDefs.obsidian.face);
+    const sideMat = new THREE.MeshPhysicalMaterial(presetDefs.obsidian.side);
+
+    // 3D Spatial Orbital Halo Rings + Orbiting Micro-Nodes
+    const ringAMat = new THREE.MeshStandardMaterial({
+      color: presetDefs.obsidian.ringA,
+      emissive: presetDefs.obsidian.ringA,
+      emissiveIntensity: 0.45,
+      metalness: 0.9,
+      roughness: 0.2
+    });
+    const ringBMat = new THREE.MeshStandardMaterial({
+      color: presetDefs.obsidian.ringB,
+      emissive: presetDefs.obsidian.ringB,
+      emissiveIntensity: 0.45,
+      metalness: 0.9,
+      roughness: 0.2
+    });
+
+    const ringAGeo = new THREE.TorusGeometry(6.95, 0.022, 16, 180);
+    const ringAMesh = new THREE.Mesh(ringAGeo, ringAMat);
+    const ringAGroup = new THREE.Group();
+    ringAGroup.position.y = -0.42;
+    ringAGroup.rotation.set(Math.PI * 0.485, 0.10, 0.04);
+    ringAGroup.add(ringAMesh);
+
+    // Luminous satellite nodes riding Ring A
+    const satGeo = new THREE.SphereGeometry(0.078, 16, 16);
+    const satMatA = new THREE.MeshBasicMaterial({ color: 0xffedd5 });
+    const sat1 = new THREE.Mesh(satGeo, satMatA);
+    sat1.position.set(6.95, 0, 0);
+    const sat2 = new THREE.Mesh(satGeo, satMatA);
+    sat2.position.set(-6.95, 0, 0);
+    ringAGroup.add(sat1, sat2);
+    sculptureGroup.add(ringAGroup);
+
+    const ringBGeo = new THREE.TorusGeometry(7.55, 0.014, 16, 180);
+    const ringBMesh = new THREE.Mesh(ringBGeo, ringBMat);
+    const ringBGroup = new THREE.Group();
+    ringBGroup.position.y = -0.42;
+    ringBGroup.rotation.set(Math.PI * 0.535, -0.14, -0.05);
+    ringBGroup.add(ringBMesh);
+    sculptureGroup.add(ringBGroup);
+
+    // Subtle spatial floor reflection halo (anchors 3D depth cleanly)
+    const floorRings = new THREE.Group();
+    floorRings.position.y = -1.68;
+    const floorMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.12,
+      side: THREE.DoubleSide
+    });
+    const floorGeo1 = new THREE.RingGeometry(4.4, 4.44, 128);
+    const floorMesh1 = new THREE.Mesh(floorGeo1, floorMat);
+    floorMesh1.rotation.x = -Math.PI / 2;
+    const floorGeo2 = new THREE.RingGeometry(6.2, 6.225, 128);
+    const floorMesh2 = new THREE.Mesh(floorGeo2, floorMat);
+    floorMesh2.rotation.x = -Math.PI / 2;
+    floorRings.add(floorMesh1, floorMesh2);
+    scene.add(floorRings);
+
+    // Volumetric Deep-Space Particle Dust (Points + BufferGeometry, soft circular sprite)
+    function createGlowSpriteTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, 'rgba(255,255,255,1)');
+      g.addColorStop(0.32, 'rgba(255,255,255,0.65)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const particleCount = 720;
+    const pPositions = new Float32Array(particleCount * 3);
+    const pColors = new Float32Array(particleCount * 3);
+    const cOrange = new THREE.Color(0xff7a1a);
+    const cCyan = new THREE.Color(0x38bdf8);
+    const cWhite = new THREE.Color(0xe2e8f0);
+
+    // Deterministic pseudo-random for crisp reproducible capture frames
+    let seed = 4207;
+    const rand = () => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    };
+
+    for (let i = 0; i < particleCount; i++) {
+      const r = 8.5 + rand() * 14.5;
+      const theta = rand() * Math.PI * 2;
+      const phi = Math.acos(2 * rand() - 1);
+      pPositions[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
+      pPositions[i * 3 + 1] = r * Math.cos(phi) * 0.58;
+      pPositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+
+      const pick = rand();
+      const col = pick < 0.25 ? cOrange : pick < 0.5 ? cCyan : cWhite;
+      pColors[i * 3]     = col.r;
+      pColors[i * 3 + 1] = col.g;
+      pColors[i * 3 + 2] = col.b;
+    }
+
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+    particleGeo.setAttribute('color', new THREE.BufferAttribute(pColors, 3));
+    const spriteTex = createGlowSpriteTexture();
+    const particleMat = new THREE.PointsMaterial({
+      size: 0.13,
+      map: spriteTex,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.62,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    // Responsive camera distance calculation so "NGUYỄN HOÀNG DINH" always fits cleanly
+    let baseRadius = 14.2;
+    let textHalfWidth = 6.2;
+
+    function computeIdealDistance(width, height) {
+      const aspect = Math.max(width / Math.max(height, 1), 0.35);
+      const vFovRad = THREE.MathUtils.degToRad(camera.fov);
+      const hFovRad = 2 * Math.atan(Math.tan(vFovRad / 2) * aspect);
+      const distForWidth = (textHalfWidth * 1.24) / Math.tan(hFovRad / 2);
+      const distForHeight = 2.6 / Math.tan(vFovRad / 2);
+      return Math.max(distForWidth, distForHeight, 10.6);
+    }
+
+    function resetCamera(instant = false) {
+      const w = stageEl.clientWidth || window.innerWidth;
+      const h = stageEl.clientHeight || window.innerHeight;
+      baseRadius = computeIdealDistance(w, h);
+      const targetPos = new THREE.Vector3(baseRadius * 0.14, baseRadius * 0.22, baseRadius * 0.965);
+      if (instant) {
+        camera.position.copy(targetPos);
+        controls.target.set(0, 0, 0);
+        controls.update();
+      } else {
+        resetAnim = {
+          active: true,
+          from: camera.position.clone(),
+          to: targetPos,
+          t: 0
+        };
+      }
+    }
+
+    let resetAnim = { active: false, from: new THREE.Vector3(), to: new THREE.Vector3(), t: 0 };
+
+    // ResizeObserver (ui-ux-pro-max guideline #47)
+    function handleResize() {
+      const width = stageEl.clientWidth || window.innerWidth;
+      const height = stageEl.clientHeight || window.innerHeight;
+      camera.aspect = width / Math.max(height, 1);
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height, false);
+      const nextDist = computeIdealDistance(width, height);
+      if (Math.abs(nextDist - baseRadius) > 0.25) {
+        baseRadius = nextDist;
+        const dir = camera.position.clone().normalize();
+        if (dir.lengthSq() < 0.001) dir.set(0, 0.11, 1).normalize();
+        camera.position.copy(dir.multiplyScalar(baseRadius));
+        controls.update();
+      }
+    }
+
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(stageEl);
+
+    // Load custom Vietnamese Be Vietnam Pro ExtraBold 3D typeface JSON
+    let textMesh = null;
+    let textGeo = null;
+    let resolveReady;
+    window.__captureReady = new Promise(r => { resolveReady = r; });
+
+    const fontLoader = new FontLoader();
+    fontLoader.load(
+      './assets/fonts/name-vn.typeface.json',
+      font => {
+        textGeo = new TextGeometry('NGUYỄN HOÀNG DINH', {
+          font,
+          size: 1.0,
+          depth: 0.46,
+          curveSegments: 16,
+          bevelEnabled: true,
+          bevelThickness: 0.036,
+          bevelSize: 0.017,
+          bevelOffset: 0,
+          bevelSegments: 6
+        });
+
+        textGeo.computeBoundingBox();
+        const box = textGeo.boundingBox;
+        const centerX = (box.max.x + box.min.x) * 0.5;
+        const centerY = (box.max.y + box.min.y) * 0.5;
+        const centerZ = (box.max.z + box.min.z) * 0.5;
+        textGeo.translate(-centerX, -centerY, -centerZ);
+        textGeo.computeVertexNormals();
+
+        textHalfWidth = (box.max.x - box.min.x) * 0.52;
+        textMesh = new THREE.Mesh(textGeo, [faceMat, sideMat]);
+        sculptureGroup.add(textMesh);
+
+        // Fit orbital rings precisely around actual measured text bounding radius
+        const ringScale = Math.max((box.max.x - box.min.x) / 11.4, 0.92);
+        ringAGroup.scale.setScalar(ringScale);
+        ringBGroup.scale.setScalar(ringScale);
+
+        handleResize();
+        resetCamera(true);
+        renderer.render(scene, camera);
+
+        loaderEl.classList.add('hidden');
+        resolveReady(true);
+      },
+      undefined,
+      err => {
+        console.error('Failed to load Vietnamese 3D font:', err);
+        loaderEl.classList.add('hidden');
+      }
+    );
+
+    // Material preset switcher
+    function applyPreset(name) {
+      const p = presetDefs[name];
+      if (!p) return;
+
+      // Reset optical transmission fields before applying next preset
+      faceMat.transmission = 0;
+      faceMat.thickness = 0;
+      faceMat.iridescence = 0;
+      sideMat.transmission = 0;
+      sideMat.thickness = 0;
+      sideMat.iridescence = 0;
+      sideMat.emissive.setHex(0x000000);
+      sideMat.emissiveIntensity = 0;
+
+      Object.assign(faceMat, {
+        color: new THREE.Color(p.face.color),
+        metalness: p.face.metalness,
+        roughness: p.face.roughness,
+        clearcoat: p.face.clearcoat ?? 0.5,
+        clearcoatRoughness: p.face.clearcoatRoughness ?? 0.1,
+        transmission: p.face.transmission ?? 0,
+        ior: p.face.ior ?? 1.5,
+        thickness: p.face.thickness ?? 0,
+        iridescence: p.face.iridescence ?? 0,
+        iridescenceIOR: p.face.iridescenceIOR ?? 1.3,
+        envMapIntensity: p.face.envMapIntensity ?? 1.5
+      });
+
+      Object.assign(sideMat, {
+        color: new THREE.Color(p.side.color),
+        emissive: new THREE.Color(p.side.emissive ?? 0x000000),
+        emissiveIntensity: p.side.emissiveIntensity ?? 0,
+        metalness: p.side.metalness,
+        roughness: p.side.roughness,
+        clearcoat: p.side.clearcoat ?? 0.5,
+        transmission: p.side.transmission ?? 0,
+        ior: p.side.ior ?? 1.5,
+        thickness: p.side.thickness ?? 0,
+        iridescence: p.side.iridescence ?? 0
+      });
+
+      faceMat.needsUpdate = true;
+      sideMat.needsUpdate = true;
+
+      ringAMat.color.setHex(p.ringA);
+      ringAMat.emissive.setHex(p.ringA);
+      ringBMat.color.setHex(p.ringB);
+      ringBMat.emissive.setHex(p.ringB);
+      rimOrange.color.setHex(p.rimA);
+      rimCyan.color.setHex(p.rimB);
+      pointerLight.color.setHex(p.pointer);
+
+      swatchBtns.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.preset === name));
+      });
+    }
+
+    swatchBtns.forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    // Spin toggle & Reset actions
+    function syncSpinButton() {
+      btnSpin.setAttribute('aria-pressed', String(controls.autoRotate));
+    }
+
+    btnSpin.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      syncSpinButton();
+    });
+
+    btnReset.addEventListener('click', () => resetCamera(false));
+    renderer.domElement.addEventListener('dblclick', () => resetCamera(false));
+
+    // Drag UX feedback
+    controls.addEventListener('start', () => {
+      resetAnim.active = false;
+      stageEl.classList.add('dragging');
+      hudEl.classList.add('dimmed');
+    });
+    controls.addEventListener('end', () => {
+      stageEl.classList.remove('dragging');
+      hudEl.classList.remove('dimmed');
+    });
+
+    // Smooth pointer-tracking rim highlight
+    const pointerTarget = new THREE.Vector2(0, 0);
+    const pointerCurrent = new THREE.Vector2(0, 0);
+
+    window.addEventListener('pointermove', e => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerTarget.x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
+      pointerTarget.y = -((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 + 1;
+    }, { passive: true });
+
+    // Reduced motion listener
+    reducedMotionQuery.addEventListener('change', e => {
+      prefersReducedMotion = !isCapture && e.matches;
+      if (prefersReducedMotion) {
+        controls.autoRotate = false;
+        syncSpinButton();
+      }
+    });
+
+    // Deterministic capture controller for baking seamless 360° WebP
+    window.__setCaptureProgress = t => {
+      const angle = t * Math.PI * 2;
+      const dist = computeIdealDistance(
+        stageEl.clientWidth || 900,
+        stageEl.clientHeight || 420
+      ) * 1.06;
+      const elev = 0.23 + Math.sin(angle) * 0.05;
+
+      camera.position.set(
+        Math.sin(angle) * dist,
+        dist * elev,
+        Math.cos(angle) * dist
+      );
+      camera.lookAt(0, -0.05, 0);
+
+      sculptureGroup.position.y = Math.sin(angle) * 0.11;
+      ringAGroup.rotation.z = 0.04 + angle;
+      ringBGroup.rotation.z = -0.05 - angle;
+      particles.rotation.y = angle * 0.25;
+
+      pointerLight.position.set(
+        Math.sin(angle + 0.45) * 7.2,
+        1.8 + Math.cos(angle) * 1.1,
+        Math.cos(angle + 0.45) * 7.2
+      );
+
+      renderer.render(scene, camera);
+    };
+
+    // Main animation loop using THREE.Timer (ui-ux-pro-max #30 & #31)
+    const timer = new THREE.Timer();
+    let elapsed = 0;
+
+    function animate(timestamp) {
+      if (isCapture) return;
+      timer.update(timestamp);
+      const delta = Math.min(timer.getDelta(), 0.05);
+
+      if (!prefersReducedMotion) {
+        elapsed += delta;
+        sculptureGroup.position.y = Math.sin(elapsed * 1.35) * 0.1;
+        ringAGroup.rotation.z += delta * 0.32;
+        ringBGroup.rotation.z -= delta * 0.22;
+        particles.rotation.y += delta * 0.035;
+      }
+
+      // Smooth pointer highlight follow
+      pointerCurrent.lerp(pointerTarget, 0.08);
+      pointerLight.position.x = pointerCurrent.x * 6.5;
+      pointerLight.position.y = 1.1 + pointerCurrent.y * 2.8;
+
+      // Smooth reset camera easing
+      if (resetAnim.active) {
+        resetAnim.t = Math.min(resetAnim.t + delta * 2.4, 1);
+        const ease = 1 - Math.pow(1 - resetAnim.t, 3);
+        camera.position.lerpVectors(resetAnim.from, resetAnim.to, ease);
+        if (resetAnim.t >= 1) resetAnim.active = false;
+      }
+
+      controls.update();
+
+      // Live 360° azimuth readout
+      const az = controls.getAzimuthalAngle();
+      const deg = ((Math.round(THREE.MathUtils.radToDeg(az)) % 360) + 360) % 360;
+      anglePillEl.textContent = `360° · ${String(deg).padStart(3, '0')}°`;
+
+      renderer.render(scene, camera);
+    }
+
+    if (!isCapture) {
+      renderer.setAnimationLoop(animate);
+    }
+
+    // Pause render loop when tab is hidden (#34)
+    document.addEventListener('visibilitychange', () => {
+      if (isCapture) return;
+      if (document.hidden) {
+        renderer.setAnimationLoop(null);
+      } else {
+        timer.reset();
+        renderer.setAnimationLoop(animate);
+      }
+    });
+
+    // Explicit GPU cleanup on teardown (#15 & #20)
+    window.addEventListener('beforeunload', () => {
+      resizeObserver.disconnect();
+      controls.dispose();
+      if (textGeo) textGeo.dispose();
+      ringAGeo.dispose();
+      ringBGeo.dispose();
+      satGeo.dispose();
+      floorGeo1.dispose();
+      floorGeo2.dispose();
+      particleGeo.dispose();
+      faceMat.dispose();
+      sideMat.dispose();
+      ringAMat.dispose();
+      ringBMat.dispose();
+      satMatA.dispose();
+      floorMat.dispose();
+      particleMat.dispose();
+      spriteTex.dispose();
+      envTex.dispose();
+      pmremGenerator.dispose();
+      renderer.dispose();
+    });
+  </script>
+</body>
+</html>
