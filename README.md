@@ -35,6 +35,9 @@ I build scalable backend services with **Java & Spring Boot** and clean, respons
 ### Connect
 
 <p>
+  <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Portfolio-nhdinhdev03.github.io-181717?style=flat-square&logo=githubpages&logoColor=white" alt="Portfolio Website" />
+  </a>
   <a href="mailto:nhdinh.dev03@gmail.com">
     <img src="https://img.shields.io/badge/Email-nhdinh.dev03%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
   </a>

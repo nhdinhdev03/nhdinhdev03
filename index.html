@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Hoàng Dinh — Full-Stack Developer</title>
+  <meta name="description" content="Nguyễn Hoàng Dinh (@nhdinhdev03) — Full-Stack Developer & Digital Product Engineer building scalable backend systems with Java & Spring Boot and clean interfaces with React, Angular & TypeScript." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-elevated: #fafafa;
+      --surface: #ffffff;
+      --surface-hover: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --success: #15803d;
+      --success-dot: #22c55e;
+      --tag-bg: #f4f4f5;
+      --tag-text: #27272a;
+      --header-bg: rgba(255, 255, 255, 0.84);
+      --focus-ring: #2563eb;
+      --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
+      --shadow-md: 0 6px 20px rgba(9, 9, 11, 0.06);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --max-w: 880px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --bg-elevated: #111114;
+      --surface: #111114;
+      --surface-hover: #18181b;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #a1a1aa;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --success: #4ade80;
+      --success-dot: #22c55e;
+      --tag-bg: #18181b;
+      --tag-text: #e4e4e7;
+      --header-bg: rgba(9, 9, 11, 0.82);
+      --focus-ring: #60a5fa;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--text);
+      color: var(--bg);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      transition: top 150ms ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      min-height: 44px;
+      padding-inline: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background-color: var(--surface-hover);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background-color: var(--surface-hover);
+    }
+
+    .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-sun {
+      display: block;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-moon {
+      display: none;
+    }
+
+    /* Main Sections */
+    main {
+      padding-block: 48px 72px;
+    }
+
+    section {
+      padding-block: 36px;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 16px;
+      padding-bottom: 44px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--success-dot);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .hero-role {
+      margin: 0 0 18px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-summary {
+      margin: 0 0 28px;
+      max-width: 64ch;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      touch-action: manipulation;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--text);
+      color: var(--bg);
+      border: 1px solid var(--text);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .info-card {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+    }
+
+    .info-label {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-elevated);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-name {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .project-name a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+    }
+
+    .project-name a:hover {
+      color: var(--accent);
+    }
+
+    .project-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .project-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .icon-link:hover {
+      color: var(--text);
+      background-color: var(--surface-hover);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      background-color: var(--tag-bg);
+      color: var(--tag-text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    /* Stack Groups */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .stack-group {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .stack-group h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Connect */
+    .connect-card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+    }
+
+    .connect-text {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 58ch;
+    }
+
+    .connect-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .social-link:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background-color: var(--surface-hover);
+    }
+
+    .copy-feedback {
+      margin-top: 12px;
+      min-height: 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--success);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .container {
+        padding-inline: 28px;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-grid,
+      .stack-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Nguyễn Hoàng Dinh home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>nhdinhdev03</span>
+      </a>
+
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="#stack">Stack</a>
+          <a class="nav-link" href="#connect">Contact</a>
+        </nav>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section id="top" class="hero">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Open to work · Vietnam (UTC+7)</span>
+      </div>
+
+      <h1>Nguyễn Hoàng Dinh</h1>
+      <p class="hero-role">Full-Stack Developer &amp; Digital Product Engineer</p>
+      <p class="hero-summary">
+        I design and build scalable web applications—combining structured backend architectures in Java &amp; Spring Boot with fast, accessible interfaces in React, Angular, and TypeScript.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#connect">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>Get in Touch</span>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/nhdinhdev03" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
+          <span>GitHub Profile</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <div class="section-header">
+        <h2 id="about-heading" class="section-title">About</h2>
+        <p class="section-subtitle">Engineering focus &amp; working principles</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="info-card">
+          <p class="info-label">Core Focus</p>
+          <p class="info-value">End-to-end full-stack web apps, RESTful APIs, authentication, and clean UI craft.</p>
+        </article>
+        <article class="info-card">
+          <p class="info-label">Currently Exploring</p>
+          <p class="info-value">Cloud architecture, microservices patterns, and AI-assisted developer workflows.</p>
+        </article>
+        <article class="info-card">
+          <p class="info-label">Philosophy</p>
+          <p class="info-value">Clarity over complexity—maintainable code, fast load times, and zero visual clutter.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading" class="section-title">Selected Projects</h2>
+        <p class="section-subtitle">Public repositories on GitHub</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3 class="project-name">
+                <a href="https://github.com/nhdinhdev03/StyleStore" target="_blank" rel="noopener noreferrer">
+                  StyleStore
+                </a>
+              </h3>
+              <div class="project-links">
+                <a class="icon-link" href="https://github.com/nhdinhdev03/StyleStore" target="_blank" rel="noopener noreferrer" aria-label="StyleStore source code on GitHub">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <p class="project-desc">Fashion e-commerce web platform designed for fast browsing and personalized product discovery.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">JavaScript</span>
+            <span class="tag">E-Commerce</span>
+            <span class="tag">Web App</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3 class="project-name">
+                <a href="https://github.com/nhdinhdev03/ticketez" target="_blank" rel="noopener noreferrer">
+                  Ticketez
+                </a>
+              </h3>
+              <div class="project-links">
+                <a class="icon-link" href="https://github.com/nhdinhdev03/ticketez" target="_blank" rel="noopener noreferrer" aria-label="Ticketez source code on GitHub">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <p class="project-desc">Full-stack event ticket booking platform pairing a responsive frontend with a scalable backend API.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">React</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">SQL Server</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3 class="project-name">
+                <a href="https://github.com/nhdinhdev03/BookWorld" target="_blank" rel="noopener noreferrer">
+                  BookWorld
+                </a>
+              </h3>
+              <div class="project-links">
+                <a class="icon-link" href="https://github.com/nhdinhdev03/BookWorld" target="_blank" rel="noopener noreferrer" aria-label="BookWorld source code on GitHub">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <p class="project-desc">Secure online bookstore featuring authentication, catalog search, cart management, and checkout.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Angular</span>
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">SQL Server</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3 class="project-name">
+                <a href="https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token" target="_blank" rel="noopener noreferrer">
+                  Spring Security JWT
+                </a>
+              </h3>
+              <div class="project-links">
+                <a class="icon-link" href="https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token" target="_blank" rel="noopener noreferrer" aria-label="Spring Security JWT source code on GitHub">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <p class="project-desc">Stateless REST API authentication and role-based access control architecture built with JWT.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Security</span>
+            <span class="tag">JWT</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3 class="project-name">
+                <a href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer">
+                  Sublyricer
+                </a>
+              </h3>
+              <div class="project-links">
+                <a class="icon-link" href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer" aria-label="Sublyricer source code on GitHub">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <p class="project-desc">Time-synced lyric and subtitle generator supporting multiple standard subtitle formats.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Python</span>
+            <span class="tag">CLI / Tooling</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <h3 class="project-name">
+                <a href="https://github.com/nhdinhdev03/Download-Video" target="_blank" rel="noopener noreferrer">
+                  Download-Video
+                </a>
+              </h3>
+              <div class="project-links">
+                <a class="icon-link" href="https://download-video-teal.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Download-Video live demo">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20" />
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </a>
+                <a class="icon-link" href="https://github.com/nhdinhdev03/Download-Video" target="_blank" rel="noopener noreferrer" aria-label="Download-Video source code on GitHub">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <p class="project-desc">Lightweight web utility for downloading social media videos quickly with a clean UI.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Vercel</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack" aria-labelledby="stack-heading">
+      <div class="section-header">
+        <h2 id="stack-heading" class="section-title">Tech Stack</h2>
+        <p class="section-subtitle">Technologies I use in production</p>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-group">
+          <h3>Backend &amp; Systems</h3>
+          <div class="tag-list">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Spring Security</span>
+            <span class="tag">JWT</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Python</span>
+            <span class="tag">C / C++</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <h3>Frontend &amp; UI</h3>
+          <div class="tag-list">
+            <span class="tag">React</span>
+            <span class="tag">Angular</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">Sass</span>
+            <span class="tag">Vite</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <h3>Data &amp; Workflow</h3>
+          <div class="tag-list">
+            <span class="tag">SQL Server</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Git</span>
+            <span class="tag">Figma</span>
+            <span class="tag">REST APIs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect" aria-labelledby="connect-heading">
+      <div class="section-header">
+        <h2 id="connect-heading" class="section-title">Contact</h2>
+        <p class="section-subtitle">Available for freelance &amp; collaboration</p>
+      </div>
+
+      <div class="connect-card">
+        <p class="connect-text">
+          Have a project in mind or want to collaborate on a web product? Reach out directly via email or connect on any platform below.
+        </p>
+
+        <div class="connect-actions">
+          <button id="copy-email" class="btn btn-primary" type="button" data-email="nhdinh.dev03@gmail.com">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            <span>nhdinh.dev03@gmail.com</span>
+          </button>
+
+          <a class="social-link" href="https://github.com/nhdinhdev03" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="social-link" href="https://fb.com/nhdinh.dev" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="social-link" href="https://instagram.com/nhdinh.dev" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="social-link" href="https://www.tiktok.com/@nhdinh.dev" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a class="social-link" href="https://discord.gg/6UbbDqKKQN" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+
+        <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Nguyễn Hoàng Dinh (@nhdinhdev03)</span>
+      <div class="footer-links">
+        <a href="mailto:nhdinh.dev03@gmail.com">Email</a>
+        <a href="https://github.com/nhdinhdev03" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      var root = document.documentElement;
+
+      function syncToggleLabel() {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        toggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+
+      syncToggleLabel();
+
+      toggle.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+        syncToggleLabel();
+      });
+
+      var copyBtn = document.getElementById('copy-email');
+      var feedback = document.getElementById('copy-feedback');
+      var resetTimer;
+
+      copyBtn.addEventListener('click', function () {
+        var email = copyBtn.getAttribute('data-email');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            feedback.textContent = 'Copied ' + email + ' to clipboard.';
+          }).catch(function () {
+            window.location.href = 'mailto:' + email;
+          });
+        } else {
+          window.location.href = 'mailto:' + email;
+        }
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          feedback.textContent = '';
+        }, 3500);
+      });
+    })();
+  </script>
+</body>
+</html>
