@@ -1,0 +1,30 @@
+<svg width="404" height="196" viewBox="0 0 436 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BookWorld project card">
+  <defs>
+    <clipPath id="clip-light-bookworld">
+      <rect width="436" height="212" rx="8"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip-light-bookworld)">
+    <rect width="436" height="212" fill="#FFFFFF"/>
+    <rect x="0" y="168" width="436" height="44" fill="#F1F5F9"/>
+    <line x1="0" y1="168" x2="436" y2="168" stroke="#E2E8F0"/>
+  </g>
+  <rect x="0.5" y="0.5" width="435" height="211" rx="7.5" stroke="#D0D7DE"/>
+
+  <text x="20" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">FULL-STACK · E-COMMERCE</text>
+  <g transform="translate(324, 18)">
+    <rect width="92" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="46" y="14.5" text-anchor="middle" fill="#0969DA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">PRODUCTION</text>
+  </g>
+
+  <text x="20" y="68" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.3">BookWorld</text>
+  <text x="20" y="94" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Secure online bookstore featuring user authentication,</text>
+  <text x="20" y="113" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">catalog filtering, shopping cart &amp; order checkout.</text>
+
+  <g transform="translate(20, 126)"><rect width="69.80000000000001" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="34.900000000000006" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Angular</text></g>
+  <g transform="translate(96.80000000000001, 126)"><rect width="50" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="25" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Java</text></g>
+  <g transform="translate(153.8, 126)"><rect width="99.4" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="49.7" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Spring Boot</text></g>
+
+  <text x="20" y="194" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">github.com/nhdinhdev03</text>
+  <text x="416" y="194" text-anchor="end" fill="#0969DA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Inspect Repo ↗</text>
+</svg>

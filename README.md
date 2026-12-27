@@ -3,45 +3,43 @@
 </div>
 
 <p align="center">
-  <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Portfolio-Open_Live_Site-0969DA?style=flat-square&logo=googlechrome&logoColor=white" alt="Open Live Portfolio" /></a>
+  <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Live_Portfolio-nhdinhdev03.github.io-0969DA?style=flat-square&logo=googlechrome&logoColor=white" alt="Open Live Portfolio" /></a>
   <a href="mailto:nhdinh.dev03@gmail.com"><img src="https://img.shields.io/badge/Email-nhdinh.dev03%40gmail.com-1F2328?style=flat-square&logo=gmail&logoColor=white" alt="Email nhdinh.dev03@gmail.com" /></a>
+  <a href="https://github.com/nhdinhdev03?tab=repositories" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Repositories-14_Public-16A34A?style=flat-square&logo=github&logoColor=white" alt="14 Public Repositories" /></a>
+</p>
+
+---
+
+### Core Engineering Capabilities
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cap-backend-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cap-backend-light.svg" /><img width="268" src="./assets/cap-backend-dark.svg" alt="Backend & Security: API Architecture — Java, Spring Boot, JWT, Node.js" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cap-frontend-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cap-frontend-light.svg" /><img width="268" src="./assets/cap-frontend-dark.svg" alt="Frontend & UI: Product Interfaces — React, Angular, TypeScript, Tailwind CSS" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cap-data-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cap-data-light.svg" /><img width="268" src="./assets/cap-data-dark.svg" alt="Data & Delivery: Persistence & Ops — SQL Server, MySQL, Git, Figma" /></picture>
+</p>
+
+---
+
+### Featured Projects
+
+<p align="center">
+  <a href="https://github.com/nhdinhdev03/ticketez" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-ticketez-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-ticketez-light.svg" /><img width="404" src="./assets/proj-ticketez-dark.svg" alt="Ticketez — Full-Stack Event Ticketing Platform" /></picture></a>
+  <a href="https://github.com/nhdinhdev03/BookWorld" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-bookworld-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-bookworld-light.svg" /><img width="404" src="./assets/proj-bookworld-dark.svg" alt="BookWorld — Full-Stack Online Bookstore" /></picture></a>
 </p>
 
 <p align="center">
-  <sub>Full-Stack Developer building scalable <strong>Java &amp; Spring Boot</strong> APIs and clean <strong>React, Angular &amp; TypeScript</strong> interfaces · Vietnam (UTC+7)</sub>
+  <a href="https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-jwt-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-jwt-light.svg" /><img width="404" src="./assets/proj-jwt-dark.svg" alt="Spring Security JWT — Stateless REST API Auth" /></picture></a>
+  <a href="https://github.com/nhdinhdev03/StyleStore" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-stylestore-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-stylestore-light.svg" /><img width="404" src="./assets/proj-stylestore-dark.svg" alt="StyleStore — Fashion E-Commerce Storefront" /></picture></a>
 </p>
 
----
-
-### Engineering Focus
-
-| Backend &amp; Security | Frontend &amp; Product UI | Data &amp; Delivery |
-| :--- | :--- | :--- |
-| RESTful API design, stateless **JWT** auth, role-based access control &amp; modular **Spring Boot** services | Responsive, accessible SPAs in **React**, **Angular** &amp; **TypeScript** with strong visual hierarchy | Relational modeling in **SQL Server** &amp; **MySQL**, Figma-to-code handoff &amp; disciplined **Git** workflows |
-
-- **Currently Exploring:** Cloud Architecture, Microservices &amp; AI-Assisted Workflows
-- **Availability:** Open to freelance builds &amp; full-time engineering collaborations
+| Additional Tooling &amp; Utilities | Summary | Stack | Links |
+| :--- | :--- | :--- | :--- |
+| **[Download-Video](https://github.com/nhdinhdev03/Download-Video)** | Lightweight social media video downloader web utility | `JavaScript` `Vercel` | [Live Demo](https://download-video-teal.vercel.app) · [Source](https://github.com/nhdinhdev03/Download-Video) |
+| **[Sublyricer](https://github.com/nhdinhdev03/sublyricer)** | Time-synced lyric &amp; subtitle generator across multiple formats | `Python` `CLI` | [Source](https://github.com/nhdinhdev03/sublyricer) |
 
 ---
 
-### Selected Projects
-
-| Project | Overview | Stack |
-| :--- | :--- | :--- |
-| **[Ticketez](https://github.com/nhdinhdev03/ticketez)** | Full-stack event &amp; cinema ticket booking platform with scalable API architecture | `React` `Spring Boot` `SQL Server` |
-| **[BookWorld](https://github.com/nhdinhdev03/BookWorld)** | Secure online bookstore featuring user auth, catalog search, cart &amp; checkout | `Angular` `Java` `Spring Boot` |
-| **[Spring Security JWT](https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token)** | Stateless REST API authentication &amp; role-based authorization service | `Java` `Spring Security` `JWT` |
-| **[StyleStore](https://github.com/nhdinhdev03/StyleStore)** | Fashion e-commerce storefront focused on fast browsing &amp; product discovery | `JavaScript` `E-Commerce` |
-| **[Sublyricer](https://github.com/nhdinhdev03/sublyricer)** | Time-synced lyric &amp; subtitle generator supporting multiple output formats | `Python` `CLI` |
-| **[Download-Video](https://github.com/nhdinhdev03/Download-Video)** · [Live Demo](https://download-video-teal.vercel.app) | Lightweight social media video downloader utility deployed on Vercel | `JavaScript` `Vercel` |
-
-<p align="right">
-  <sub>Explore interactive project highlights &rarr; <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><strong>nhdinhdev03.github.io/nhdinhdev03</strong></a></sub>
-</p>
-
----
-
-### Tech Stack
+### Technical Arsenal
 
 <div align="center">
   <picture>
@@ -51,9 +49,13 @@
   </picture>
 </div>
 
+<p align="center">
+  <sub><strong>Core Production:</strong> Java · Spring Boot · Spring Security · JWT · React · Angular · TypeScript · SQL Server · MySQL &nbsp;|&nbsp; <strong>Exploring:</strong> Cloud Architecture · Microservices · AI Workflows</sub>
+</p>
+
 ---
 
-### Connect
+### Let's Connect
 
 <p align="center">
   <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Portfolio-nhdinhdev03.github.io-0F172A?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio Website" /></a>
