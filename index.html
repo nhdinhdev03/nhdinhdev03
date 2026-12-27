@@ -1,78 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="lol">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyễn Hoàng Dinh — Full-Stack Developer</title>
-  <meta name="description" content="Nguyễn Hoàng Dinh (@nhdinhdev03) — Full-Stack Developer & Digital Product Engineer building scalable backend systems with Java & Spring Boot and clean interfaces with React, Angular & TypeScript." />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+  <title>Nguyễn Hoàng Dinh — Full-Stack Developer Profile</title>
+  <meta name="description" content="Nguyễn Hoàng Dinh (@nhdinhdev03) — Full-Stack Developer & Digital Product Engineer. Java, Spring Boot, React, Angular, TypeScript." />
+  <meta name="theme-color" content="#050505" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-elevated: #fafafa;
-      --surface: #ffffff;
-      --surface-hover: #f4f4f5;
-      --border: #e4e4e7;
-      --border-strong: #d4d4d8;
-      --text: #09090b;
-      --text-secondary: #52525b;
-      --text-muted: #71717a;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.08);
-      --success: #15803d;
-      --success-dot: #22c55e;
-      --tag-bg: #f4f4f5;
-      --tag-text: #27272a;
-      --header-bg: rgba(255, 255, 255, 0.84);
-      --focus-ring: #2563eb;
-      --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
-      --shadow-md: 0 6px 20px rgba(9, 9, 11, 0.06);
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --max-w: 880px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #09090b;
-      --bg-elevated: #111114;
-      --surface: #111114;
-      --surface-hover: #18181b;
-      --border: #27272a;
-      --border-strong: #3f3f46;
-      --text: #fafafa;
-      --text-secondary: #a1a1aa;
-      --text-muted: #a1a1aa;
-      --accent: #60a5fa;
-      --accent-hover: #93c5fd;
-      --accent-soft: rgba(96, 165, 250, 0.12);
-      --success: #4ade80;
-      --success-dot: #22c55e;
-      --tag-bg: #18181b;
-      --tag-text: #e4e4e7;
-      --header-bg: rgba(9, 9, 11, 0.82);
-      --focus-ring: #60a5fa;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+      --bg-page: #050505;
+      --bg-bar: #111111;
+      --bg-group: #0e0e0e;
+      --bg-dropdown: #0f0f0f;
+      --bg-card: #1c1c1c;
+      --bg-card-inner: #262626;
+      --bg-card-hover: #303030;
+      --bg-card-footer: rgba(0, 0, 0, 0.24);
+      --border-bar: rgba(51, 51, 51, 0.45);
+      --border-primary: #303030;
+      --border-strong: #404040;
+      --border-slash: #525252;
+      --text-primary: #ffffff;
+      --text-secondary: #a3a3a3;
+      --text-muted: #9a9a9a;
+      --text-dim: rgba(212, 212, 212, 0.52);
+      --cyan: #10e4f9;
+      --cyan-hover: #62eefc;
+      --cyan-dark: #08becf;
+      --gold: #c79e57;
+      --gold-light: #fdd691;
+      --live-red: #de2b2b;
+      --status-green: #27af75;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --r-xs: 4px;
+      --r-sm: 6px;
+      --r-md: 8px;
+      --r-pill: 999px;
+      --ease-std: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     *, *::before, *::after {
@@ -87,14 +55,14 @@
     body {
       margin: 0;
       min-height: 100dvh;
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.6;
+      font-size: 14px;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      transition: background-color 180ms ease, color 180ms ease;
+      overflow-x: clip;
     }
 
     a {
@@ -113,22 +81,21 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--focus-ring);
+      outline: 2px solid var(--cyan);
       outline-offset: 2px;
-      border-radius: var(--radius-sm);
     }
 
     .skip-link {
       position: absolute;
       left: 16px;
       top: -64px;
-      z-index: 100;
+      z-index: 200;
       padding: 10px 16px;
-      background: var(--text);
-      color: var(--bg);
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 500;
+      background: var(--cyan);
+      color: var(--bg-page);
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: var(--r-xs);
       transition: top 150ms ease;
     }
 
@@ -136,494 +103,1140 @@
       top: 12px;
     }
 
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin-inline: auto;
-      padding-inline: 20px;
+    .tabular {
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Header */
-    .site-header {
+    /* Top RiotBar-Inspired Header */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      border-bottom: 1px solid var(--border);
-      background-color: var(--header-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      z-index: 60;
+      height: 76px;
+      background-color: var(--bg-bar);
+      border-bottom: 2px solid var(--border-bar);
     }
 
-    .header-inner {
+    .topbar-inner {
+      max-width: 1440px;
+      height: 100%;
+      margin-inline: auto;
+      padding-inline: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 60px;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 500;
+      gap: 12px;
       min-height: 44px;
-      padding-inline: 4px;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background-color: var(--accent);
       flex-shrink: 0;
     }
 
-    .nav-group {
-      display: flex;
+    .brand-emblem {
+      display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-xs);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
     }
 
-    .nav-links {
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .top-nav {
       display: none;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
 
-    .nav-link {
+    .top-nav-link {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
       padding: 0 12px;
-      font-size: 14px;
-      font-weight: 500;
+      border-radius: var(--r-xs);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--text-secondary);
-      border-radius: var(--radius-sm);
       transition: color 150ms ease, background-color 150ms ease;
     }
 
-    .nav-link:hover {
-      color: var(--text);
-      background-color: var(--surface-hover);
+    .top-nav-link:hover,
+    .top-nav-link.is-active {
+      color: var(--text-primary);
+      background-color: var(--bg-card);
     }
 
-    .theme-toggle {
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: 44px;
       height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background-color: var(--surface);
+      border-radius: var(--r-xs);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-primary);
       color: var(--text-secondary);
-      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
 
-    .theme-toggle:hover {
-      color: var(--text);
+    .icon-btn:hover {
+      background-color: var(--bg-card-hover);
       border-color: var(--border-strong);
-      background-color: var(--surface-hover);
+      color: var(--text-primary);
     }
 
-    .theme-toggle .icon-sun {
-      display: none;
-    }
-
-    [data-theme="dark"] .theme-toggle .icon-sun {
-      display: block;
-    }
-
-    [data-theme="dark"] .theme-toggle .icon-moon {
-      display: none;
-    }
-
-    /* Main Sections */
-    main {
-      padding-block: 48px 72px;
-    }
-
-    section {
-      padding-block: 36px;
-    }
-
-    section + section {
-      border-top: 1px solid var(--border);
-    }
-
-    /* Hero */
-    .hero {
-      padding-top: 16px;
-      padding-bottom: 44px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background-color: var(--success-dot);
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
-      flex-shrink: 0;
-    }
-
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      text-wrap: balance;
-    }
-
-    .hero-role {
-      margin: 0 0 18px;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .hero-summary {
-      margin: 0 0 28px;
-      max-width: 64ch;
-      font-size: 17px;
-      line-height: 1.65;
-      color: var(--text-secondary);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
+    .cta-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 44px;
+      min-height: 40px;
       padding: 0 18px;
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 500;
-      touch-action: manipulation;
-      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+      border-radius: var(--r-pill);
+      background-color: var(--cyan);
+      color: var(--bg-page);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background-color 150ms ease, transform 120ms ease;
     }
 
-    .btn:active {
-      transform: translateY(1px);
+    .cta-pill:hover {
+      background-color: var(--cyan-hover);
     }
 
-    .btn-primary {
-      background-color: var(--text);
-      color: var(--bg);
-      border: 1px solid var(--text);
+    .cta-pill:active {
+      transform: scale(0.98);
     }
 
-    .btn-primary:hover {
-      opacity: 0.9;
+    /* 3-Column Broadcast Shell */
+    .shell {
+      max-width: 1440px;
+      margin-inline: auto;
+      padding: 0 0 48px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
     }
 
-    .btn-secondary {
-      background-color: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .sidebar-left,
+    .sidebar-right {
+      padding-inline: 16px;
     }
 
-    .btn-secondary:hover {
-      background-color: var(--surface-hover);
-      border-color: var(--border-strong);
+    /* Left Sidebar: Career / Engineering Timeline */
+    .timeline-box {
+      background-color: transparent;
+      padding-top: 8px;
     }
 
-    /* Section Headings */
-    .section-header {
+    .timeline-header {
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 24px;
+      padding-bottom: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-primary);
     }
 
-    .section-title {
+    .timeline-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: var(--r-xs);
+      background-color: rgba(39, 175, 117, 0.14);
+      border: 1px solid rgba(39, 175, 117, 0.35);
+      color: #5ae0a5;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--status-green);
+    }
+
+    .timeline-list {
+      list-style: none;
       margin: 0;
-      font-size: 20px;
-      font-weight: 600;
+      padding: 0;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 14px 0 14px 16px;
+      border-left: 2px solid var(--border-primary);
+    }
+
+    .timeline-item.is-current {
+      border-left-color: var(--cyan);
+    }
+
+    .timeline-item.is-muted {
+      opacity: 0.62;
+    }
+
+    .timeline-item-eyebrow {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .timeline-item.is-current .timeline-item-eyebrow {
+      color: var(--cyan);
+    }
+
+    .timeline-item-title {
+      margin: 0 0 2px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .timeline-item-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Toolbar (Match Schedule Header Style) */
+    .toolbar {
+      position: static;
+      background-color: var(--bg-page);
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid #1d1d1d;
+    }
+
+    .main-column {
+      min-width: 0;
+      order: -1;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-eyebrow {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 32px);
+      font-weight: 700;
+      line-height: 1.18;
       letter-spacing: -0.02em;
     }
 
-    .section-subtitle {
-      margin: 0;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    /* About Grid */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .info-card {
-      padding: 18px 20px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-    }
-
-    .info-label {
-      margin: 0 0 6px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .info-value {
-      margin: 0;
-      font-size: 15px;
-      color: var(--text);
-      line-height: 1.55;
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .project-card {
+    .toolbar-controls {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 20px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      box-shadow: var(--shadow-sm);
-      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .project-card:hover {
-      border-color: var(--border-strong);
-      background-color: var(--bg-elevated);
-      box-shadow: var(--shadow-md);
-    }
-
-    .project-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .project-name {
-      margin: 0 0 6px;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .project-name a {
+    .segmented-group {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 28px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--r-xs);
+      overflow: hidden;
     }
 
-    .project-name a:hover {
-      color: var(--accent);
-    }
-
-    .project-desc {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--text-secondary);
-    }
-
-    .project-links {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .icon-link {
+    .seg-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-sm);
-      color: var(--text-muted);
-      transition: color 150ms ease, background-color 150ms ease;
-    }
-
-    .icon-link:hover {
-      color: var(--text);
-      background-color: var(--surface-hover);
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: var(--radius-sm);
-      background-color: var(--tag-bg);
-      color: var(--tag-text);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    /* Stack Groups */
-    .stack-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .stack-group {
-      padding: 18px 20px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-    }
-
-    .stack-group h3 {
-      margin: 0 0 12px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    /* Connect */
-    .connect-card {
-      padding: 24px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-    }
-
-    .connect-text {
-      margin: 0 0 20px;
-      font-size: 15px;
+      min-height: 44px;
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--text-secondary);
-      max-width: 58ch;
+      border-right: 1px solid var(--border-primary);
+      transition: background-color 150ms ease, color 150ms ease;
     }
 
-    .connect-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
+    .seg-btn:last-child {
+      border-right: 0;
     }
 
-    .social-link {
+    .seg-btn:hover {
+      background-color: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--bg-card-inner);
+      color: var(--text-primary);
+      box-shadow: inset 0 -2px 0 var(--cyan);
+    }
+
+    .filter-toggle-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       min-height: 44px;
       padding: 0 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
-    }
-
-    .social-link:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-      background-color: var(--surface-hover);
-    }
-
-    .copy-feedback {
-      margin-top: 12px;
-      min-height: 20px;
-      font-family: var(--font-mono);
+      border-radius: var(--r-xs);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-primary);
       font-size: 13px;
-      color: var(--success);
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .filter-toggle-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--r-pill);
+      background-color: #0a0e13;
+      border: 1px solid var(--border-primary);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    /* Filter Dropdown Panel (LoL League Filter Grid Style) */
+    .filter-panel {
+      margin-top: 12px;
+      padding: 14px;
+      background-color: var(--bg-dropdown);
+      border: 1px solid var(--border-primary);
+      border-radius: 0 0 var(--r-sm) var(--r-sm);
+    }
+
+    .filter-panel[hidden] {
+      display: none;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .league-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--r-xs);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .league-tile:hover {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .league-tile[aria-pressed="true"] {
+      background-color: var(--bg-card-inner);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .league-tile-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    /* Intro Summary Banner inside Main Feed */
+    .profile-strip {
+      margin: 16px 16px 0;
+      padding: 18px 20px;
+      background-color: var(--bg-group);
+      border: 1px solid #1e1e1e;
+      border-radius: var(--r-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .profile-bio {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .profile-bio strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .profile-quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-surface {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--r-xs);
+      background-color: var(--bg-card-inner);
+      border: 1px solid var(--border-primary);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-surface:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Day Group Containers (#0e0e0e) */
+    .group-block {
+      margin: 20px 0 0;
+      padding: 16px;
+      background-color: var(--bg-group);
+      border-top: 1px solid #1e1e1e;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .group-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .group-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* LoL Esports Match-Style Project Card */
+    .match-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--r-xs);
+      overflow: hidden;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .match-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .match-card.is-hidden {
+      display: none;
+    }
+
+    .match-card-main {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .match-left {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-xs);
+      background-color: var(--bg-card-inner);
+      border: 1px solid var(--border-primary);
+      color: var(--text-primary);
+      flex-shrink: 0;
+      transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .play-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(64, 64, 64, 0.45);
+    }
+
+    .match-center {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .project-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .project-title a:hover {
+      color: var(--cyan);
+    }
+
+    .gold-tag {
+      padding: 2px 7px;
+      border-radius: 2px;
+      background-color: rgba(199, 158, 87, 0.16);
+      border: 1px solid rgba(199, 158, 87, 0.45);
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .project-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* Diagonal Slash Tech Pairing Badge (IG 3 / 1 TES Visual Motif) */
+    .slash-pairing {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--r-xs);
+      background-color: var(--bg-card-inner);
+      border: 1px solid var(--border-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .slash-divider {
+      width: 1px;
+      height: 16px;
+      background-color: var(--border-slash);
+      transform: rotate(30deg);
+    }
+
+    .match-details-drawer {
+      padding: 0 16px 14px;
+      display: none;
+    }
+
+    .match-details-drawer.is-open {
+      display: block;
+    }
+
+    .detail-bullets {
+      margin: 0;
+      padding: 12px 14px 12px 28px;
+      background-color: var(--bg-dropdown);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--r-xs);
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .detail-bullets li + li {
+      margin-top: 4px;
+    }
+
+    /* Card Footer Strip (#0003) */
+    .match-footer {
+      background-color: var(--bg-card-footer);
+      padding: 8px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .league-square {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 2px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .footer-stage {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .footer-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .footer-repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      padding: 0 8px;
+      border-radius: 2px;
+      color: var(--cyan);
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .footer-repo-link:hover {
+      color: var(--cyan-hover);
+      background-color: rgba(16, 228, 249, 0.1);
+    }
+
+    .mobile-card-cta {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px 14px;
+      background-color: var(--bg-card-footer);
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .mobile-card-cta .btn-surface {
+      flex: 1;
+      justify-content: center;
+      min-height: 44px;
+    }
+
+    /* Right Sidebar: Core Stack Rankings & Connect */
+    .sidebar-card {
+      padding-top: 8px;
+    }
+
+    .sidebar-section + .sidebar-section {
+      margin-top: 28px;
+    }
+
+    .rank-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .rank-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .rank-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .rank-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-primary);
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--border-primary);
+    }
+
+    .rank-num {
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .rank-row:first-child .rank-num {
+      color: var(--gold-light);
+    }
+
+    .rank-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .rank-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .cyan-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+      transition: color 150ms ease;
+    }
+
+    .cyan-link:hover {
+      color: var(--cyan-hover);
+    }
+
+    /* News / Connect Rows */
+    .connect-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .connect-row {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 56px;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-primary);
+      border-radius: 0;
+      text-align: left;
+      transition: background-color 280ms ease, border-radius 280ms ease;
+    }
+
+    .connect-row:hover {
+      background-color: var(--bg-card-inner);
+      border-radius: var(--r-md);
+    }
+
+    .connect-thumb {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-xs);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .connect-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .connect-handle {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .copy-status {
+      margin: 8px 0 0;
+      min-height: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+    }
+
+    /* Full Stack Matrix in Main Feed */
+    .stack-matrix {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .stack-tile {
+      padding: 16px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--r-xs);
+    }
+
+    .stack-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .stack-tile h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .stack-tile-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 4px 9px;
+      border-radius: 2px;
+      background-color: var(--bg-card-inner);
+      border: 1px solid var(--border-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
     }
 
     /* Footer */
     .site-footer {
-      border-top: 1px solid var(--border);
-      padding-block: 24px;
-      font-size: 13px;
-      color: var(--text-muted);
+      border-top: 1px solid #1e1e1e;
+      padding: 24px 16px;
+      background-color: var(--bg-page);
     }
 
     .footer-inner {
+      max-width: 1440px;
+      margin-inline: auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
-    .footer-links {
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: rgba(5, 5, 5, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-xs);
+      padding: 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-primary);
+    }
+
+    .modal-title {
+      margin: 4px 0 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-primary);
+    }
+
+    /* Command Palette */
+    .cmd-panel {
+      padding: 0;
+      max-width: 500px;
+    }
+
+    .cmd-head {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 10px;
+      padding: 12px 14px;
+      background-color: var(--bg-dropdown);
+      border-bottom: 1px solid var(--border-primary);
     }
 
-    .footer-links a:hover {
-      color: var(--text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .cmd-input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      min-height: 36px;
     }
 
-    /* Responsive Breakpoints */
+    .cmd-results {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--r-xs);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .cmd-item:hover,
+    .cmd-item[aria-selected="true"] {
+      background-color: var(--bg-card-inner);
+    }
+
+    .cmd-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    /* Responsive Desktop Breakpoints */
     @media (min-width: 640px) {
-      .container {
-        padding-inline: 28px;
+      .filter-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
 
-      .nav-links {
+      .match-card-main {
+        grid-template-columns: auto 1fr;
+        gap: 16px;
+      }
+
+      .match-left {
         display: flex;
       }
 
-      .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .mobile-card-cta {
+        display: none;
       }
 
-      .about-grid,
-      .stack-grid {
+      .group-block {
+        margin: 20px 16px 0;
+        border: 1px solid #1e1e1e;
+        border-radius: var(--r-md) var(--r-md) var(--r-xs) var(--r-xs);
+      }
+
+      .stack-matrix {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .topbar-inner {
+        padding-inline: 24px;
+      }
+
+      .top-nav {
+        display: flex;
+      }
+
+      .shell {
+        padding: 0 24px 64px;
+        grid-template-columns: 250px minmax(0, 1fr) 270px;
+        gap: 28px;
+        align-items: start;
+      }
+
+      .sidebar-left,
+      .sidebar-right {
+        position: sticky;
+        top: 96px;
+        padding-inline: 0;
+      }
+
+      .toolbar {
+        position: sticky;
+        top: 76px;
+        z-index: 40;
+        padding: 20px 0 14px;
+      }
+
+      .main-column {
+        order: 0;
+      }
+
+      .footer-stage {
+        text-align: center;
+        font-size: 12.5px;
+      }
+
+      .profile-strip,
+      .group-block {
+        margin-inline: 0;
       }
     }
 
@@ -633,7 +1246,6 @@
       }
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
       }
     }
   </style>
@@ -641,387 +1253,676 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Nguyễn Hoàng Dinh home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>nhdinhdev03</span>
-      </a>
+  <!-- Top RiotBar-Style Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="brand" href="#top" aria-label="Nguyễn Hoàng Dinh home">
+          <span class="brand-emblem" aria-hidden="true">ND</span>
+          <span class="brand-text">
+            <span class="brand-name">NHĐ · DEV</span>
+            <span class="brand-sub">@nhdinhdev03</span>
+          </span>
+        </a>
 
-      <div class="nav-group">
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a class="nav-link" href="#about">About</a>
-          <a class="nav-link" href="#projects">Projects</a>
-          <a class="nav-link" href="#stack">Stack</a>
-          <a class="nav-link" href="#connect">Contact</a>
+        <nav class="top-nav" aria-label="Primary navigation">
+          <a class="top-nav-link is-active" href="#top">Overview</a>
+          <a class="top-nav-link" href="#projects">Projects</a>
+          <a class="top-nav-link" href="#stack">Tech Stack</a>
+          <a class="top-nav-link" href="#connect-sidebar">Connect</a>
         </nav>
+      </div>
 
-        <button
-          id="theme-toggle"
-          class="theme-toggle"
-          type="button"
-          aria-label="Toggle color theme"
-          aria-pressed="false"
-        >
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2" />
-            <path d="M12 20v2" />
-            <path d="m4.93 4.93 1.41 1.41" />
-            <path d="m17.66 17.66 1.41 1.41" />
-            <path d="M2 12h2" />
-            <path d="M20 12h2" />
-            <path d="m6.34 17.66-1.41 1.41" />
-            <path d="m19.07 4.93-1.41 1.41" />
+      <div class="topbar-right">
+        <button id="cmd-open" class="icon-btn" type="button" aria-label="Quick search and navigation (Ctrl+K)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
           </svg>
         </button>
+
+        <a class="cta-pill" href="mailto:nhdinh.dev03@gmail.com">
+          <span>Contact</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main id="main" class="container">
-    <section id="top" class="hero">
-      <div class="status-pill">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>Open to work · Vietnam (UTC+7)</span>
+  <div class="shell">
+    <!-- Left Sticky Sidebar: Engineering Roadmap (Season Timeline Style) -->
+    <aside class="sidebar-left" aria-label="Engineering timeline">
+      <div class="timeline-box">
+        <div class="timeline-header">
+          <span class="timeline-kicker">Developer Track</span>
+          <span class="live-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Open</span>
+          </span>
+        </div>
+
+        <ol class="timeline-list">
+          <li class="timeline-item is-current">
+            <span class="timeline-item-eyebrow">Active · Full-Stack</span>
+            <p class="timeline-item-title">Product Engineering</p>
+            <p class="timeline-item-sub">Java · Spring Boot · React · Angular</p>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-item-eyebrow">Core · Backend</span>
+            <p class="timeline-item-title">REST API &amp; JWT Security</p>
+            <p class="timeline-item-sub">Spring Security · SQL Server · MySQL</p>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-item-eyebrow">Exploring · Next</span>
+            <p class="timeline-item-title">Cloud &amp; AI Workflows</p>
+            <p class="timeline-item-sub">Microservices · Automation</p>
+          </li>
+          <li class="timeline-item is-muted">
+            <span class="timeline-item-eyebrow">Base · Vietnam (UTC+7)</span>
+            <p class="timeline-item-title">14 Public Repositories</p>
+            <p class="timeline-item-sub" id="local-time">ICT · Ready for work</p>
+          </li>
+        </ol>
       </div>
+    </aside>
 
-      <h1>Nguyễn Hoàng Dinh</h1>
-      <p class="hero-role">Full-Stack Developer &amp; Digital Product Engineer</p>
-      <p class="hero-summary">
-        I design and build scalable web applications—combining structured backend architectures in Java &amp; Spring Boot with fast, accessible interfaces in React, Angular, and TypeScript.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#connect">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="20" height="16" x="2" y="4" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-          <span>Get in Touch</span>
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/nhdinhdev03" target="_blank" rel="noopener noreferrer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-            <path d="M9 18c-4.51 2-5-2-7-2" />
-          </svg>
-          <span>GitHub Profile</span>
-        </a>
-      </div>
-    </section>
-
-    <section id="about" aria-labelledby="about-heading">
-      <div class="section-header">
-        <h2 id="about-heading" class="section-title">About</h2>
-        <p class="section-subtitle">Engineering focus &amp; working principles</p>
-      </div>
-
-      <div class="about-grid">
-        <article class="info-card">
-          <p class="info-label">Core Focus</p>
-          <p class="info-value">End-to-end full-stack web apps, RESTful APIs, authentication, and clean UI craft.</p>
-        </article>
-        <article class="info-card">
-          <p class="info-label">Currently Exploring</p>
-          <p class="info-value">Cloud architecture, microservices patterns, and AI-assisted developer workflows.</p>
-        </article>
-        <article class="info-card">
-          <p class="info-label">Philosophy</p>
-          <p class="info-value">Clarity over complexity—maintainable code, fast load times, and zero visual clutter.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="projects" aria-labelledby="projects-heading">
-      <div class="section-header">
-        <h2 id="projects-heading" class="section-title">Selected Projects</h2>
-        <p class="section-subtitle">Public repositories on GitHub</p>
-      </div>
-
-      <div class="projects-grid">
-        <article class="project-card">
+    <!-- Center Main Feed -->
+    <main id="main" class="main-column">
+      <!-- Sticky Schedule-Style Toolbar -->
+      <section id="top" class="toolbar" aria-label="Profile header and controls">
+        <div class="toolbar-row">
           <div>
-            <div class="project-top">
-              <h3 class="project-name">
-                <a href="https://github.com/nhdinhdev03/StyleStore" target="_blank" rel="noopener noreferrer">
-                  StyleStore
-                </a>
-              </h3>
-              <div class="project-links">
-                <a class="icon-link" href="https://github.com/nhdinhdev03/StyleStore" target="_blank" rel="noopener noreferrer" aria-label="StyleStore source code on GitHub">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
-                  </svg>
-                </a>
-              </div>
+            <p class="hero-eyebrow">Full-Stack Developer · Digital Product Engineer</p>
+            <h1 class="hero-title">Nguyễn Hoàng Dinh</h1>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="segmented-group" role="group" aria-label="Quick category filter">
+              <button class="seg-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="seg-btn" type="button" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+              <button class="seg-btn" type="button" data-filter="backend" aria-pressed="false">Backend</button>
             </div>
-            <p class="project-desc">Fashion e-commerce web platform designed for fast browsing and personalized product discovery.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag">JavaScript</span>
-            <span class="tag">E-Commerce</span>
-            <span class="tag">Web App</span>
-          </div>
-        </article>
 
-        <article class="project-card">
-          <div>
-            <div class="project-top">
-              <h3 class="project-name">
-                <a href="https://github.com/nhdinhdev03/ticketez" target="_blank" rel="noopener noreferrer">
-                  Ticketez
-                </a>
-              </h3>
-              <div class="project-links">
-                <a class="icon-link" href="https://github.com/nhdinhdev03/ticketez" target="_blank" rel="noopener noreferrer" aria-label="Ticketez source code on GitHub">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <p class="project-desc">Full-stack event ticket booking platform pairing a responsive frontend with a scalable backend API.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag">React</span>
-            <span class="tag">Spring Boot</span>
-            <span class="tag">SQL Server</span>
-          </div>
-        </article>
+            <button id="filter-dropdown-btn" class="filter-toggle-btn" type="button" aria-expanded="false" aria-controls="filter-panel">
+              <span id="filter-count" class="count-badge">6</span>
+              <span>Categories</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
 
-        <article class="project-card">
-          <div>
-            <div class="project-top">
-              <h3 class="project-name">
-                <a href="https://github.com/nhdinhdev03/BookWorld" target="_blank" rel="noopener noreferrer">
-                  BookWorld
-                </a>
-              </h3>
-              <div class="project-links">
-                <a class="icon-link" href="https://github.com/nhdinhdev03/BookWorld" target="_blank" rel="noopener noreferrer" aria-label="BookWorld source code on GitHub">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <p class="project-desc">Secure online bookstore featuring authentication, catalog search, cart management, and checkout.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag">Angular</span>
-            <span class="tag">Java</span>
-            <span class="tag">Spring Boot</span>
-            <span class="tag">SQL Server</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <div class="project-top">
-              <h3 class="project-name">
-                <a href="https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token" target="_blank" rel="noopener noreferrer">
-                  Spring Security JWT
-                </a>
-              </h3>
-              <div class="project-links">
-                <a class="icon-link" href="https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token" target="_blank" rel="noopener noreferrer" aria-label="Spring Security JWT source code on GitHub">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <p class="project-desc">Stateless REST API authentication and role-based access control architecture built with JWT.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag">Java</span>
-            <span class="tag">Spring Security</span>
-            <span class="tag">JWT</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <div class="project-top">
-              <h3 class="project-name">
-                <a href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer">
-                  Sublyricer
-                </a>
-              </h3>
-              <div class="project-links">
-                <a class="icon-link" href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer" aria-label="Sublyricer source code on GitHub">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <p class="project-desc">Time-synced lyric and subtitle generator supporting multiple standard subtitle formats.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag">Python</span>
-            <span class="tag">CLI / Tooling</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <div class="project-top">
-              <h3 class="project-name">
-                <a href="https://github.com/nhdinhdev03/Download-Video" target="_blank" rel="noopener noreferrer">
-                  Download-Video
-                </a>
-              </h3>
-              <div class="project-links">
-                <a class="icon-link" href="https://download-video-teal.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Download-Video live demo">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M2 12h20" />
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                  </svg>
-                </a>
-                <a class="icon-link" href="https://github.com/nhdinhdev03/Download-Video" target="_blank" rel="noopener noreferrer" aria-label="Download-Video source code on GitHub">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <p class="project-desc">Lightweight web utility for downloading social media videos quickly with a clean UI.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag">JavaScript</span>
-            <span class="tag">Vercel</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="stack" aria-labelledby="stack-heading">
-      <div class="section-header">
-        <h2 id="stack-heading" class="section-title">Tech Stack</h2>
-        <p class="section-subtitle">Technologies I use in production</p>
-      </div>
-
-      <div class="stack-grid">
-        <div class="stack-group">
-          <h3>Backend &amp; Systems</h3>
-          <div class="tag-list">
-            <span class="tag">Java</span>
-            <span class="tag">Spring Boot</span>
-            <span class="tag">Spring Security</span>
-            <span class="tag">JWT</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">Python</span>
-            <span class="tag">C / C++</span>
+            <button id="toggle-details-all" class="icon-btn" type="button" aria-pressed="false" aria-label="Toggle inline engineering highlights for all projects" title="Show/Hide Project Highlights">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
           </div>
         </div>
 
-        <div class="stack-group">
-          <h3>Frontend &amp; UI</h3>
-          <div class="tag-list">
-            <span class="tag">React</span>
-            <span class="tag">Angular</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Tailwind CSS</span>
-            <span class="tag">Sass</span>
-            <span class="tag">Vite</span>
+        <!-- Dropdown Filter Panel -->
+        <div id="filter-panel" class="filter-panel" hidden>
+          <div class="filter-grid" role="group" aria-label="Filter projects by track">
+            <button class="league-tile" type="button" data-filter="all" aria-pressed="true">
+              <span>All Tracks</span>
+              <span class="league-tile-tag">06</span>
+            </button>
+            <button class="league-tile" type="button" data-filter="fullstack" aria-pressed="false">
+              <span>Full-Stack</span>
+              <span class="league-tile-tag">02</span>
+            </button>
+            <button class="league-tile" type="button" data-filter="backend" aria-pressed="false">
+              <span>Backend / Auth</span>
+              <span class="league-tile-tag">01</span>
+            </button>
+            <button class="league-tile" type="button" data-filter="tools" aria-pressed="false">
+              <span>Web &amp; Tools</span>
+              <span class="league-tile-tag">03</span>
+            </button>
           </div>
         </div>
+      </section>
 
-        <div class="stack-group">
-          <h3>Data &amp; Workflow</h3>
-          <div class="tag-list">
-            <span class="tag">SQL Server</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">Git</span>
-            <span class="tag">Figma</span>
-            <span class="tag">REST APIs</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="connect" aria-labelledby="connect-heading">
-      <div class="section-header">
-        <h2 id="connect-heading" class="section-title">Contact</h2>
-        <p class="section-subtitle">Available for freelance &amp; collaboration</p>
-      </div>
-
-      <div class="connect-card">
-        <p class="connect-text">
-          Have a project in mind or want to collaborate on a web product? Reach out directly via email or connect on any platform below.
+      <!-- Profile Overview Strip -->
+      <section class="profile-strip" aria-label="About Nguyễn Hoàng Dinh">
+        <p class="profile-bio">
+          I build scalable backend services in <strong>Java &amp; Spring Boot</strong> and fast, clean web interfaces in <strong>React, Angular &amp; TypeScript</strong>—focused on maintainability, REST API clarity, and responsive product craft.
         </p>
-
-        <div class="connect-actions">
-          <button id="copy-email" class="btn btn-primary" type="button" data-email="nhdinh.dev03@gmail.com">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="profile-quick-actions">
+          <button id="hero-copy-email" class="btn-surface" type="button" data-email="nhdinh.dev03@gmail.com">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
               <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
             </svg>
             <span>nhdinh.dev03@gmail.com</span>
           </button>
+          <a class="btn-surface" href="https://github.com/nhdinhdev03" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+              <path d="M9 18c-4.51 2-5-2-7-2" />
+            </svg>
+            <span>GitHub Profile</span>
+          </a>
+        </div>
+      </section>
 
-          <a class="social-link" href="https://github.com/nhdinhdev03" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="social-link" href="https://fb.com/nhdinh.dev" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a class="social-link" href="https://instagram.com/nhdinh.dev" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a class="social-link" href="https://www.tiktok.com/@nhdinh.dev" target="_blank" rel="noopener noreferrer">TikTok</a>
-          <a class="social-link" href="https://discord.gg/6UbbDqKKQN" target="_blank" rel="noopener noreferrer">Discord</a>
+      <!-- Selected Projects Group (Match Cards) -->
+      <section id="projects" class="group-block" aria-labelledby="projects-heading">
+        <div class="group-header">
+          <h2 id="projects-heading" class="group-title">Selected Projects</h2>
+          <span id="visible-label" class="group-meta tabular">Showing 6 / 6</span>
         </div>
 
-        <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+        <div class="card-stack">
+          <!-- Ticketez -->
+          <article class="match-card" data-category="fullstack" data-project="ticketez">
+            <div class="match-card-main">
+              <div class="match-left">
+                <button class="play-btn" type="button" data-inspect="ticketez" aria-label="Inspect Ticketez architecture">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="match-center">
+                <div>
+                  <div class="project-title-row">
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/ticketez" target="_blank" rel="noopener noreferrer">Ticketez</a></h3>
+                    <span class="gold-tag">Featured</span>
+                  </div>
+                  <p class="project-desc">Full-stack event &amp; cinema ticket booking platform with scalable backend architecture and seamless seat checkout.</p>
+                </div>
+                <div class="slash-pairing" aria-label="Primary stack: React and Spring Boot">
+                  <span>React</span>
+                  <span class="slash-divider" aria-hidden="true"></span>
+                  <span>Spring</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-details-drawer">
+              <ul class="detail-bullets">
+                <li>React SPA frontend paired with a layered Java Spring Boot REST API.</li>
+                <li>SQL Server schema for events, schedules, seat locking, and booking records.</li>
+              </ul>
+            </div>
+            <div class="match-footer">
+              <span class="league-square" aria-hidden="true">FS</span>
+              <span class="footer-stage">Full-Stack • Event Ticketing</span>
+              <span class="footer-right">
+                <span>SQL Server</span>
+                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/ticketez" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </span>
+            </div>
+            <div class="mobile-card-cta">
+              <button class="btn-surface" type="button" data-inspect="ticketez">Inspect Details</button>
+              <a class="btn-surface" href="https://github.com/nhdinhdev03/ticketez" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- BookWorld -->
+          <article class="match-card" data-category="fullstack" data-project="bookworld">
+            <div class="match-card-main">
+              <div class="match-left">
+                <button class="play-btn" type="button" data-inspect="bookworld" aria-label="Inspect BookWorld architecture">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="match-center">
+                <div>
+                  <div class="project-title-row">
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/BookWorld" target="_blank" rel="noopener noreferrer">BookWorld</a></h3>
+                  </div>
+                  <p class="project-desc">Secure online bookstore built with Angular and Java Spring Boot, featuring authentication, shopping cart, and checkout.</p>
+                </div>
+                <div class="slash-pairing" aria-label="Primary stack: Angular and Java">
+                  <span>Angular</span>
+                  <span class="slash-divider" aria-hidden="true"></span>
+                  <span>Java</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-details-drawer">
+              <ul class="detail-bullets">
+                <li>Angular client integrated with Spring Boot endpoints and SQL Server persistence.</li>
+                <li>Role-aware order management, catalog filtering, and cart checkout flow.</li>
+              </ul>
+            </div>
+            <div class="match-footer">
+              <span class="league-square" aria-hidden="true">EC</span>
+              <span class="footer-stage">Full-Stack • E-Commerce</span>
+              <span class="footer-right">
+                <span>SQL Server</span>
+                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/BookWorld" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </span>
+            </div>
+            <div class="mobile-card-cta">
+              <button class="btn-surface" type="button" data-inspect="bookworld">Inspect Details</button>
+              <a class="btn-surface" href="https://github.com/nhdinhdev03/BookWorld" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- Spring Security JWT -->
+          <article class="match-card" data-category="backend" data-project="jwt">
+            <div class="match-card-main">
+              <div class="match-left">
+                <button class="play-btn" type="button" data-inspect="jwt" aria-label="Inspect Spring Security JWT architecture">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="match-center">
+                <div>
+                  <div class="project-title-row">
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token" target="_blank" rel="noopener noreferrer">Spring Security JWT</a></h3>
+                  </div>
+                  <p class="project-desc">Stateless REST API authentication &amp; role-based authorization service using Spring Security and JSON Web Tokens.</p>
+                </div>
+                <div class="slash-pairing" aria-label="Primary stack: Java and JWT">
+                  <span>Java</span>
+                  <span class="slash-divider" aria-hidden="true"></span>
+                  <span>JWT</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-details-drawer">
+              <ul class="detail-bullets">
+                <li>Custom security filter chain for signed token generation and verification.</li>
+                <li>Role-based endpoint access policies ready for SPA &amp; microservice backends.</li>
+              </ul>
+            </div>
+            <div class="match-footer">
+              <span class="league-square" aria-hidden="true">AU</span>
+              <span class="footer-stage">Backend • Auth &amp; Security</span>
+              <span class="footer-right">
+                <span>REST API</span>
+                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </span>
+            </div>
+            <div class="mobile-card-cta">
+              <button class="btn-surface" type="button" data-inspect="jwt">Inspect Details</button>
+              <a class="btn-surface" href="https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- StyleStore -->
+          <article class="match-card" data-category="tools" data-project="stylestore">
+            <div class="match-card-main">
+              <div class="match-left">
+                <button class="play-btn" type="button" data-inspect="stylestore" aria-label="Inspect StyleStore architecture">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="match-center">
+                <div>
+                  <div class="project-title-row">
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/StyleStore" target="_blank" rel="noopener noreferrer">StyleStore</a></h3>
+                  </div>
+                  <p class="project-desc">Modern fashion e-commerce web storefront built for fast catalog browsing and personalized product discovery.</p>
+                </div>
+                <div class="slash-pairing" aria-label="Primary stack: JavaScript and Web UI">
+                  <span>JS</span>
+                  <span class="slash-divider" aria-hidden="true"></span>
+                  <span>Web</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-details-drawer">
+              <ul class="detail-bullets">
+                <li>Responsive storefront grid with dynamic filtering and cart interactions.</li>
+                <li>Focused on clean merchandising layout and quick client-side transitions.</li>
+              </ul>
+            </div>
+            <div class="match-footer">
+              <span class="league-square" aria-hidden="true">UI</span>
+              <span class="footer-stage">Storefront • Fashion Web App</span>
+              <span class="footer-right">
+                <span>JavaScript</span>
+                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/StyleStore" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </span>
+            </div>
+            <div class="mobile-card-cta">
+              <button class="btn-surface" type="button" data-inspect="stylestore">Inspect Details</button>
+              <a class="btn-surface" href="https://github.com/nhdinhdev03/StyleStore" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- Sublyricer -->
+          <article class="match-card" data-category="tools" data-project="sublyricer">
+            <div class="match-card-main">
+              <div class="match-left">
+                <button class="play-btn" type="button" data-inspect="sublyricer" aria-label="Inspect Sublyricer details">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="match-center">
+                <div>
+                  <div class="project-title-row">
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer">Sublyricer</a></h3>
+                  </div>
+                  <p class="project-desc">Time-synced lyric and subtitle generator supporting multiple standard output formats for audio workflows.</p>
+                </div>
+                <div class="slash-pairing" aria-label="Primary stack: Python Tooling">
+                  <span>Python</span>
+                  <span class="slash-divider" aria-hidden="true"></span>
+                  <span>CLI</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-details-drawer">
+              <ul class="detail-bullets">
+                <li>Generates synchronized timestamps for music lyrics and subtitle tracks.</li>
+                <li>Supports exporting cleanly across multiple subtitle file formats.</li>
+              </ul>
+            </div>
+            <div class="match-footer">
+              <span class="league-square" aria-hidden="true">PY</span>
+              <span class="footer-stage">Automation • Subtitle Tool</span>
+              <span class="footer-right">
+                <span>Python</span>
+                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </span>
+            </div>
+            <div class="mobile-card-cta">
+              <button class="btn-surface" type="button" data-inspect="sublyricer">Inspect Details</button>
+              <a class="btn-surface" href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- Download-Video -->
+          <article class="match-card" data-category="tools" data-project="downloadvideo">
+            <div class="match-card-main">
+              <div class="match-left">
+                <button class="play-btn" type="button" data-inspect="downloadvideo" aria-label="Inspect Download-Video details">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="match-center">
+                <div>
+                  <div class="project-title-row">
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/Download-Video" target="_blank" rel="noopener noreferrer">Download-Video</a></h3>
+                    <span class="gold-tag">Live Demo</span>
+                  </div>
+                  <p class="project-desc">Lightweight web utility for downloading social media videos quickly with a distraction-free interface.</p>
+                </div>
+                <div class="slash-pairing" aria-label="Primary stack: JavaScript on Vercel">
+                  <span>JS</span>
+                  <span class="slash-divider" aria-hidden="true"></span>
+                  <span>Vercel</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-details-drawer">
+              <ul class="detail-bullets">
+                <li>Fast single-input URL workflow optimized for both mobile and desktop browsers.</li>
+                <li>Live deployment hosted at download-video-teal.vercel.app.</li>
+              </ul>
+            </div>
+            <div class="match-footer">
+              <span class="league-square" aria-hidden="true">WB</span>
+              <span class="footer-stage">Web Utility • Live Deployment</span>
+              <span class="footer-right">
+                <a class="footer-repo-link" href="https://download-video-teal.vercel.app" target="_blank" rel="noopener noreferrer">Demo ↗</a>
+                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/Download-Video" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </span>
+            </div>
+            <div class="mobile-card-cta">
+              <button class="btn-surface" type="button" data-inspect="downloadvideo">Inspect</button>
+              <a class="btn-surface" href="https://download-video-teal.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Engineering Stack Group -->
+      <section id="stack" class="group-block" aria-labelledby="stack-heading">
+        <div class="group-header">
+          <h2 id="stack-heading" class="group-title">Engineering Stack</h2>
+          <span class="group-meta">3 Core Domains</span>
+        </div>
+
+        <div class="stack-matrix">
+          <div class="stack-tile">
+            <div class="stack-tile-head">
+              <h3>Backend &amp; Security</h3>
+              <span class="stack-tile-code">API</span>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Java</span>
+              <span class="chip">Spring Boot</span>
+              <span class="chip">Spring Security</span>
+              <span class="chip">JWT</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">Python</span>
+              <span class="chip">C / C++</span>
+            </div>
+          </div>
+
+          <div class="stack-tile">
+            <div class="stack-tile-head">
+              <h3>Frontend &amp; UI</h3>
+              <span class="stack-tile-code">SPA</span>
+            </div>
+            <div class="chip-row">
+              <span class="chip">React</span>
+              <span class="chip">Angular</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip">Sass</span>
+              <span class="chip">Vite</span>
+            </div>
+          </div>
+
+          <div class="stack-tile">
+            <div class="stack-tile-head">
+              <h3>Data &amp; Workflow</h3>
+              <span class="stack-tile-code">SQL</span>
+            </div>
+            <div class="chip-row">
+              <span class="chip">SQL Server</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">Git</span>
+              <span class="chip">Figma</span>
+              <span class="chip">REST APIs</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Sticky Sidebar: Stack Power Rankings & Connect -->
+    <aside id="connect-sidebar" class="sidebar-right" aria-label="Core stack rankings and links">
+      <div class="sidebar-card">
+        <section class="sidebar-section" aria-labelledby="power-heading">
+          <div class="rank-head">
+            <h2 id="power-heading" class="rank-title">Core Stack Rankings</h2>
+            <span class="rank-sub">v2026</span>
+          </div>
+
+          <ol class="rank-list">
+            <li class="rank-row">
+              <span class="rank-num">1</span>
+              <span class="rank-name">Java &amp; Spring Boot</span>
+              <span class="rank-tag">Backend</span>
+            </li>
+            <li class="rank-row">
+              <span class="rank-num">2</span>
+              <span class="rank-name">React &amp; TypeScript</span>
+              <span class="rank-tag">Frontend</span>
+            </li>
+            <li class="rank-row">
+              <span class="rank-num">3</span>
+              <span class="rank-name">Angular</span>
+              <span class="rank-tag">Enterprise</span>
+            </li>
+            <li class="rank-row">
+              <span class="rank-num">4</span>
+              <span class="rank-name">SQL Server / MySQL</span>
+              <span class="rank-tag">Database</span>
+            </li>
+            <li class="rank-row">
+              <span class="rank-num">5</span>
+              <span class="rank-name">Python &amp; Node.js</span>
+              <span class="rank-tag">Tooling</span>
+            </li>
+          </ol>
+
+          <a class="cyan-link" href="#stack">
+            <span>View Full Stack Matrix</span>
+            <span aria-hidden="true">&rsaquo;</span>
+          </a>
+        </section>
+
+        <section class="sidebar-section" aria-labelledby="connect-heading">
+          <div class="rank-head">
+            <h2 id="connect-heading" class="rank-title">Connect</h2>
+            <span class="rank-sub">Direct</span>
+          </div>
+
+          <div class="connect-list">
+            <button id="copy-email" class="connect-row" type="button" data-email="nhdinh.dev03@gmail.com">
+              <span class="connect-thumb" aria-hidden="true">@</span>
+              <span>
+                <span class="connect-label">Copy Email Address</span>
+                <span class="connect-handle">nhdinh.dev03@gmail.com</span>
+              </span>
+              <span class="rank-tag">Copy</span>
+            </button>
+
+            <a class="connect-row" href="https://github.com/nhdinhdev03" target="_blank" rel="noopener noreferrer">
+              <span class="connect-thumb" aria-hidden="true">GH</span>
+              <span>
+                <span class="connect-label">GitHub</span>
+                <span class="connect-handle">@nhdinhdev03 · 14 repos</span>
+              </span>
+              <span class="rank-tag">↗</span>
+            </a>
+
+            <a class="connect-row" href="https://fb.com/nhdinh.dev" target="_blank" rel="noopener noreferrer">
+              <span class="connect-thumb" aria-hidden="true">FB</span>
+              <span>
+                <span class="connect-label">Facebook</span>
+                <span class="connect-handle">fb.com/nhdinh.dev</span>
+              </span>
+              <span class="rank-tag">↗</span>
+            </a>
+
+            <a class="connect-row" href="https://instagram.com/nhdinh.dev" target="_blank" rel="noopener noreferrer">
+              <span class="connect-thumb" aria-hidden="true">IG</span>
+              <span>
+                <span class="connect-label">Instagram</span>
+                <span class="connect-handle">@nhdinh.dev</span>
+              </span>
+              <span class="rank-tag">↗</span>
+            </a>
+
+            <a class="connect-row" href="https://www.tiktok.com/@nhdinh.dev" target="_blank" rel="noopener noreferrer">
+              <span class="connect-thumb" aria-hidden="true">TT</span>
+              <span>
+                <span class="connect-label">TikTok</span>
+                <span class="connect-handle">@nhdinh.dev</span>
+              </span>
+              <span class="rank-tag">↗</span>
+            </a>
+
+            <a class="connect-row" href="https://discord.gg/6UbbDqKKQN" target="_blank" rel="noopener noreferrer">
+              <span class="connect-thumb" aria-hidden="true">DC</span>
+              <span>
+                <span class="connect-label">Discord</span>
+                <span class="connect-handle">Community Server</span>
+              </span>
+              <span class="rank-tag">↗</span>
+            </a>
+          </div>
+
+          <p id="copy-feedback" class="copy-status" role="status" aria-live="polite"></p>
+        </section>
       </div>
-    </section>
-  </main>
+    </aside>
+  </div>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 Nguyễn Hoàng Dinh (@nhdinhdev03)</span>
-      <div class="footer-links">
-        <a href="mailto:nhdinh.dev03@gmail.com">Email</a>
-        <a href="https://github.com/nhdinhdev03" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
+    <div class="footer-inner">
+      <span>&copy; 2026 Nguyễn Hoàng Dinh (@nhdinhdev03) · Vietnam (UTC+7)</span>
+      <span>Press <code style="font-family: var(--font-mono); color: var(--cyan);">Ctrl+K</code> for quick navigation</span>
     </div>
   </footer>
 
+  <!-- Project Architecture Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span id="modal-category" class="timeline-item-eyebrow" style="color: var(--cyan);"></span>
+          <h2 id="modal-title" class="modal-title"></h2>
+        </div>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close project details">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <p id="modal-desc" class="project-desc" style="margin-bottom: 14px;"></p>
+      <ul id="modal-highlights" class="detail-bullets" style="margin-bottom: 14px;"></ul>
+      <div id="modal-tags" class="chip-row"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Quick Command Palette -->
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick navigation menu" hidden>
+    <div class="modal-panel cmd-panel">
+      <div class="cmd-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--cyan); flex-shrink: 0;" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Filter projects, sections, or actions..." autocomplete="off" />
+        <button id="cmd-close" class="icon-btn" type="button" aria-label="Close quick menu" style="width: 36px; height: 36px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="cmd-results" class="cmd-results" role="listbox" aria-label="Quick actions"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
-      var toggle = document.getElementById('theme-toggle');
-      var root = document.documentElement;
-
-      function syncToggleLabel() {
-        var isDark = root.getAttribute('data-theme') === 'dark';
-        toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-        toggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-      }
-
-      syncToggleLabel();
-
-      toggle.addEventListener('click', function () {
-        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
+      /* 1. Live ICT Clock */
+      var timeEl = document.getElementById('local-time');
+      function updateClock() {
         try {
-          localStorage.setItem('theme', next);
-        } catch (e) {}
-        syncToggleLabel();
-      });
+          var fmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Ho_Chi_Minh',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+          timeEl.textContent = fmt.format(new Date()) + ' ICT · Available';
+        } catch (e) {
+          timeEl.textContent = 'UTC+7 · Available';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
 
-      var copyBtn = document.getElementById('copy-email');
+      /* 2. Copy Email */
       var feedback = document.getElementById('copy-feedback');
-      var resetTimer;
+      var copyTimer;
 
-      copyBtn.addEventListener('click', function () {
-        var email = copyBtn.getAttribute('data-email');
+      function copyEmail(email) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(email).then(function () {
             feedback.textContent = 'Copied ' + email + ' to clipboard.';
@@ -1031,10 +1932,348 @@
         } else {
           window.location.href = 'mailto:' + email;
         }
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(function () {
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
           feedback.textContent = '';
         }, 3500);
+      }
+
+      ['copy-email', 'hero-copy-email'].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) {
+          btn.addEventListener('click', function () {
+            copyEmail(btn.getAttribute('data-email'));
+          });
+        }
+      });
+
+      /* 3. Category Filter & Dropdown */
+      var filterToggleBtn = document.getElementById('filter-dropdown-btn');
+      var filterPanel = document.getElementById('filter-panel');
+      var filterCount = document.getElementById('filter-count');
+      var visibleLabel = document.getElementById('visible-label');
+      var allFilterBtns = document.querySelectorAll('[data-filter]');
+      var cards = document.querySelectorAll('.match-card');
+
+      filterToggleBtn.addEventListener('click', function () {
+        var open = filterPanel.hidden;
+        filterPanel.hidden = !open;
+        filterToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      function applyFilter(cat) {
+        var shown = 0;
+        allFilterBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-filter') === cat ? 'true' : 'false');
+        });
+        cards.forEach(function (card) {
+          var match = cat === 'all' || card.getAttribute('data-category') === cat;
+          card.classList.toggle('is-hidden', !match);
+          if (match) shown++;
+        });
+        filterCount.textContent = String(shown);
+        visibleLabel.textContent = 'Showing ' + shown + ' / ' + cards.length;
+      }
+
+      allFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      /* 4. Toggle Inline Highlights (Spoiler-Style Eye Control) */
+      var toggleDetailsBtn = document.getElementById('toggle-details-all');
+      var drawers = document.querySelectorAll('.match-details-drawer');
+      toggleDetailsBtn.addEventListener('click', function () {
+        var next = toggleDetailsBtn.getAttribute('aria-pressed') !== 'true';
+        toggleDetailsBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        drawers.forEach(function (d) {
+          d.classList.toggle('is-open', next);
+        });
+      });
+
+      /* 5. Scroll Spy for Top Navigation */
+      if ('IntersectionObserver' in window) {
+        var navLinks = document.querySelectorAll('.top-nav-link');
+        var secObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute('id');
+              navLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-30% 0px -55% 0px' });
+
+        document.querySelectorAll('#top, #projects, #stack, #connect-sidebar').forEach(function (el) {
+          secObs.observe(el);
+        });
+      }
+
+      /* 6. Project Inspect Modal */
+      var PROJECTS = {
+        ticketez: {
+          category: 'Full-Stack • Event Ticketing',
+          title: 'Ticketez',
+          desc: 'Comprehensive event and cinema ticket booking platform designed for seamless checkout and scalable backend operations.',
+          highlights: [
+            'React client paired with a structured Java Spring Boot REST API.',
+            'SQL Server database schema supporting events, schedules, seats, and bookings.',
+            'Modular service architecture engineered for maintainability.'
+          ],
+          tags: ['React', 'Spring Boot', 'SQL Server', 'REST API'],
+          repo: 'https://github.com/nhdinhdev03/ticketez'
+        },
+        bookworld: {
+          category: 'Full-Stack • E-Commerce',
+          title: 'BookWorld',
+          desc: 'Secure online bookstore platform built with Angular, Java Spring Boot, and SQL Server.',
+          highlights: [
+            'Angular SPA client integrated with authenticated Spring Boot APIs.',
+            'Shopping cart, catalog filtering, and order checkout pipeline.',
+            'Server-side validation and clean domain boundaries.'
+          ],
+          tags: ['Angular', 'Java', 'Spring Boot', 'SQL Server'],
+          repo: 'https://github.com/nhdinhdev03/BookWorld'
+        },
+        jwt: {
+          category: 'Backend • Auth & Security',
+          title: 'Spring Security JWT',
+          desc: 'Stateless REST API authentication and role-based authorization service using Spring Security and JSON Web Tokens.',
+          highlights: [
+            'Custom JWT request filter for token signing, parsing, and validation.',
+            'Role-based route protection ready for modern SPAs and microservices.'
+          ],
+          tags: ['Java', 'Spring Security', 'JWT', 'REST API'],
+          repo: 'https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token'
+        },
+        stylestore: {
+          category: 'Storefront • Web App',
+          title: 'StyleStore',
+          desc: 'Fashion e-commerce storefront focused on clean merchandising and fast browsing.',
+          highlights: [
+            'Responsive apparel catalog layout across desktop and mobile.',
+            'Interactive product discovery and cart flow in JavaScript.'
+          ],
+          tags: ['JavaScript', 'E-Commerce', 'Web UI'],
+          repo: 'https://github.com/nhdinhdev03/StyleStore'
+        },
+        sublyricer: {
+          category: 'Automation • Python Tooling',
+          title: 'Sublyricer',
+          desc: 'Time-synced lyric and subtitle generator supporting multiple standard output formats.',
+          highlights: [
+            'Synchronizes lyric timestamps cleanly for audio and video tracks.',
+            'Exports across standard subtitle file formats.'
+          ],
+          tags: ['Python', 'Subtitles', 'CLI'],
+          repo: 'https://github.com/nhdinhdev03/sublyricer'
+        },
+        downloadvideo: {
+          category: 'Web Utility • Live on Vercel',
+          title: 'Download-Video',
+          desc: 'Fast social media video downloading utility deployed live on Vercel.',
+          highlights: [
+            'Clean single-step URL interface optimized for quick mobile use.',
+            'Deployed live at download-video-teal.vercel.app.'
+          ],
+          tags: ['JavaScript', 'Vercel', 'Web Utility'],
+          repo: 'https://github.com/nhdinhdev03/Download-Video',
+          demo: 'https://download-video-teal.vercel.app'
+        }
+      };
+
+      var projectModal = document.getElementById('project-modal');
+      var modalClose = document.getElementById('modal-close');
+      var lastFocused = null;
+
+      function openProjectModal(key) {
+        var p = PROJECTS[key];
+        if (!p) return;
+        lastFocused = document.activeElement;
+        document.getElementById('modal-category').textContent = p.category;
+        document.getElementById('modal-title').textContent = p.title;
+        document.getElementById('modal-desc').textContent = p.desc;
+
+        var listEl = document.getElementById('modal-highlights');
+        listEl.innerHTML = '';
+        p.highlights.forEach(function (item) {
+          var li = document.createElement('li');
+          li.textContent = item;
+          listEl.appendChild(li);
+        });
+
+        var tagsEl = document.getElementById('modal-tags');
+        tagsEl.innerHTML = '';
+        p.tags.forEach(function (tag) {
+          var span = document.createElement('span');
+          span.className = 'chip';
+          span.textContent = tag;
+          tagsEl.appendChild(span);
+        });
+
+        var actionsEl = document.getElementById('modal-actions');
+        actionsEl.innerHTML = '';
+        var repoLink = document.createElement('a');
+        repoLink.className = 'cta-pill';
+        repoLink.href = p.repo;
+        repoLink.target = '_blank';
+        repoLink.rel = 'noopener noreferrer';
+        repoLink.textContent = 'View on GitHub';
+        actionsEl.appendChild(repoLink);
+
+        if (p.demo) {
+          var demoLink = document.createElement('a');
+          demoLink.className = 'btn-surface';
+          demoLink.href = p.demo;
+          demoLink.target = '_blank';
+          demoLink.rel = 'noopener noreferrer';
+          demoLink.textContent = 'Open Live Demo ↗';
+          actionsEl.appendChild(demoLink);
+        }
+
+        projectModal.hidden = false;
+        projectModal.classList.add('is-open');
+        modalClose.focus();
+      }
+
+      function closeProjectModal() {
+        if (projectModal.hidden) return;
+        projectModal.classList.remove('is-open');
+        projectModal.hidden = true;
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
+
+      document.querySelectorAll('[data-inspect]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openProjectModal(btn.getAttribute('data-inspect'));
+        });
+      });
+
+      modalClose.addEventListener('click', closeProjectModal);
+      projectModal.addEventListener('click', function (e) {
+        if (e.target === projectModal) closeProjectModal();
+      });
+
+      /* 7. Quick Command Palette (Ctrl+K) */
+      var cmdModal = document.getElementById('cmd-modal');
+      var cmdOpen = document.getElementById('cmd-open');
+      var cmdClose = document.getElementById('cmd-close');
+      var cmdInput = document.getElementById('cmd-input');
+      var cmdResults = document.getElementById('cmd-results');
+
+      var COMMANDS = [
+        { label: 'Go to Overview', meta: 'Section', run: function () { location.hash = '#top'; } },
+        { label: 'Go to Selected Projects', meta: 'Section', run: function () { location.hash = '#projects'; } },
+        { label: 'Go to Engineering Stack', meta: 'Section', run: function () { location.hash = '#stack'; } },
+        { label: 'Go to Connect', meta: 'Section', run: function () { location.hash = '#connect-sidebar'; } },
+        { label: 'Copy Email (nhdinh.dev03@gmail.com)', meta: 'Action', run: function () { copyEmail('nhdinh.dev03@gmail.com'); } },
+        { label: 'Inspect: Ticketez', meta: 'Project', run: function () { openProjectModal('ticketez'); } },
+        { label: 'Inspect: BookWorld', meta: 'Project', run: function () { openProjectModal('bookworld'); } },
+        { label: 'Inspect: Spring Security JWT', meta: 'Project', run: function () { openProjectModal('jwt'); } },
+        { label: 'Open GitHub Profile (@nhdinhdev03)', meta: 'External', run: function () { window.open('https://github.com/nhdinhdev03', '_blank', 'noopener'); } }
+      ];
+
+      var selectedIndex = 0;
+      var filtered = COMMANDS.slice();
+
+      function renderCommands() {
+        cmdResults.innerHTML = '';
+        if (!filtered.length) {
+          var empty = document.createElement('div');
+          empty.style.padding = '14px 12px';
+          empty.style.color = 'var(--text-muted)';
+          empty.textContent = 'No matching commands.';
+          cmdResults.appendChild(empty);
+          return;
+        }
+        filtered.forEach(function (cmd, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cmd-item';
+          btn.setAttribute('role', 'option');
+          btn.setAttribute('aria-selected', idx === selectedIndex ? 'true' : 'false');
+
+          var l = document.createElement('span');
+          l.textContent = cmd.label;
+          var m = document.createElement('span');
+          m.className = 'cmd-meta';
+          m.textContent = cmd.meta;
+
+          btn.appendChild(l);
+          btn.appendChild(m);
+          btn.addEventListener('click', function () {
+            closeCmdModal();
+            cmd.run();
+          });
+          cmdResults.appendChild(btn);
+        });
+      }
+
+      function openCmdModal() {
+        lastFocused = document.activeElement;
+        cmdInput.value = '';
+        filtered = COMMANDS.slice();
+        selectedIndex = 0;
+        renderCommands();
+        cmdModal.hidden = false;
+        cmdModal.classList.add('is-open');
+        cmdInput.focus();
+      }
+
+      function closeCmdModal() {
+        if (cmdModal.hidden) return;
+        cmdModal.classList.remove('is-open');
+        cmdModal.hidden = true;
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
+
+      cmdOpen.addEventListener('click', openCmdModal);
+      cmdClose.addEventListener('click', closeCmdModal);
+      cmdModal.addEventListener('click', function (e) {
+        if (e.target === cmdModal) closeCmdModal();
+      });
+
+      cmdInput.addEventListener('input', function () {
+        var q = cmdInput.value.trim().toLowerCase();
+        filtered = COMMANDS.filter(function (c) {
+          return c.label.toLowerCase().indexOf(q) !== -1 || c.meta.toLowerCase().indexOf(q) !== -1;
+        });
+        selectedIndex = 0;
+        renderCommands();
+      });
+
+      cmdInput.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' && filtered.length) {
+          e.preventDefault();
+          selectedIndex = (selectedIndex + 1) % filtered.length;
+          renderCommands();
+        } else if (e.key === 'ArrowUp' && filtered.length) {
+          e.preventDefault();
+          selectedIndex = (selectedIndex - 1 + filtered.length) % filtered.length;
+          renderCommands();
+        } else if (e.key === 'Enter' && filtered[selectedIndex]) {
+          e.preventDefault();
+          var c = filtered[selectedIndex];
+          closeCmdModal();
+          c.run();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (cmdModal.hidden) {
+            closeProjectModal();
+            openCmdModal();
+          } else {
+            closeCmdModal();
+          }
+        } else if (e.key === 'Escape') {
+          closeProjectModal();
+          closeCmdModal();
+        }
       });
     })();
   </script>
