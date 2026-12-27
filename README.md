@@ -55,13 +55,4 @@
 
 ---
 
-### Let's Connect
 
-<p align="center">
-  <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Portfolio-nhdinhdev03.github.io-0F172A?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio Website" /></a>
-  <a href="mailto:nhdinh.dev03@gmail.com"><img src="https://img.shields.io/badge/Email-nhdinh.dev03%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="https://fb.com/nhdinh.dev" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Facebook-nhdinh.dev-1877F2?style=flat-square&logo=facebook&logoColor=white" alt="Facebook" /></a>
-  <a href="https://instagram.com/nhdinh.dev" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Instagram-%40nhdinh.dev-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram" /></a>
-  <a href="https://www.tiktok.com/@nhdinh.dev" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/TikTok-%40nhdinh.dev-000000?style=flat-square&logo=tiktok&logoColor=white" alt="TikTok" /></a>
-  <a href="https://discord.gg/6UbbDqKKQN" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Discord-Join_Server-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-</p>
