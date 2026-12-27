@@ -300,7 +300,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 8px;
+      padding: 4px 10px;
+      min-height: 28px;
       border-radius: var(--r-xs);
       background-color: rgba(39, 175, 117, 0.14);
       border: 1px solid rgba(39, 175, 117, 0.35);
@@ -309,6 +310,12 @@
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .live-badge:hover {
+      background-color: rgba(39, 175, 117, 0.24);
+      border-color: rgba(39, 175, 117, 0.6);
     }
 
     .live-dot {
@@ -322,12 +329,15 @@
       list-style: none;
       margin: 0;
       padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .timeline-item {
       position: relative;
-      padding: 14px 0 14px 16px;
       border-left: 2px solid var(--border-primary);
+      transition: border-color 160ms ease, opacity 160ms ease;
     }
 
     .timeline-item.is-current {
@@ -335,7 +345,52 @@
     }
 
     .timeline-item.is-muted {
-      opacity: 0.62;
+      opacity: 0.68;
+    }
+
+    .timeline-item.is-muted:hover,
+    .timeline-item.is-current {
+      opacity: 1;
+    }
+
+    .timeline-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 44px;
+      padding: 12px 12px 12px 14px;
+      border-radius: 0 var(--r-xs) var(--r-xs) 0;
+      text-align: left;
+      transition: background-color 160ms ease;
+    }
+
+    .timeline-btn:hover {
+      background-color: #161616;
+    }
+
+    .timeline-item.is-current .timeline-btn {
+      background-color: rgba(16, 228, 249, 0.06);
+    }
+
+    .timeline-arrow {
+      font-size: 16px;
+      color: var(--text-muted);
+      opacity: 0;
+      transform: translateX(-3px);
+      transition: opacity 160ms ease, transform 160ms ease, color 160ms ease;
+      flex-shrink: 0;
+    }
+
+    .timeline-btn:hover .timeline-arrow,
+    .timeline-item.is-current .timeline-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-item.is-current .timeline-arrow {
+      color: var(--cyan);
     }
 
     .timeline-item-eyebrow {
@@ -878,12 +933,29 @@
     }
 
     .rank-row {
+      border-bottom: 1px solid var(--border-primary);
+    }
+
+    .rank-btn {
       display: grid;
       grid-template-columns: 24px 1fr auto;
       gap: 10px;
       align-items: center;
-      padding: 11px 4px;
-      border-bottom: 1px solid var(--border-primary);
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 6px;
+      border-radius: var(--r-xs);
+      text-align: left;
+      transition: background-color 150ms ease;
+    }
+
+    .rank-btn:hover {
+      background-color: var(--bg-card);
+    }
+
+    .stack-tile.is-highlighted {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px var(--cyan);
     }
 
     .rank-num {
@@ -1294,32 +1366,52 @@
       <div class="timeline-box">
         <div class="timeline-header">
           <span class="timeline-kicker">Developer Track</span>
-          <span class="live-badge">
+          <button id="open-status-btn" class="live-badge" type="button" aria-label="Open to work — jump to contact section">
             <span class="live-dot" aria-hidden="true"></span>
             <span>Open</span>
-          </span>
+          </button>
         </div>
 
         <ol class="timeline-list">
-          <li class="timeline-item is-current">
-            <span class="timeline-item-eyebrow">Active · Full-Stack</span>
-            <p class="timeline-item-title">Product Engineering</p>
-            <p class="timeline-item-sub">Java · Spring Boot · React · Angular</p>
+          <li class="timeline-item" data-track-item="fullstack">
+            <button class="timeline-btn" type="button" data-track-filter="fullstack" aria-pressed="false">
+              <span>
+                <span class="timeline-item-eyebrow">Active · Full-Stack</span>
+                <span class="timeline-item-title" style="display: block;">Product Engineering</span>
+                <span class="timeline-item-sub" style="display: block;">Java · Spring Boot · React · Angular</span>
+              </span>
+              <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
           </li>
-          <li class="timeline-item">
-            <span class="timeline-item-eyebrow">Core · Backend</span>
-            <p class="timeline-item-title">REST API &amp; JWT Security</p>
-            <p class="timeline-item-sub">Spring Security · SQL Server · MySQL</p>
+          <li class="timeline-item" data-track-item="backend">
+            <button class="timeline-btn" type="button" data-track-filter="backend" aria-pressed="false">
+              <span>
+                <span class="timeline-item-eyebrow">Core · Backend</span>
+                <span class="timeline-item-title" style="display: block;">REST API &amp; JWT Security</span>
+                <span class="timeline-item-sub" style="display: block;">Spring Security · SQL Server · MySQL</span>
+              </span>
+              <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
           </li>
-          <li class="timeline-item">
-            <span class="timeline-item-eyebrow">Exploring · Next</span>
-            <p class="timeline-item-title">Cloud &amp; AI Workflows</p>
-            <p class="timeline-item-sub">Microservices · Automation</p>
+          <li class="timeline-item" data-track-item="tools">
+            <button class="timeline-btn" type="button" data-track-filter="tools" aria-pressed="false">
+              <span>
+                <span class="timeline-item-eyebrow">Exploring · Web &amp; Tools</span>
+                <span class="timeline-item-title" style="display: block;">Storefronts &amp; Automation</span>
+                <span class="timeline-item-sub" style="display: block;">JavaScript · Python · Vercel</span>
+              </span>
+              <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
           </li>
-          <li class="timeline-item is-muted">
-            <span class="timeline-item-eyebrow">Base · Vietnam (UTC+7)</span>
-            <p class="timeline-item-title">14 Public Repositories</p>
-            <p class="timeline-item-sub" id="local-time">ICT · Ready for work</p>
+          <li class="timeline-item is-current" data-track-item="all">
+            <button class="timeline-btn" type="button" data-track-filter="all" aria-pressed="true">
+              <span>
+                <span class="timeline-item-eyebrow">Base · Vietnam (UTC+7)</span>
+                <span class="timeline-item-title" style="display: block;">14 Public Repositories</span>
+                <span class="timeline-item-sub" id="local-time" style="display: block;">ICT · Show All Projects</span>
+              </span>
+              <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
           </li>
         </ol>
       </div>
@@ -1689,7 +1781,7 @@
         </div>
 
         <div class="stack-matrix">
-          <div class="stack-tile">
+          <div class="stack-tile" data-stack-domain="api">
             <div class="stack-tile-head">
               <h3>Backend &amp; Security</h3>
               <span class="stack-tile-code">API</span>
@@ -1705,7 +1797,7 @@
             </div>
           </div>
 
-          <div class="stack-tile">
+          <div class="stack-tile" data-stack-domain="spa">
             <div class="stack-tile-head">
               <h3>Frontend &amp; UI</h3>
               <span class="stack-tile-code">SPA</span>
@@ -1721,7 +1813,7 @@
             </div>
           </div>
 
-          <div class="stack-tile">
+          <div class="stack-tile" data-stack-domain="sql">
             <div class="stack-tile-head">
               <h3>Data &amp; Workflow</h3>
               <span class="stack-tile-code">SQL</span>
@@ -1749,29 +1841,39 @@
 
           <ol class="rank-list">
             <li class="rank-row">
-              <span class="rank-num">1</span>
-              <span class="rank-name">Java &amp; Spring Boot</span>
-              <span class="rank-tag">Backend</span>
+              <button class="rank-btn" type="button" data-stack-jump="api">
+                <span class="rank-num">1</span>
+                <span class="rank-name">Java &amp; Spring Boot</span>
+                <span class="rank-tag">Backend</span>
+              </button>
             </li>
             <li class="rank-row">
-              <span class="rank-num">2</span>
-              <span class="rank-name">React &amp; TypeScript</span>
-              <span class="rank-tag">Frontend</span>
+              <button class="rank-btn" type="button" data-stack-jump="spa">
+                <span class="rank-num">2</span>
+                <span class="rank-name">React &amp; TypeScript</span>
+                <span class="rank-tag">Frontend</span>
+              </button>
             </li>
             <li class="rank-row">
-              <span class="rank-num">3</span>
-              <span class="rank-name">Angular</span>
-              <span class="rank-tag">Enterprise</span>
+              <button class="rank-btn" type="button" data-stack-jump="spa">
+                <span class="rank-num">3</span>
+                <span class="rank-name">Angular</span>
+                <span class="rank-tag">Enterprise</span>
+              </button>
             </li>
             <li class="rank-row">
-              <span class="rank-num">4</span>
-              <span class="rank-name">SQL Server / MySQL</span>
-              <span class="rank-tag">Database</span>
+              <button class="rank-btn" type="button" data-stack-jump="sql">
+                <span class="rank-num">4</span>
+                <span class="rank-name">SQL Server / MySQL</span>
+                <span class="rank-tag">Database</span>
+              </button>
             </li>
             <li class="rank-row">
-              <span class="rank-num">5</span>
-              <span class="rank-name">Python &amp; Node.js</span>
-              <span class="rank-tag">Tooling</span>
+              <button class="rank-btn" type="button" data-stack-jump="api">
+                <span class="rank-num">5</span>
+                <span class="rank-name">Python &amp; Node.js</span>
+                <span class="rank-tag">Tooling</span>
+              </button>
             </li>
           </ol>
 
@@ -1966,6 +2068,12 @@
         allFilterBtns.forEach(function (b) {
           b.setAttribute('aria-pressed', b.getAttribute('data-filter') === cat ? 'true' : 'false');
         });
+        document.querySelectorAll('[data-track-item]').forEach(function (li) {
+          var isMatch = li.getAttribute('data-track-item') === cat;
+          li.classList.toggle('is-current', isMatch);
+          var btn = li.querySelector('[data-track-filter]');
+          if (btn) btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
         cards.forEach(function (card) {
           var match = cat === 'all' || card.getAttribute('data-category') === cat;
           card.classList.toggle('is-hidden', !match);
@@ -1978,6 +2086,49 @@
       allFilterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           applyFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      /* Left Developer Track Timeline & Open Badge Interactions */
+      document.querySelectorAll('[data-track-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-track-filter');
+          applyFilter(cat);
+          var projectsSec = document.getElementById('projects');
+          if (projectsSec && projectsSec.scrollIntoView) {
+            projectsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      var openStatusBtn = document.getElementById('open-status-btn');
+      if (openStatusBtn) {
+        openStatusBtn.addEventListener('click', function () {
+          var connectEl = document.getElementById('connect-sidebar');
+          if (connectEl && connectEl.scrollIntoView) {
+            connectEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+
+      /* Right Sidebar Stack Ranking Jump + Highlight */
+      var stackHighlightTimer;
+      document.querySelectorAll('[data-stack-jump]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var domain = btn.getAttribute('data-stack-jump');
+          var stackSec = document.getElementById('stack');
+          if (stackSec && stackSec.scrollIntoView) {
+            stackSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          document.querySelectorAll('.stack-tile').forEach(function (tile) {
+            tile.classList.toggle('is-highlighted', tile.getAttribute('data-stack-domain') === domain);
+          });
+          clearTimeout(stackHighlightTimer);
+          stackHighlightTimer = setTimeout(function () {
+            document.querySelectorAll('.stack-tile').forEach(function (tile) {
+              tile.classList.remove('is-highlighted');
+            });
+          }, 2200);
         });
       });
 
