@@ -773,6 +773,37 @@
       font-weight: 600;
     }
 
+    .profile-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .profile-kpi {
+      padding: 10px 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--r-xs);
+    }
+
+    .profile-kpi-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .profile-kpi-val {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
     .profile-quick-actions {
       display: flex;
       flex-wrap: wrap;
@@ -811,10 +842,11 @@
 
     .group-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .group-title {
@@ -828,6 +860,77 @@
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text-muted);
+    }
+
+    .project-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 4px 10px;
+      min-height: 44px;
+      background-color: var(--bg-dropdown);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--r-xs);
+      transition: border-color 180ms var(--ease-std);
+    }
+
+    .project-search-bar:focus-within {
+      border-color: var(--cyan);
+    }
+
+    .project-search-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      min-height: 34px;
+    }
+
+    .project-search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-clear-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 0 9px;
+      border-radius: 2px;
+      background-color: var(--bg-card-inner);
+      border: 1px solid var(--border-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .search-clear-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 28px 18px;
+      text-align: center;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--r-xs);
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    .empty-state p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+      font-size: 14px;
     }
 
     .card-stack {
@@ -1311,6 +1414,23 @@
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text-primary);
+      transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+
+    .chip-btn {
+      min-height: 32px;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background-color: rgba(16, 228, 249, 0.14);
+      border-color: var(--cyan);
+      color: var(--cyan);
     }
 
     /* Footer */
@@ -1439,10 +1559,53 @@
     .modal-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
       margin-top: 18px;
       padding-top: 14px;
       border-top: 1px solid var(--border-primary);
+    }
+
+    .modal-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 70px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: var(--r-pill);
+      background-color: rgba(28, 28, 28, 0.94);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-std), transform 200ms var(--ease-std), border-color 160ms ease;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
     }
 
     /* Command Palette */
@@ -1572,6 +1735,12 @@
       }
     }
 
+    @media (max-width: 520px) {
+      .profile-kpi-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (min-width: 1024px) {
       .topbar-inner {
         padding-inline: 24px;
@@ -1602,6 +1771,10 @@
       .sidebar-right {
         position: sticky;
         top: 96px;
+        max-height: calc(100dvh - 112px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-strong) transparent;
         padding-inline: 0;
       }
 
@@ -1640,6 +1813,37 @@
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+      .topbar, .mobile-nav-drawer, .toolbar-controls, .filter-panel-wrap, .project-search-bar, .profile-quick-actions, .play-btn, .mobile-card-cta, .footer-repo-link, .back-to-top, .toast, .modal-backdrop {
+        display: none !important;
+      }
+      .shell {
+        display: block !important;
+        padding: 0 !important;
+      }
+      .sidebar-left, .sidebar-right {
+        position: static !important;
+        max-height: none !important;
+        padding: 0 !important;
+        margin-top: 16px !important;
+      }
+      .profile-strip, .group-block, .match-card, .stack-tile, .profile-kpi {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #111111 !important;
+      }
+      .project-desc, .timeline-item-sub, .rank-tag, .footer-stage {
+        color: #475569 !important;
+      }
+      .match-details-drawer {
+        display: block !important;
       }
     }
   </style>
@@ -1823,6 +2027,20 @@
         <p class="profile-bio">
           I build scalable backend services in <strong>Java &amp; Spring Boot</strong> and fast, clean web interfaces in <strong>React, Angular &amp; TypeScript</strong>—focused on maintainability, REST API clarity, and responsive product craft.
         </p>
+        <div class="profile-kpi-row">
+          <div class="profile-kpi">
+            <span class="profile-kpi-label">Target Role</span>
+            <span class="profile-kpi-val">Full-Stack / Backend</span>
+          </div>
+          <div class="profile-kpi">
+            <span class="profile-kpi-label">Core Stack</span>
+            <span class="profile-kpi-val">Java · React · TS</span>
+          </div>
+          <div class="profile-kpi">
+            <span class="profile-kpi-label">Location</span>
+            <span class="profile-kpi-val">Vietnam (UTC+7)</span>
+          </div>
+        </div>
         <div class="profile-quick-actions">
           <button id="hero-copy-email" class="btn-surface" type="button" data-email="nhdinh.dev03@gmail.com">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1838,6 +2056,14 @@
             </svg>
             <span>GitHub Profile</span>
           </a>
+          <button id="print-cv-btn" class="btn-surface" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+              <rect width="12" height="8" x="6" y="14" rx="1" />
+            </svg>
+            <span>Print CV</span>
+          </button>
         </div>
         <p id="hero-feedback" class="copy-status" style="margin-top: 0;" role="status" aria-live="polite"></p>
       </section>
@@ -1847,6 +2073,15 @@
         <div class="group-header">
           <h2 id="projects-heading" class="group-title">Selected Projects</h2>
           <span id="visible-label" class="group-meta tabular">Showing 6 / 6</span>
+        </div>
+
+        <div class="project-search-bar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted); flex-shrink: 0;" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input id="project-search" class="project-search-input" type="search" placeholder="Filter by keyword or tech (e.g. Spring, React, JWT, Python)..." aria-label="Filter projects by keyword or technology" />
+          <button id="clear-filters-btn" class="search-clear-btn" type="button">Reset</button>
         </div>
 
         <div class="card-stack">
@@ -2116,13 +2351,18 @@
             </div>
           </article>
         </div>
+
+        <div id="projects-empty" class="empty-state" role="status">
+          <p id="empty-text">No projects match the current filter.</p>
+          <button id="empty-reset-btn" class="btn-surface" type="button">Show All Projects</button>
+        </div>
       </section>
 
       <!-- Engineering Stack Group -->
       <section id="stack" class="group-block" aria-labelledby="stack-heading">
         <div class="group-header">
           <h2 id="stack-heading" class="group-title">Engineering Stack</h2>
-          <span class="group-meta">3 Core Domains</span>
+          <span class="group-meta">Click any skill to filter projects</span>
         </div>
 
         <div class="stack-matrix">
@@ -2132,12 +2372,12 @@
               <span class="stack-tile-code">API</span>
             </div>
             <div class="chip-row">
-              <span class="chip">Java</span>
-              <span class="chip">Spring Boot</span>
-              <span class="chip">Spring Security</span>
-              <span class="chip">JWT</span>
+              <button class="chip chip-btn" type="button" data-tech-filter="java" aria-pressed="false">Java</button>
+              <button class="chip chip-btn" type="button" data-tech-filter="spring" aria-pressed="false">Spring Boot</button>
+              <button class="chip chip-btn" type="button" data-tech-filter="spring security" aria-pressed="false">Spring Security</button>
+              <button class="chip chip-btn" type="button" data-tech-filter="jwt" aria-pressed="false">JWT</button>
               <span class="chip">Node.js</span>
-              <span class="chip">Python</span>
+              <button class="chip chip-btn" type="button" data-tech-filter="python" aria-pressed="false">Python</button>
               <span class="chip">C / C++</span>
             </div>
           </div>
@@ -2148,10 +2388,10 @@
               <span class="stack-tile-code">SPA</span>
             </div>
             <div class="chip-row">
-              <span class="chip">React</span>
-              <span class="chip">Angular</span>
+              <button class="chip chip-btn" type="button" data-tech-filter="react" aria-pressed="false">React</button>
+              <button class="chip chip-btn" type="button" data-tech-filter="angular" aria-pressed="false">Angular</button>
               <span class="chip">TypeScript</span>
-              <span class="chip">JavaScript</span>
+              <button class="chip chip-btn" type="button" data-tech-filter="javascript" aria-pressed="false">JavaScript</button>
               <span class="chip">Tailwind CSS</span>
               <span class="chip">Sass</span>
               <span class="chip">Vite</span>
@@ -2164,11 +2404,11 @@
               <span class="stack-tile-code">SQL</span>
             </div>
             <div class="chip-row">
-              <span class="chip">SQL Server</span>
+              <button class="chip chip-btn" type="button" data-tech-filter="sql server" aria-pressed="false">SQL Server</button>
               <span class="chip">MySQL</span>
               <span class="chip">Git</span>
               <span class="chip">Figma</span>
-              <span class="chip">REST APIs</span>
+              <button class="chip chip-btn" type="button" data-tech-filter="rest" aria-pressed="false">REST APIs</button>
             </div>
           </div>
         </div>
@@ -2347,6 +2587,7 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Scroll back to top">&uarr; Top</button>
 
   <script>
     (function () {
@@ -2407,7 +2648,7 @@
         }
       });
 
-      /* 3. Category Filter & Smooth Accordion Dropdown */
+      /* 3. Category Filter, Keyword Search & Tech Chip Sync */
       var filterToggleBtn = document.getElementById('filter-dropdown-btn');
       var filterPanelWrap = document.getElementById('filter-panel-wrap');
       var filterPanel = document.getElementById('filter-panel');
@@ -2415,6 +2656,21 @@
       var visibleLabel = document.getElementById('visible-label');
       var allFilterBtns = document.querySelectorAll('[data-filter]');
       var cards = document.querySelectorAll('.match-card');
+      var projectSearchInput = document.getElementById('project-search');
+      var clearFiltersBtn = document.getElementById('clear-filters-btn');
+      var emptyState = document.getElementById('projects-empty');
+      var emptyResetBtn = document.getElementById('empty-reset-btn');
+      var techBtns = document.querySelectorAll('[data-tech-filter]');
+      var printCvBtn = document.getElementById('print-cv-btn');
+
+      var activeCategory = 'all';
+      var activeQuery = '';
+
+      if (printCvBtn) {
+        printCvBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
 
       function setFilterPanelOpen(open) {
         filterPanelWrap.classList.toggle('is-open', open);
@@ -2445,29 +2701,83 @@
         });
       }
 
-      function applyFilter(cat) {
+      function syncProjectFilters() {
         var shown = 0;
+        var q = activeQuery.trim().toLowerCase();
+
         allFilterBtns.forEach(function (b) {
-          b.setAttribute('aria-pressed', b.getAttribute('data-filter') === cat ? 'true' : 'false');
+          b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeCategory ? 'true' : 'false');
         });
         document.querySelectorAll('[data-track-item]').forEach(function (li) {
-          var isMatch = li.getAttribute('data-track-item') === cat;
+          var isMatch = li.getAttribute('data-track-item') === activeCategory;
           li.classList.toggle('is-current', isMatch);
           var btn = li.querySelector('[data-track-filter]');
           if (btn) btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
         });
-        cards.forEach(function (card) {
-          var match = cat === 'all' || card.getAttribute('data-category') === cat;
-          card.classList.toggle('is-hidden', !match);
-          if (match) shown++;
+        techBtns.forEach(function (tb) {
+          tb.setAttribute('aria-pressed', q && tb.getAttribute('data-tech-filter') === q ? 'true' : 'false');
         });
+
+        cards.forEach(function (card) {
+          var catMatch = activeCategory === 'all' || card.getAttribute('data-category') === activeCategory;
+          var textMatch = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+          var visible = catMatch && textMatch;
+          card.classList.toggle('is-hidden', !visible);
+          if (visible) shown++;
+        });
+
         filterCount.textContent = String(shown);
-        visibleLabel.textContent = 'Showing ' + shown + ' / ' + cards.length;
+        visibleLabel.textContent = q
+          ? 'Filtered "' + activeQuery.trim() + '" · ' + shown + ' / ' + cards.length
+          : 'Showing ' + shown + ' / ' + cards.length;
+
+        var hasActiveFilter = activeCategory !== 'all' || q.length > 0;
+        if (clearFiltersBtn) clearFiltersBtn.classList.toggle('is-visible', hasActiveFilter);
+        if (emptyState) emptyState.classList.toggle('is-visible', shown === 0);
+      }
+
+      function applyFilter(cat) {
+        activeCategory = cat || 'all';
+        syncProjectFilters();
+      }
+
+      function resetAllFilters() {
+        activeCategory = 'all';
+        activeQuery = '';
+        if (projectSearchInput) projectSearchInput.value = '';
+        syncProjectFilters();
       }
 
       allFilterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           applyFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      if (projectSearchInput) {
+        projectSearchInput.addEventListener('input', function () {
+          activeQuery = projectSearchInput.value;
+          syncProjectFilters();
+        });
+      }
+
+      if (clearFiltersBtn) clearFiltersBtn.addEventListener('click', resetAllFilters);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
+
+      techBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tech = btn.getAttribute('data-tech-filter');
+          var already = activeQuery.trim().toLowerCase() === tech;
+          activeCategory = 'all';
+          activeQuery = already ? '' : tech;
+          if (projectSearchInput) projectSearchInput.value = activeQuery;
+          syncProjectFilters();
+          if (!already) {
+            var projectsSec = document.getElementById('projects');
+            if (projectsSec && projectsSec.scrollIntoView) {
+              projectsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
         });
       });
 
@@ -2612,6 +2922,13 @@
 
       var scrollTicking = false;
       var navClickLockUntil = 0;
+      var backToTopBtn = document.getElementById('back-to-top');
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
 
       function detectActiveSection(y) {
         if (y < 140) return 'top';
@@ -2634,6 +2951,7 @@
         var y = window.scrollY || window.pageYOffset || 0;
         if (topbar) topbar.classList.toggle('is-scrolled', y > 12);
         if (toolbar) toolbar.classList.toggle('is-stuck', y > 60);
+        if (backToTopBtn) backToTopBtn.classList.toggle('is-visible', y > 420);
         if (scrollProgress) {
           var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
           var ratio = Math.min(1, Math.max(0, y / max));
@@ -2736,14 +3054,17 @@
         }
       };
 
+      var PROJECT_ORDER = ['ticketez', 'bookworld', 'jwt', 'stylestore', 'sublyricer', 'downloadvideo'];
       var projectModal = document.getElementById('project-modal');
       var modalClose = document.getElementById('modal-close');
       var lastFocused = null;
+      var currentProjectKey = null;
 
       function openProjectModal(key) {
         var p = PROJECTS[key];
         if (!p) return;
-        lastFocused = document.activeElement;
+        if (projectModal.hidden) lastFocused = document.activeElement;
+        currentProjectKey = key;
         document.getElementById('modal-category').textContent = p.category;
         document.getElementById('modal-title').textContent = p.title;
         document.getElementById('modal-desc').textContent = p.desc;
@@ -2785,13 +3106,18 @@
 
         var actionsEl = document.getElementById('modal-actions');
         actionsEl.innerHTML = '';
+        var linksWrap = document.createElement('div');
+        linksWrap.style.display = 'flex';
+        linksWrap.style.flexWrap = 'wrap';
+        linksWrap.style.gap = '8px';
+
         var repoLink = document.createElement('a');
         repoLink.className = 'cta-pill';
         repoLink.href = p.repo;
         repoLink.target = '_blank';
         repoLink.rel = 'noopener noreferrer';
         repoLink.textContent = 'View on GitHub';
-        actionsEl.appendChild(repoLink);
+        linksWrap.appendChild(repoLink);
 
         if (p.demo) {
           var demoLink = document.createElement('a');
@@ -2800,8 +3126,35 @@
           demoLink.target = '_blank';
           demoLink.rel = 'noopener noreferrer';
           demoLink.textContent = 'Open Live Demo ↗';
-          actionsEl.appendChild(demoLink);
+          linksWrap.appendChild(demoLink);
         }
+
+        var navGroup = document.createElement('div');
+        navGroup.className = 'modal-nav-group';
+        var prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'btn-surface';
+        prevBtn.textContent = '← Prev';
+        prevBtn.setAttribute('aria-label', 'Previous project');
+        prevBtn.addEventListener('click', function () {
+          var i = PROJECT_ORDER.indexOf(currentProjectKey);
+          openProjectModal(PROJECT_ORDER[(i - 1 + PROJECT_ORDER.length) % PROJECT_ORDER.length]);
+        });
+
+        var nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'btn-surface';
+        nextBtn.textContent = 'Next →';
+        nextBtn.setAttribute('aria-label', 'Next project');
+        nextBtn.addEventListener('click', function () {
+          var i = PROJECT_ORDER.indexOf(currentProjectKey);
+          openProjectModal(PROJECT_ORDER[(i + 1) % PROJECT_ORDER.length]);
+        });
+
+        navGroup.appendChild(prevBtn);
+        navGroup.appendChild(nextBtn);
+        actionsEl.appendChild(linksWrap);
+        actionsEl.appendChild(navGroup);
 
         projectModal.hidden = false;
         projectModal.classList.add('is-open');
@@ -2812,6 +3165,7 @@
         if (projectModal.hidden) return;
         projectModal.classList.remove('is-open');
         projectModal.hidden = true;
+        currentProjectKey = null;
         if (lastFocused && lastFocused.focus) lastFocused.focus();
       }
 
@@ -2838,10 +3192,17 @@
         { label: 'Go to Selected Projects', meta: 'Section', run: function () { location.hash = '#projects'; } },
         { label: 'Go to Engineering Stack', meta: 'Section', run: function () { location.hash = '#stack'; } },
         { label: 'Go to Connect', meta: 'Section', run: function () { location.hash = '#connect-sidebar'; } },
+        { label: 'Filter: Full-Stack Projects', meta: 'Filter', run: function () { applyFilter('fullstack'); location.hash = '#projects'; } },
+        { label: 'Filter: Backend / Auth Projects', meta: 'Filter', run: function () { applyFilter('backend'); location.hash = '#projects'; } },
+        { label: 'Filter: All Projects', meta: 'Filter', run: function () { resetAllFilters(); location.hash = '#projects'; } },
         { label: 'Copy Email (nhdinh.dev03@gmail.com)', meta: 'Action', run: function () { copyEmail('nhdinh.dev03@gmail.com'); } },
+        { label: 'Print / Save CV as PDF', meta: 'Action', run: function () { window.print(); } },
         { label: 'Inspect: Ticketez', meta: 'Project', run: function () { openProjectModal('ticketez'); } },
         { label: 'Inspect: BookWorld', meta: 'Project', run: function () { openProjectModal('bookworld'); } },
         { label: 'Inspect: Spring Security JWT', meta: 'Project', run: function () { openProjectModal('jwt'); } },
+        { label: 'Inspect: StyleStore', meta: 'Project', run: function () { openProjectModal('stylestore'); } },
+        { label: 'Inspect: Sublyricer', meta: 'Project', run: function () { openProjectModal('sublyricer'); } },
+        { label: 'Inspect: Download-Video', meta: 'Project', run: function () { openProjectModal('downloadvideo'); } },
         { label: 'Open GitHub Profile (@nhdinhdev03)', meta: 'External', run: function () { window.open('https://github.com/nhdinhdev03', '_blank', 'noopener'); } }
       ];
 
@@ -2940,6 +3301,14 @@
           } else {
             closeCmdModal();
           }
+        } else if (!projectModal.hidden && e.key === 'ArrowRight') {
+          e.preventDefault();
+          var iNext = PROJECT_ORDER.indexOf(currentProjectKey);
+          openProjectModal(PROJECT_ORDER[(iNext + 1) % PROJECT_ORDER.length]);
+        } else if (!projectModal.hidden && e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var iPrev = PROJECT_ORDER.indexOf(currentProjectKey);
+          openProjectModal(PROJECT_ORDER[(iPrev - 1 + PROJECT_ORDER.length) % PROJECT_ORDER.length]);
         } else if (e.key === 'Escape') {
           closeProjectModal();
           closeCmdModal();
