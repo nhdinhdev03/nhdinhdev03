@@ -52,6 +52,10 @@
       -webkit-text-size-adjust: 100%;
     }
 
+    #top, #projects, #stack, #connect-sidebar {
+      scroll-margin-top: 96px;
+    }
+
     body {
       margin: 0;
       min-height: 100dvh;
@@ -323,6 +327,14 @@
       height: 6px;
       border-radius: 999px;
       background-color: var(--status-green);
+      box-shadow: 0 0 0 0 rgba(39, 175, 117, 0.55);
+      animation: livePulse 2.4s ease-out infinite;
+    }
+
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(39, 175, 117, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(39, 175, 117, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(39, 175, 117, 0); }
     }
 
     .timeline-list {
@@ -543,6 +555,12 @@
       background-color: var(--bg-dropdown);
       border: 1px solid var(--border-primary);
       border-radius: 0 0 var(--r-sm) var(--r-sm);
+      animation: dropReveal 180ms var(--ease-std);
+    }
+
+    @keyframes dropReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .filter-panel[hidden] {
@@ -677,15 +695,40 @@
 
     /* LoL Esports Match-Style Project Card */
     .match-card {
+      position: relative;
       background-color: var(--bg-card);
       border: 1px solid var(--border-primary);
       border-radius: var(--r-xs);
       overflow: hidden;
-      transition: border-color 160ms ease, background-color 160ms ease;
+      transition: border-color 220ms var(--ease-std), background-color 220ms var(--ease-std), transform 220ms var(--ease-std), box-shadow 220ms var(--ease-std);
+    }
+
+    .match-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 228, 249, 0.07), transparent 62%);
+      opacity: 0;
+      transition: opacity 240ms var(--ease-std);
+      pointer-events: none;
     }
 
     .match-card:hover {
       border-color: var(--border-strong);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .match-card:hover::before {
+      opacity: 1;
+    }
+
+    .match-card-main,
+    .match-details-drawer,
+    .match-footer,
+    .mobile-card-cta {
+      position: relative;
+      z-index: 1;
     }
 
     .match-card.is-hidden {
@@ -717,13 +760,19 @@
       border: 1px solid var(--border-primary);
       color: var(--text-primary);
       flex-shrink: 0;
-      transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+      transition: background-color 180ms var(--ease-std), border-color 180ms var(--ease-std), box-shadow 180ms var(--ease-std), transform 140ms var(--ease-std), color 180ms var(--ease-std);
     }
 
     .play-btn:hover {
       background-color: var(--bg-card-hover);
       border-color: var(--border-strong);
+      color: var(--cyan);
       box-shadow: 0 0 0 3px rgba(64, 64, 64, 0.45);
+      transform: scale(1.03);
+    }
+
+    .play-btn:active {
+      transform: scale(0.97);
     }
 
     .match-center {
@@ -807,6 +856,7 @@
 
     .match-details-drawer.is-open {
       display: block;
+      animation: dropReveal 200ms var(--ease-std);
     }
 
     .detail-bullets {
@@ -871,7 +921,7 @@
     }
 
     .footer-repo-link {
-      display: inline-flex;
+      display: none;
       align-items: center;
       gap: 4px;
       min-height: 32px;
@@ -1073,6 +1123,16 @@
       background-color: var(--bg-card);
       border: 1px solid var(--border-primary);
       border-radius: var(--r-xs);
+      transition: border-color 220ms var(--ease-std), box-shadow 220ms var(--ease-std), transform 220ms var(--ease-std);
+    }
+
+    .stack-tile:hover {
+      border-color: var(--border-strong);
+    }
+
+    .stack-tile.is-highlighted {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px var(--cyan);
     }
 
     .stack-tile-head {
@@ -1157,6 +1217,64 @@
       border-radius: var(--r-xs);
       padding: 22px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      animation: modalIn 200ms var(--ease-std);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      margin: 0 0 14px;
+      background-color: var(--bg-dropdown);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--r-xs);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .flow-node {
+      padding: 3px 8px;
+      border-radius: 2px;
+      background-color: var(--bg-card-inner);
+      border: 1px solid var(--border-primary);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .flow-arrow {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      padding: 10px 16px;
+      border-radius: var(--r-xs);
+      background-color: var(--bg-card);
+      border: 1px solid var(--cyan);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-std), transform 200ms var(--ease-std);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .modal-head {
@@ -1270,6 +1388,10 @@
         display: none;
       }
 
+      .footer-repo-link {
+        display: inline-flex;
+      }
+
       .group-block {
         margin: 20px 16px 0;
         border: 1px solid #1e1e1e;
@@ -1332,6 +1454,8 @@
       }
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
   </style>
@@ -1553,7 +1677,7 @@
             </div>
             <div class="match-footer">
               <span class="league-square" aria-hidden="true">FS</span>
-              <span class="footer-stage">Full-Stack • Event Ticketing</span>
+              <span class="footer-stage">Full-Stack • Ticketing</span>
               <span class="footer-right">
                 <span>SQL Server</span>
                 <a class="footer-repo-link" href="https://github.com/nhdinhdev03/ticketez" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -1641,7 +1765,7 @@
             </div>
             <div class="match-footer">
               <span class="league-square" aria-hidden="true">AU</span>
-              <span class="footer-stage">Backend • Auth &amp; Security</span>
+              <span class="footer-stage">Backend • JWT Auth</span>
               <span class="footer-right">
                 <span>REST API</span>
                 <a class="footer-repo-link" href="https://github.com/nhdinhdev03/Spring-Security-JWT-Json-Web-Token" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -1685,7 +1809,7 @@
             </div>
             <div class="match-footer">
               <span class="league-square" aria-hidden="true">UI</span>
-              <span class="footer-stage">Storefront • Fashion Web App</span>
+              <span class="footer-stage">Storefront • Web App</span>
               <span class="footer-right">
                 <span>JavaScript</span>
                 <a class="footer-repo-link" href="https://github.com/nhdinhdev03/StyleStore" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -1729,7 +1853,7 @@
             </div>
             <div class="match-footer">
               <span class="league-square" aria-hidden="true">PY</span>
-              <span class="footer-stage">Automation • Subtitle Tool</span>
+              <span class="footer-stage">Python • Subtitle CLI</span>
               <span class="footer-right">
                 <span>Python</span>
                 <a class="footer-repo-link" href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -1774,7 +1898,7 @@
             </div>
             <div class="match-footer">
               <span class="league-square" aria-hidden="true">WB</span>
-              <span class="footer-stage">Web Utility • Live Deployment</span>
+              <span class="footer-stage">Web App • Vercel Live</span>
               <span class="footer-right">
                 <a class="footer-repo-link" href="https://download-video-teal.vercel.app" target="_blank" rel="noopener noreferrer">Demo ↗</a>
                 <a class="footer-repo-link" href="https://github.com/nhdinhdev03/Download-Video" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -1989,6 +2113,7 @@
         </button>
       </div>
       <p id="modal-desc" class="project-desc" style="margin-bottom: 14px;"></p>
+      <div id="modal-flow" class="modal-flow" aria-label="Architecture flow"></div>
       <ul id="modal-highlights" class="detail-bullets" style="margin-bottom: 14px;"></ul>
       <div id="modal-tags" class="chip-row"></div>
       <div id="modal-actions" class="modal-actions"></div>
@@ -2015,6 +2140,8 @@
     </div>
   </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
     (function () {
       /* 1. Live ICT Clock */
@@ -2035,9 +2162,10 @@
       updateClock();
       setInterval(updateClock, 30000);
 
-      /* 2. Copy Email */
+      /* 2. Copy Email + Smooth Toast */
       var feedback = document.getElementById('copy-feedback');
       var heroFeedback = document.getElementById('hero-feedback');
+      var toast = document.getElementById('toast');
       var copyTimer;
 
       function copyEmail(email) {
@@ -2046,6 +2174,10 @@
             var msg = 'Copied ' + email + ' to clipboard.';
             feedback.textContent = msg;
             if (heroFeedback) heroFeedback.textContent = msg;
+            if (toast) {
+              toast.textContent = msg;
+              toast.classList.add('is-visible');
+            }
           }).catch(function () {
             window.location.href = 'mailto:' + email;
           });
@@ -2056,7 +2188,8 @@
         copyTimer = setTimeout(function () {
           feedback.textContent = '';
           if (heroFeedback) heroFeedback.textContent = '';
-        }, 3500);
+          if (toast) toast.classList.remove('is-visible');
+        }, 3200);
       }
 
       ['copy-email', 'hero-copy-email'].forEach(function (id) {
@@ -2076,11 +2209,31 @@
       var allFilterBtns = document.querySelectorAll('[data-filter]');
       var cards = document.querySelectorAll('.match-card');
 
-      filterToggleBtn.addEventListener('click', function () {
+      filterToggleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
         var open = filterPanel.hidden;
         filterPanel.hidden = !open;
         filterToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
+
+      document.addEventListener('click', function (e) {
+        if (!filterPanel.hidden && !filterPanel.contains(e.target) && !filterToggleBtn.contains(e.target)) {
+          filterPanel.hidden = true;
+          filterToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      /* Desktop Pointer Spotlight on Match Cards */
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        cards.forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+      }
 
       function applyFilter(cat) {
         var shown = 0;
@@ -2187,6 +2340,7 @@
           category: 'Full-Stack • Event Ticketing',
           title: 'Ticketez',
           desc: 'Comprehensive event and cinema ticket booking platform designed for seamless checkout and scalable backend operations.',
+          flow: ['React SPA', 'Spring Boot API', 'Seat & Order Service', 'SQL Server'],
           highlights: [
             'React client paired with a structured Java Spring Boot REST API.',
             'SQL Server database schema supporting events, schedules, seats, and bookings.',
@@ -2199,6 +2353,7 @@
           category: 'Full-Stack • E-Commerce',
           title: 'BookWorld',
           desc: 'Secure online bookstore platform built with Angular, Java Spring Boot, and SQL Server.',
+          flow: ['Angular Client', 'Spring Boot API', 'Auth & Cart Layer', 'SQL Server'],
           highlights: [
             'Angular SPA client integrated with authenticated Spring Boot APIs.',
             'Shopping cart, catalog filtering, and order checkout pipeline.',
@@ -2211,6 +2366,7 @@
           category: 'Backend • Auth & Security',
           title: 'Spring Security JWT',
           desc: 'Stateless REST API authentication and role-based authorization service using Spring Security and JSON Web Tokens.',
+          flow: ['HTTP Request', 'JWT Filter Chain', 'Role Verification', 'Protected API'],
           highlights: [
             'Custom JWT request filter for token signing, parsing, and validation.',
             'Role-based route protection ready for modern SPAs and microservices.'
@@ -2222,6 +2378,7 @@
           category: 'Storefront • Web App',
           title: 'StyleStore',
           desc: 'Fashion e-commerce storefront focused on clean merchandising and fast browsing.',
+          flow: ['Storefront UI', 'Filter Engine', 'Cart State', 'Checkout'],
           highlights: [
             'Responsive apparel catalog layout across desktop and mobile.',
             'Interactive product discovery and cart flow in JavaScript.'
@@ -2233,6 +2390,7 @@
           category: 'Automation • Python Tooling',
           title: 'Sublyricer',
           desc: 'Time-synced lyric and subtitle generator supporting multiple standard output formats.',
+          flow: ['Lyric / Audio', 'Time Sync', 'Format Builder', 'SRT / LRC'],
           highlights: [
             'Synchronizes lyric timestamps cleanly for audio and video tracks.',
             'Exports across standard subtitle file formats.'
@@ -2244,6 +2402,7 @@
           category: 'Web Utility • Live on Vercel',
           title: 'Download-Video',
           desc: 'Fast social media video downloading utility deployed live on Vercel.',
+          flow: ['URL Input', 'Media Resolver', 'Format Picker', 'Vercel Edge'],
           highlights: [
             'Clean single-step URL interface optimized for quick mobile use.',
             'Deployed live at download-video-teal.vercel.app.'
@@ -2265,6 +2424,24 @@
         document.getElementById('modal-category').textContent = p.category;
         document.getElementById('modal-title').textContent = p.title;
         document.getElementById('modal-desc').textContent = p.desc;
+
+        var flowEl = document.getElementById('modal-flow');
+        if (flowEl && p.flow) {
+          flowEl.innerHTML = '';
+          p.flow.forEach(function (step, idx) {
+            var n = document.createElement('span');
+            n.className = 'flow-node';
+            n.textContent = step;
+            flowEl.appendChild(n);
+            if (idx < p.flow.length - 1) {
+              var a = document.createElement('span');
+              a.className = 'flow-arrow';
+              a.setAttribute('aria-hidden', 'true');
+              a.textContent = '→';
+              flowEl.appendChild(a);
+            }
+          });
+        }
 
         var listEl = document.getElementById('modal-highlights');
         listEl.innerHTML = '';
