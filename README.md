@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" /><img width="100%" src="./assets/hero-dark.svg" alt="Nguyễn Hoàng Dinh — Full-Stack Developer & Digital Product Engineer" /></picture></a>
+  <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=2" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=2" /><img width="100%" src="./assets/hero-dark.svg?v=2" alt="Nguyễn Hoàng Dinh — Full-Stack Developer & Digital Product Engineer" /></picture></a>
 </div>
 
 <p align="center">
@@ -13,9 +13,9 @@
 ### Core Engineering Capabilities
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cap-backend-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cap-backend-light.svg" /><img width="268" src="./assets/cap-backend-dark.svg" alt="Backend & Security: API Architecture — Java, Spring Boot, JWT, Node.js" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cap-frontend-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cap-frontend-light.svg" /><img width="268" src="./assets/cap-frontend-dark.svg" alt="Frontend & UI: Product Interfaces — React, Angular, TypeScript, Tailwind CSS" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cap-data-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cap-data-light.svg" /><img width="268" src="./assets/cap-data-dark.svg" alt="Data & Delivery: Persistence & Ops — SQL Server, MySQL, Git, Figma" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cap-backend-dark.svg?v=2" /><source media="(prefers-color-scheme: light)" srcset="./assets/cap-backend-light.svg?v=2" /><img width="268" src="./assets/cap-backend-dark.svg?v=2" alt="Backend & Security: API Architecture — Java, Spring Boot, JWT, Node.js" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cap-frontend-dark.svg?v=2" /><source media="(prefers-color-scheme: light)" srcset="./assets/cap-frontend-light.svg?v=2" /><img width="268" src="./assets/cap-frontend-dark.svg?v=2" alt="Frontend & UI: Product Interfaces — React, Angular, TypeScript, Tailwind CSS" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cap-data-dark.svg?v=2" /><source media="(prefers-color-scheme: light)" srcset="./assets/cap-data-light.svg?v=2" /><img width="268" src="./assets/cap-data-dark.svg?v=2" alt="Data & Delivery: Persistence & Ops — SQL Server, MySQL, Git, Figma" /></picture>
 </p>
 
 ---
