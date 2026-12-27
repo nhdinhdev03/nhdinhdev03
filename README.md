@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Live_Portfolio-nhdinhdev03.github.io-0969DA?style=flat-square&logo=googlechrome&logoColor=white" alt="Open Live Portfolio" /></a>
   <a href="mailto:nhdinh.dev03@gmail.com"><img src="https://img.shields.io/badge/Email-nhdinh.dev03%40gmail.com-1F2328?style=flat-square&logo=gmail&logoColor=white" alt="Email nhdinh.dev03@gmail.com" /></a>
-  <a href="https://github.com/nhdinhdev03?tab=repositories" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Repositories-14_Public-16A34A?style=flat-square&logo=github&logoColor=white" alt="14 Public Repositories" /></a>
+  <a href="https://github.com/nhdinhdev03?tab=repositories" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Repositories-13_Public-16A34A?style=flat-square&logo=github&logoColor=white" alt="13 Public Repositories" /></a>
 </p>
 
 ---
@@ -32,10 +32,10 @@
   <a href="https://github.com/nhdinhdev03/StyleStore" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-stylestore-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-stylestore-light.svg" /><img width="404" src="./assets/proj-stylestore-dark.svg" alt="StyleStore — Fashion E-Commerce Storefront" /></picture></a>
 </p>
 
-| Additional Tooling &amp; Utilities | Summary | Stack | Links |
-| :--- | :--- | :--- | :--- |
-| **[Download-Video](https://github.com/nhdinhdev03/Download-Video)** | Lightweight social media video downloader web utility | `JavaScript` `Vercel` | [Live Demo](https://download-video-teal.vercel.app) · [Source](https://github.com/nhdinhdev03/Download-Video) |
-| **[Sublyricer](https://github.com/nhdinhdev03/sublyricer)** | Time-synced lyric &amp; subtitle generator across multiple formats | `Python` `CLI` | [Source](https://github.com/nhdinhdev03/sublyricer) |
+<p align="center">
+  <a href="https://download-video-teal.vercel.app" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-downloadvideo-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-downloadvideo-light.svg" /><img width="404" src="./assets/proj-downloadvideo-dark.svg" alt="Download-Video — Live Web Utility on Vercel" /></picture></a>
+  <a href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-sublyricer-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-sublyricer-light.svg" /><img width="404" src="./assets/proj-sublyricer-dark.svg" alt="Sublyricer — Python Time-Synced Subtitle Tool" /></picture></a>
+</p>
 
 ---
 

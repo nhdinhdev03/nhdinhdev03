@@ -36,14 +36,14 @@
   </text>
 
   <g transform="translate(34, 182)">
-    <rect width="196" height="32" rx="6" fill="#0F291E" stroke="#1B5E41"/>
+    <rect width="138" height="32" rx="6" fill="#0F291E" stroke="#1B5E41"/>
     <circle cx="16" cy="16" r="4" fill="#27AF75"/>
-    <text x="28" y="20" fill="#5AE0A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.4">OPEN TO FULL-TIME / FREELANCE</text>
+    <text x="28" y="20" fill="#5AE0A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.5">OPEN TO WORK</text>
   </g>
 
-  <g transform="translate(242, 182)">
-    <rect width="262" height="32" rx="6" fill="#111319" stroke="#262A36"/>
-    <text x="14" y="20" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Java · Spring · React · Angular · TS</text>
+  <g transform="translate(184, 182)">
+    <rect width="286" height="32" rx="6" fill="#111319" stroke="#262A36"/>
+    <text x="14" y="20" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Java · Spring Boot · React · Angular</text>
   </g>
 
   <g transform="translate(626, 30)">
@@ -52,7 +52,7 @@
     <line x1="16" y1="38" x2="224" y2="38" stroke="#222632"/>
     <text x="16" y="60" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">role  : <tspan fill="#FFFFFF" font-weight="600">Full-Stack Dev</tspan></text>
     <text x="16" y="82" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">stack : <tspan fill="#FFFFFF" font-weight="600">Java / React / TS</tspan></text>
-    <text x="16" y="104" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">repos : <tspan fill="#10E4F9" font-weight="700">14 Public Projects</tspan></text>
+    <text x="16" y="104" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">repos : <tspan fill="#10E4F9" font-weight="700">13 Public Repos</tspan></text>
     <text x="16" y="122" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">focus : REST APIs · UI Craft</text>
   </g>
 
