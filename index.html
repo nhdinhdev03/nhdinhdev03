@@ -1694,7 +1694,7 @@
     /* Responsive Desktop Breakpoints */
     @media (min-width: 640px) {
       .filter-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .match-card-main {
@@ -1937,21 +1937,11 @@
               <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
             </button>
           </li>
-          <li class="timeline-item" data-track-item="core">
-            <button class="timeline-btn" type="button" data-track-filter="core" aria-pressed="false">
-              <span>
-                <span class="timeline-item-eyebrow">Foundation · CS &amp; Core</span>
-                <span class="timeline-item-title" style="display: block;">Java &amp; C Algorithms</span>
-                <span class="timeline-item-sub" style="display: block;">99 Java Tasks · Sorting in C</span>
-              </span>
-              <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
-            </button>
-          </li>
           <li class="timeline-item is-current" data-track-item="all">
             <button class="timeline-btn" type="button" data-track-filter="all" aria-pressed="true">
               <span>
                 <span class="timeline-item-eyebrow">Base · Vietnam (UTC+7)</span>
-                <span class="timeline-item-title" style="display: block;">7 Public Repositories</span>
+                <span class="timeline-item-title" style="display: block;">5 Public Repositories</span>
                 <span class="timeline-item-sub" id="local-time" style="display: block;">ICT · Show All Projects</span>
               </span>
               <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
@@ -1979,7 +1969,7 @@
             </div>
 
             <button id="filter-dropdown-btn" class="filter-toggle-btn" type="button" aria-expanded="false" aria-controls="filter-panel">
-              <span id="filter-count" class="count-badge">6</span>
+              <span id="filter-count" class="count-badge">4</span>
               <span>Categories</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" />
@@ -2002,7 +1992,7 @@
               <div class="filter-grid" role="group" aria-label="Filter projects by track">
                 <button class="league-tile" type="button" data-filter="all" aria-pressed="true">
                   <span>All Public</span>
-                  <span class="league-tile-tag">06</span>
+                  <span class="league-tile-tag">04</span>
                 </button>
                 <button class="league-tile" type="button" data-filter="backend" aria-pressed="false">
                   <span>Backend &amp; APIs</span>
@@ -2010,10 +2000,6 @@
                 </button>
                 <button class="league-tile" type="button" data-filter="frontend" aria-pressed="false">
                   <span>Frontend &amp; Web</span>
-                  <span class="league-tile-tag">02</span>
-                </button>
-                <button class="league-tile" type="button" data-filter="core" aria-pressed="false">
-                  <span>CS &amp; Core</span>
                   <span class="league-tile-tag">02</span>
                 </button>
               </div>
@@ -2072,7 +2058,7 @@
       <section id="projects" class="group-block" aria-labelledby="projects-heading">
         <div class="group-header">
           <h2 id="projects-heading" class="group-title">Selected Projects</h2>
-          <span id="visible-label" class="group-meta tabular">Showing 6 / 6</span>
+          <span id="visible-label" class="group-meta tabular">Showing 4 / 4</span>
         </div>
 
         <div class="project-search-bar">
@@ -2080,7 +2066,7 @@
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
           </svg>
-          <input id="project-search" class="project-search-input" type="search" placeholder="Filter by keyword or tech (e.g. Spring, React, JWT, Maven)..." aria-label="Filter projects by keyword or technology" />
+          <input id="project-search" class="project-search-input" type="search" placeholder="Filter by keyword or tech (e.g. Spring, React, JWT, Vite)..." aria-label="Filter projects by keyword or technology" />
           <button id="clear-filters-btn" class="search-clear-btn" type="button">Reset</button>
         </div>
 
@@ -2218,94 +2204,6 @@
             </div>
           </article>
 
-          <!-- Java 100 Exercises -->
-          <article class="match-card" data-category="core" data-project="javaexercises">
-            <div class="match-card-main">
-              <div class="match-left">
-                <button class="play-btn" type="button" data-inspect="javaexercises" aria-label="Inspect Java 100 Exercises details">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </button>
-              </div>
-              <div class="match-center">
-                <div>
-                  <div class="project-title-row">
-                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/java-100-exercises" target="_blank" rel="noopener noreferrer">Java 100 Exercises</a></h3>
-                  </div>
-                  <p class="project-desc">Curated repository of 99 structured Java programming exercises with clean solutions covering fundamentals, arrays, strings, and algorithms—packaged with Maven.</p>
-                </div>
-                <div class="slash-pairing" aria-label="Primary stack: Java and Maven">
-                  <span>Java</span>
-                  <span class="slash-divider" aria-hidden="true"></span>
-                  <span>Maven</span>
-                </div>
-              </div>
-            </div>
-            <div class="match-details-drawer">
-              <ul class="detail-bullets">
-                <li>Organized by topic from control flow &amp; recursion to string manipulation and data problems.</li>
-                <li>Standard Maven project layout for reproducible compilation and unit verification.</li>
-              </ul>
-            </div>
-            <div class="match-footer">
-              <span class="league-square" aria-hidden="true">JV</span>
-              <span class="footer-stage">Core Java • 99 Tasks</span>
-              <span class="footer-right">
-                <span>Maven</span>
-                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/java-100-exercises" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </span>
-            </div>
-            <div class="mobile-card-cta">
-              <button class="btn-surface" type="button" data-inspect="javaexercises">Inspect Details</button>
-              <a class="btn-surface" href="https://github.com/nhdinhdev03/java-100-exercises" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-
-          <!-- C Sorting Algorithms -->
-          <article class="match-card" data-category="core" data-project="csorting">
-            <div class="match-card-main">
-              <div class="match-left">
-                <button class="play-btn" type="button" data-inspect="csorting" aria-label="Inspect C Sorting Algorithms details">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </button>
-              </div>
-              <div class="match-center">
-                <div>
-                  <div class="project-title-row">
-                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/c-sorting-algorithms" target="_blank" rel="noopener noreferrer">C Sorting Algorithms</a></h3>
-                  </div>
-                  <p class="project-desc">Clean C/C++ implementations of foundational and divide-and-conquer sorting algorithms including Bubble, Selection, Insertion, Quick Sort, and string sorting.</p>
-                </div>
-                <div class="slash-pairing" aria-label="Primary stack: C and Algorithms">
-                  <span>C / C++</span>
-                  <span class="slash-divider" aria-hidden="true"></span>
-                  <span>Algo</span>
-                </div>
-              </div>
-            </div>
-            <div class="match-details-drawer">
-              <ul class="detail-bullets">
-                <li>Covers O(n²) elementary sorts alongside recursive Quick Sort partitioning and string sorting.</li>
-                <li>Focused on pointer clarity, in-place swaps, and time-complexity trade-offs.</li>
-              </ul>
-            </div>
-            <div class="match-footer">
-              <span class="league-square" aria-hidden="true">CS</span>
-              <span class="footer-stage">Algorithms • C / C++</span>
-              <span class="footer-right">
-                <span>Quick Sort</span>
-                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/c-sorting-algorithms" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </span>
-            </div>
-            <div class="mobile-card-cta">
-              <button class="btn-surface" type="button" data-inspect="csorting">Inspect Details</button>
-              <a class="btn-surface" href="https://github.com/nhdinhdev03/c-sorting-algorithms" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-
           <!-- Interactive Confession Page -->
           <article class="match-card" data-category="frontend" data-project="confession">
             <div class="match-card-main">
@@ -2374,9 +2272,9 @@
               <button class="chip chip-btn" type="button" data-tech-filter="java" aria-pressed="false">Java</button>
               <button class="chip chip-btn" type="button" data-tech-filter="spring" aria-pressed="false">Spring Boot 3</button>
               <button class="chip chip-btn" type="button" data-tech-filter="jwt" aria-pressed="false">JWT / RBAC</button>
-              <button class="chip chip-btn" type="button" data-tech-filter="maven" aria-pressed="false">Maven</button>
               <span class="chip">Node.js</span>
-              <button class="chip chip-btn" type="button" data-tech-filter="c / c++" aria-pressed="false">C / C++</button>
+              <span class="chip">Maven</span>
+              <span class="chip">C / C++</span>
             </div>
           </div>
 
@@ -2486,7 +2384,7 @@
               <span class="connect-thumb" aria-hidden="true">GH</span>
               <span>
                 <span class="connect-label">GitHub</span>
-                <span class="connect-handle">@nhdinhdev03 · 7 public repos</span>
+                <span class="connect-handle">@nhdinhdev03 · 5 public repos</span>
               </span>
               <span class="rank-tag">↗</span>
             </a>
@@ -3015,30 +2913,6 @@
           tags: ['React', 'Vite', 'JavaScript', 'SVG / PNG'],
           repo: 'https://github.com/nhdinhdev03/qr-studio'
         },
-        javaexercises: {
-          category: 'Core Java • Maven',
-          title: 'Java 100 Exercises',
-          desc: 'Structured collection of 99 Java programming exercises with verified solutions spanning fundamentals, loops, arrays, strings, methods, and algorithmic challenges.',
-          flow: ['Problem Specs', 'Java Implementations', 'Maven Build', 'Verified Output'],
-          highlights: [
-            'Covers 99 progressive tasks from conditionals and loops to string and array algorithms.',
-            'Packaged cleanly with Maven for standard Java project structure and execution.'
-          ],
-          tags: ['Java', 'Maven', 'Algorithms', 'Core CS'],
-          repo: 'https://github.com/nhdinhdev03/java-100-exercises'
-        },
-        csorting: {
-          category: 'Algorithms • C / C++',
-          title: 'C Sorting Algorithms',
-          desc: 'Classic and divide-and-conquer sorting algorithm implementations in C covering Bubble, Selection, Insertion, Quick Sort, and string sorting.',
-          flow: ['Input Array / Strings', 'Partition & Compare', 'In-Place Sort', 'Ordered Output'],
-          highlights: [
-            'Implements Bubble, Selection, Insertion, and recursive Quick Sort in C.',
-            'Includes lexicographical string sorting and pointer-level memory handling.'
-          ],
-          tags: ['C', 'C++', 'Quick Sort', 'Sorting'],
-          repo: 'https://github.com/nhdinhdev03/c-sorting-algorithms'
-        },
         confession: {
           category: 'Web UI • Interactive Mini App',
           title: 'Interactive Confession Page',
@@ -3053,7 +2927,7 @@
         }
       };
 
-      var PROJECT_ORDER = ['apistudio', 'jwtauth', 'qrstudio', 'javaexercises', 'csorting', 'confession'];
+      var PROJECT_ORDER = ['apistudio', 'jwtauth', 'qrstudio', 'confession'];
       var projectModal = document.getElementById('project-modal');
       var modalClose = document.getElementById('modal-close');
       var lastFocused = null;
@@ -3193,15 +3067,12 @@
         { label: 'Go to Connect', meta: 'Section', run: function () { location.hash = '#connect-sidebar'; } },
         { label: 'Filter: Backend & APIs', meta: 'Filter', run: function () { applyFilter('backend'); location.hash = '#projects'; } },
         { label: 'Filter: Frontend & Web', meta: 'Filter', run: function () { applyFilter('frontend'); location.hash = '#projects'; } },
-        { label: 'Filter: CS & Core', meta: 'Filter', run: function () { applyFilter('core'); location.hash = '#projects'; } },
         { label: 'Filter: All Public Projects', meta: 'Filter', run: function () { resetAllFilters(); location.hash = '#projects'; } },
         { label: 'Copy Email (nhdinh.dev03@gmail.com)', meta: 'Action', run: function () { copyEmail('nhdinh.dev03@gmail.com'); } },
         { label: 'Print / Save CV as PDF', meta: 'Action', run: function () { window.print(); } },
         { label: 'Inspect: Spring API Studio', meta: 'Project', run: function () { openProjectModal('apistudio'); } },
         { label: 'Inspect: Spring Security JWT Auth', meta: 'Project', run: function () { openProjectModal('jwtauth'); } },
         { label: 'Inspect: QR Studio', meta: 'Project', run: function () { openProjectModal('qrstudio'); } },
-        { label: 'Inspect: Java 100 Exercises', meta: 'Project', run: function () { openProjectModal('javaexercises'); } },
-        { label: 'Inspect: C Sorting Algorithms', meta: 'Project', run: function () { openProjectModal('csorting'); } },
         { label: 'Inspect: Interactive Confession Page', meta: 'Project', run: function () { openProjectModal('confession'); } },
         { label: 'Open Spring API Studio Live Site', meta: 'External', run: function () { window.open('https://nhdinhdev03.github.io/spring-api-studio/', '_blank', 'noopener'); } },
         { label: 'Open GitHub Profile (@nhdinhdev03)', meta: 'External', run: function () { window.open('https://github.com/nhdinhdev03', '_blank', 'noopener'); } }
