@@ -43,7 +43,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nhdinhdev03.github.io/nhdinhdev03/?view=projects" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-portfolio-light.svg" /><img width="404" src="./assets/proj-portfolio-dark.svg" alt="NHĐ · DEV Portfolio — Bilingual React 19, TypeScript &amp; GitHub Actions CI/CD" /></picture></a>
+  <a href="https://nhdinhdev03.github.io/nhdinhdev03/?view=projects" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-portfolio-light.svg" /><img width="404" src="./assets/proj-portfolio-dark.svg" alt="NHD · DEV Portfolio — Bilingual React 19, TypeScript &amp; GitHub Actions CI/CD" /></picture></a>
   <a href="https://github.com/nhdinhdev03/interactive-confession-page" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-confession-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-confession-light.svg" /><img width="404" src="./assets/proj-confession-dark.svg" alt="Interactive Confession Page — Vanilla HTML, CSS &amp; JavaScript" /></picture></a>
 </p>
 
