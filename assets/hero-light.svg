@@ -32,7 +32,7 @@
   </text>
 
   <text x="34" y="158" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400">
-    Architecting secure Java / Spring Boot backends &amp; fast React / Angular web products.
+    Spring Boot 3 tooling, JWT security &amp; fast React / TypeScript web products.
   </text>
 
   <g transform="translate(34, 182)">
@@ -42,8 +42,8 @@
   </g>
 
   <g transform="translate(184, 182)">
-    <rect width="286" height="32" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/>
-    <text x="14" y="20" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Java · Spring Boot · React · Angular</text>
+    <rect width="292" height="32" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/>
+    <text x="14" y="20" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Java · Spring Boot 3 · React · C/C++</text>
   </g>
 
   <g transform="translate(626, 30)">
@@ -52,8 +52,8 @@
     <line x1="16" y1="38" x2="224" y2="38" stroke="#E2E8F0"/>
     <text x="16" y="60" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">role  : <tspan fill="#0F172A" font-weight="600">Full-Stack Dev</tspan></text>
     <text x="16" y="82" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">stack : <tspan fill="#0F172A" font-weight="600">Java / React / TS</tspan></text>
-    <text x="16" y="104" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">repos : <tspan fill="#0969DA" font-weight="700">13 Public Repos</tspan></text>
-    <text x="16" y="122" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">focus : REST APIs · UI Craft</text>
+    <text x="16" y="104" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">repos : <tspan fill="#0969DA" font-weight="700">7 Public Repos</tspan></text>
+    <text x="16" y="122" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">focus : Starters · Auth · UI</text>
   </g>
 
   <g transform="translate(626, 176)">

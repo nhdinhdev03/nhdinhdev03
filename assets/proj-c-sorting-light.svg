@@ -1,0 +1,30 @@
+<svg width="404" height="196" viewBox="0 0 436 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="C Sorting Algorithms project card">
+  <defs>
+    <clipPath id="clip-light-csortingalgorithms">
+      <rect width="436" height="212" rx="8"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip-light-csortingalgorithms)">
+    <rect width="436" height="212" fill="#FFFFFF"/>
+    <rect x="0" y="168" width="436" height="44" fill="#F1F5F9"/>
+    <line x1="0" y1="168" x2="436" y2="168" stroke="#E2E8F0"/>
+  </g>
+  <rect x="0.5" y="0.5" width="435" height="211" rx="7.5" stroke="#D0D7DE"/>
+
+  <text x="20" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">ALGORITHMS · C / C++</text>
+  <g transform="translate(340, 18)">
+    <rect width="76" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="38" y="14.5" text-anchor="middle" fill="#0969DA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">CS CORE</text>
+  </g>
+
+  <text x="20" y="68" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.3">C Sorting Algorithms</text>
+  <text x="20" y="94" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Implementations of Bubble, Selection, Insertion,</text>
+  <text x="20" y="113" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Quick Sort and string sorting benchmarks in C.</text>
+
+  <g transform="translate(20, 126)"><rect width="69.80000000000001" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="34.900000000000006" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">C / C++</text></g>
+  <g transform="translate(96.80000000000001, 126)"><rect width="92" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="46" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Quick Sort</text></g>
+  <g transform="translate(195.8, 126)"><rect width="69.80000000000001" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="34.900000000000006" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Sorting</text></g>
+
+  <text x="20" y="194" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">c-sorting-algorithms</text>
+  <text x="416" y="194" text-anchor="end" fill="#0969DA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Inspect Repo ↗</text>
+</svg>

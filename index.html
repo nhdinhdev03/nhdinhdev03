@@ -1917,32 +1917,32 @@
         </div>
 
         <ol class="timeline-list">
-          <li class="timeline-item" data-track-item="fullstack">
-            <button class="timeline-btn" type="button" data-track-filter="fullstack" aria-pressed="false">
-              <span>
-                <span class="timeline-item-eyebrow">Active · Full-Stack</span>
-                <span class="timeline-item-title" style="display: block;">Product Engineering</span>
-                <span class="timeline-item-sub" style="display: block;">Java · Spring Boot · React · Angular</span>
-              </span>
-              <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
-            </button>
-          </li>
           <li class="timeline-item" data-track-item="backend">
             <button class="timeline-btn" type="button" data-track-filter="backend" aria-pressed="false">
               <span>
-                <span class="timeline-item-eyebrow">Core · Backend</span>
-                <span class="timeline-item-title" style="display: block;">REST API &amp; JWT Security</span>
-                <span class="timeline-item-sub" style="display: block;">Spring Security · SQL Server · MySQL</span>
+                <span class="timeline-item-eyebrow">Active · Backend &amp; APIs</span>
+                <span class="timeline-item-title" style="display: block;">Spring Boot 3 &amp; Auth</span>
+                <span class="timeline-item-sub" style="display: block;">API Studio · JWT · RBAC · Maven</span>
               </span>
               <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
             </button>
           </li>
-          <li class="timeline-item" data-track-item="tools">
-            <button class="timeline-btn" type="button" data-track-filter="tools" aria-pressed="false">
+          <li class="timeline-item" data-track-item="frontend">
+            <button class="timeline-btn" type="button" data-track-filter="frontend" aria-pressed="false">
               <span>
-                <span class="timeline-item-eyebrow">Exploring · Web &amp; Tools</span>
-                <span class="timeline-item-title" style="display: block;">Storefronts &amp; Automation</span>
-                <span class="timeline-item-sub" style="display: block;">JavaScript · Python · Vercel</span>
+                <span class="timeline-item-eyebrow">Core · Frontend &amp; UI</span>
+                <span class="timeline-item-title" style="display: block;">React &amp; Web Products</span>
+                <span class="timeline-item-sub" style="display: block;">QR Studio · Vite · Vanilla JS</span>
+              </span>
+              <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
+            </button>
+          </li>
+          <li class="timeline-item" data-track-item="core">
+            <button class="timeline-btn" type="button" data-track-filter="core" aria-pressed="false">
+              <span>
+                <span class="timeline-item-eyebrow">Foundation · CS &amp; Core</span>
+                <span class="timeline-item-title" style="display: block;">Java &amp; C Algorithms</span>
+                <span class="timeline-item-sub" style="display: block;">99 Java Tasks · Sorting in C</span>
               </span>
               <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
             </button>
@@ -1951,7 +1951,7 @@
             <button class="timeline-btn" type="button" data-track-filter="all" aria-pressed="true">
               <span>
                 <span class="timeline-item-eyebrow">Base · Vietnam (UTC+7)</span>
-                <span class="timeline-item-title" style="display: block;">13 Public Repositories</span>
+                <span class="timeline-item-title" style="display: block;">7 Public Repositories</span>
                 <span class="timeline-item-sub" id="local-time" style="display: block;">ICT · Show All Projects</span>
               </span>
               <span class="timeline-arrow" aria-hidden="true">&rsaquo;</span>
@@ -1974,8 +1974,8 @@
           <div class="toolbar-controls">
             <div class="segmented-group" role="group" aria-label="Quick category filter">
               <button class="seg-btn" type="button" data-filter="all" aria-pressed="true">All</button>
-              <button class="seg-btn" type="button" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
               <button class="seg-btn" type="button" data-filter="backend" aria-pressed="false">Backend</button>
+              <button class="seg-btn" type="button" data-filter="frontend" aria-pressed="false">Frontend</button>
             </div>
 
             <button id="filter-dropdown-btn" class="filter-toggle-btn" type="button" aria-expanded="false" aria-controls="filter-panel">
@@ -2001,20 +2001,20 @@
             <div id="filter-panel" class="filter-panel">
               <div class="filter-grid" role="group" aria-label="Filter projects by track">
                 <button class="league-tile" type="button" data-filter="all" aria-pressed="true">
-                  <span>All Tracks</span>
+                  <span>All Public</span>
                   <span class="league-tile-tag">06</span>
                 </button>
-                <button class="league-tile" type="button" data-filter="fullstack" aria-pressed="false">
-                  <span>Full-Stack</span>
+                <button class="league-tile" type="button" data-filter="backend" aria-pressed="false">
+                  <span>Backend &amp; APIs</span>
                   <span class="league-tile-tag">02</span>
                 </button>
-                <button class="league-tile" type="button" data-filter="backend" aria-pressed="false">
-                  <span>Backend / Auth</span>
-                  <span class="league-tile-tag">01</span>
+                <button class="league-tile" type="button" data-filter="frontend" aria-pressed="false">
+                  <span>Frontend &amp; Web</span>
+                  <span class="league-tile-tag">02</span>
                 </button>
-                <button class="league-tile" type="button" data-filter="tools" aria-pressed="false">
-                  <span>Web &amp; Tools</span>
-                  <span class="league-tile-tag">03</span>
+                <button class="league-tile" type="button" data-filter="core" aria-pressed="false">
+                  <span>CS &amp; Core</span>
+                  <span class="league-tile-tag">02</span>
                 </button>
               </div>
             </div>
@@ -2025,7 +2025,7 @@
       <!-- Profile Overview Strip -->
       <section class="profile-strip" aria-label="About Nguyễn Hoàng Dinh">
         <p class="profile-bio">
-          I build scalable backend services in <strong>Java &amp; Spring Boot</strong> and fast, clean web interfaces in <strong>React, Angular &amp; TypeScript</strong>—focused on maintainability, REST API clarity, and responsive product craft.
+          I build scalable backend tooling in <strong>Java &amp; Spring Boot 3</strong> and responsive web interfaces in <strong>React, Angular &amp; TypeScript</strong>. Additional private full-stack platforms are available for live walkthroughs upon request.
         </p>
         <div class="profile-kpi-row">
           <div class="profile-kpi">
@@ -2080,16 +2080,16 @@
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
           </svg>
-          <input id="project-search" class="project-search-input" type="search" placeholder="Filter by keyword or tech (e.g. Spring, React, JWT, Python)..." aria-label="Filter projects by keyword or technology" />
+          <input id="project-search" class="project-search-input" type="search" placeholder="Filter by keyword or tech (e.g. Spring, React, JWT, Maven)..." aria-label="Filter projects by keyword or technology" />
           <button id="clear-filters-btn" class="search-clear-btn" type="button">Reset</button>
         </div>
 
         <div class="card-stack">
-          <!-- Ticketez -->
-          <article class="match-card" data-category="fullstack" data-project="ticketez">
+          <!-- Spring API Studio -->
+          <article class="match-card" data-category="backend" data-project="apistudio">
             <div class="match-card-main">
               <div class="match-left">
-                <button class="play-btn" type="button" data-inspect="ticketez" aria-label="Inspect Ticketez architecture">
+                <button class="play-btn" type="button" data-inspect="apistudio" aria-label="Inspect Spring API Studio architecture">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M8 5v14l11-7z" />
                   </svg>
@@ -2098,101 +2098,57 @@
               <div class="match-center">
                 <div>
                   <div class="project-title-row">
-                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/ticketez-platform" target="_blank" rel="noopener noreferrer">Ticketez</a></h3>
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/spring-api-studio" target="_blank" rel="noopener noreferrer">Spring API Studio</a></h3>
                     <span class="gold-tag">Featured</span>
                   </div>
-                  <p class="project-desc">Full-stack event &amp; cinema ticket booking platform with scalable backend architecture and seamless seat checkout.</p>
+                  <p class="project-desc">Drop-in Spring Boot 3 Starter featuring a modern API Console, Auto-JWT Inspector &amp; real-time SQL / N+1 Query Profiler with zero external UI dependencies.</p>
                 </div>
-                <div class="slash-pairing" aria-label="Primary stack: React and Spring Boot">
-                  <span>React</span>
+                <div class="slash-pairing" aria-label="Primary stack: Java and Spring Boot 3">
+                  <span>Java</span>
                   <span class="slash-divider" aria-hidden="true"></span>
+                  <span>Boot 3</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-details-drawer">
+              <ul class="detail-bullets">
+                <li>Drop-in Spring Boot 3 starter bundling an interactive OpenAPI/API console directly inside the app.</li>
+                <li>Auto-JWT Inspector &amp; real-time SQL / N+1 query profiler for rapid backend diagnostics.</li>
+              </ul>
+            </div>
+            <div class="match-footer">
+              <span class="league-square" aria-hidden="true">SB</span>
+              <span class="footer-stage">Spring Boot 3 • Starter</span>
+              <span class="footer-right">
+                <a class="footer-repo-link" href="https://nhdinhdev03.github.io/spring-api-studio/" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
+                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/spring-api-studio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </span>
+            </div>
+            <div class="mobile-card-cta">
+              <button class="btn-surface" type="button" data-inspect="apistudio">Inspect Details</button>
+              <a class="btn-surface" href="https://nhdinhdev03.github.io/spring-api-studio/" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
+            </div>
+          </article>
+
+          <!-- Spring Security JWT Auth -->
+          <article class="match-card" data-category="backend" data-project="jwtauth">
+            <div class="match-card-main">
+              <div class="match-left">
+                <button class="play-btn" type="button" data-inspect="jwtauth" aria-label="Inspect Spring Security JWT Auth architecture">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="match-center">
+                <div>
+                  <div class="project-title-row">
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/spring-security-jwt-auth" target="_blank" rel="noopener noreferrer">Spring Security JWT Auth</a></h3>
+                  </div>
+                  <p class="project-desc">Stateless authentication &amp; RBAC authorization system built on Spring Boot 3, Spring Security &amp; JWT with Access/Refresh Tokens, OTP, and Swagger UI.</p>
+                </div>
+                <div class="slash-pairing" aria-label="Primary stack: Spring Boot 3 and JWT">
                   <span>Spring</span>
-                </div>
-              </div>
-            </div>
-            <div class="match-details-drawer">
-              <ul class="detail-bullets">
-                <li>React SPA frontend paired with a layered Java Spring Boot REST API.</li>
-                <li>SQL Server schema for events, schedules, seat locking, and booking records.</li>
-              </ul>
-            </div>
-            <div class="match-footer">
-              <span class="league-square" aria-hidden="true">FS</span>
-              <span class="footer-stage">Full-Stack • Ticketing</span>
-              <span class="footer-right">
-                <span>SQL Server</span>
-                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/ticketez-platform" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </span>
-            </div>
-            <div class="mobile-card-cta">
-              <button class="btn-surface" type="button" data-inspect="ticketez">Inspect Details</button>
-              <a class="btn-surface" href="https://github.com/nhdinhdev03/ticketez-platform" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-
-          <!-- BookWorld -->
-          <article class="match-card" data-category="fullstack" data-project="bookworld">
-            <div class="match-card-main">
-              <div class="match-left">
-                <button class="play-btn" type="button" data-inspect="bookworld" aria-label="Inspect BookWorld architecture">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </button>
-              </div>
-              <div class="match-center">
-                <div>
-                  <div class="project-title-row">
-                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/bookworld-bookstore" target="_blank" rel="noopener noreferrer">BookWorld</a></h3>
-                  </div>
-                  <p class="project-desc">Secure online bookstore built with Thymeleaf, Bootstrap 5, and Java Spring Boot, featuring authentication, shopping cart, and checkout.</p>
-                </div>
-                <div class="slash-pairing" aria-label="Primary stack: Thymeleaf and Java">
-                  <span>Thymeleaf</span>
-                  <span class="slash-divider" aria-hidden="true"></span>
-                  <span>Java</span>
-                </div>
-              </div>
-            </div>
-            <div class="match-details-drawer">
-              <ul class="detail-bullets">
-                <li>Server-rendered Thymeleaf &amp; Bootstrap 5 UI integrated with Spring Boot and SQL Server persistence.</li>
-                <li>Role-aware order management, catalog filtering, and cart checkout flow.</li>
-              </ul>
-            </div>
-            <div class="match-footer">
-              <span class="league-square" aria-hidden="true">EC</span>
-              <span class="footer-stage">Full-Stack • E-Commerce</span>
-              <span class="footer-right">
-                <span>SQL Server</span>
-                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/bookworld-bookstore" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </span>
-            </div>
-            <div class="mobile-card-cta">
-              <button class="btn-surface" type="button" data-inspect="bookworld">Inspect Details</button>
-              <a class="btn-surface" href="https://github.com/nhdinhdev03/bookworld-bookstore" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-
-          <!-- Spring Security JWT -->
-          <article class="match-card" data-category="backend" data-project="jwt">
-            <div class="match-card-main">
-              <div class="match-left">
-                <button class="play-btn" type="button" data-inspect="jwt" aria-label="Inspect Spring Security JWT architecture">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </button>
-              </div>
-              <div class="match-center">
-                <div>
-                  <div class="project-title-row">
-                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/spring-security-jwt-auth" target="_blank" rel="noopener noreferrer">Spring Security JWT</a></h3>
-                  </div>
-                  <p class="project-desc">Stateless REST API authentication &amp; role-based authorization service using Spring Security and JSON Web Tokens.</p>
-                </div>
-                <div class="slash-pairing" aria-label="Primary stack: Java and JWT">
-                  <span>Java</span>
                   <span class="slash-divider" aria-hidden="true"></span>
                   <span>JWT</span>
                 </div>
@@ -2200,29 +2156,29 @@
             </div>
             <div class="match-details-drawer">
               <ul class="detail-bullets">
-                <li>Custom security filter chain for signed token generation and verification.</li>
-                <li>Role-based endpoint access policies ready for SPA &amp; microservice backends.</li>
+                <li>Supports Access &amp; Refresh Token rotation, email OTP verification, and role-based access control.</li>
+                <li>Interactive Swagger UI documentation ready for SPA &amp; microservice integration.</li>
               </ul>
             </div>
             <div class="match-footer">
               <span class="league-square" aria-hidden="true">AU</span>
-              <span class="footer-stage">Backend • JWT Auth</span>
+              <span class="footer-stage">Backend • RBAC &amp; OTP</span>
               <span class="footer-right">
-                <span>REST API</span>
+                <span>Swagger UI</span>
                 <a class="footer-repo-link" href="https://github.com/nhdinhdev03/spring-security-jwt-auth" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               </span>
             </div>
             <div class="mobile-card-cta">
-              <button class="btn-surface" type="button" data-inspect="jwt">Inspect Details</button>
+              <button class="btn-surface" type="button" data-inspect="jwtauth">Inspect Details</button>
               <a class="btn-surface" href="https://github.com/nhdinhdev03/spring-security-jwt-auth" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
 
-          <!-- StyleStore -->
-          <article class="match-card" data-category="tools" data-project="stylestore">
+          <!-- QR Studio -->
+          <article class="match-card" data-category="frontend" data-project="qrstudio">
             <div class="match-card-main">
               <div class="match-left">
-                <button class="play-btn" type="button" data-inspect="stylestore" aria-label="Inspect StyleStore architecture">
+                <button class="play-btn" type="button" data-inspect="qrstudio" aria-label="Inspect QR Studio architecture">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M8 5v14l11-7z" />
                   </svg>
@@ -2231,123 +2187,166 @@
               <div class="match-center">
                 <div>
                   <div class="project-title-row">
-                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/stylestore-ecommerce" target="_blank" rel="noopener noreferrer">StyleStore</a></h3>
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/qr-studio" target="_blank" rel="noopener noreferrer">QR Studio</a></h3>
                   </div>
-                  <p class="project-desc">Modern fashion e-commerce web storefront built for fast catalog browsing and personalized product discovery.</p>
+                  <p class="project-desc">100% client-side QR Code generator built with React &amp; Vite supporting custom shapes, logo overlays, SVG/PNG export, and scan contrast checks.</p>
                 </div>
-                <div class="slash-pairing" aria-label="Primary stack: JavaScript and Web UI">
-                  <span>JS</span>
+                <div class="slash-pairing" aria-label="Primary stack: React and Vite">
+                  <span>React</span>
                   <span class="slash-divider" aria-hidden="true"></span>
-                  <span>Web</span>
+                  <span>Vite</span>
                 </div>
               </div>
             </div>
             <div class="match-details-drawer">
               <ul class="detail-bullets">
-                <li>Responsive storefront grid with dynamic filtering and cart interactions.</li>
-                <li>Focused on clean merchandising layout and quick client-side transitions.</li>
+                <li>Zero-backend architecture generating crisp vector SVG and high-DPI PNG QR codes locally.</li>
+                <li>Built-in color contrast validation to guarantee reliable mobile camera scanning.</li>
+              </ul>
+            </div>
+            <div class="match-footer">
+              <span class="league-square" aria-hidden="true">FE</span>
+              <span class="footer-stage">Frontend • Client App</span>
+              <span class="footer-right">
+                <span>SVG / PNG</span>
+                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/qr-studio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </span>
+            </div>
+            <div class="mobile-card-cta">
+              <button class="btn-surface" type="button" data-inspect="qrstudio">Inspect Details</button>
+              <a class="btn-surface" href="https://github.com/nhdinhdev03/qr-studio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- Java 100 Exercises -->
+          <article class="match-card" data-category="core" data-project="javaexercises">
+            <div class="match-card-main">
+              <div class="match-left">
+                <button class="play-btn" type="button" data-inspect="javaexercises" aria-label="Inspect Java 100 Exercises details">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="match-center">
+                <div>
+                  <div class="project-title-row">
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/java-100-exercises" target="_blank" rel="noopener noreferrer">Java 100 Exercises</a></h3>
+                  </div>
+                  <p class="project-desc">Curated repository of 99 structured Java programming exercises with clean solutions covering fundamentals, arrays, strings, and algorithms—packaged with Maven.</p>
+                </div>
+                <div class="slash-pairing" aria-label="Primary stack: Java and Maven">
+                  <span>Java</span>
+                  <span class="slash-divider" aria-hidden="true"></span>
+                  <span>Maven</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-details-drawer">
+              <ul class="detail-bullets">
+                <li>Organized by topic from control flow &amp; recursion to string manipulation and data problems.</li>
+                <li>Standard Maven project layout for reproducible compilation and unit verification.</li>
+              </ul>
+            </div>
+            <div class="match-footer">
+              <span class="league-square" aria-hidden="true">JV</span>
+              <span class="footer-stage">Core Java • 99 Tasks</span>
+              <span class="footer-right">
+                <span>Maven</span>
+                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/java-100-exercises" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </span>
+            </div>
+            <div class="mobile-card-cta">
+              <button class="btn-surface" type="button" data-inspect="javaexercises">Inspect Details</button>
+              <a class="btn-surface" href="https://github.com/nhdinhdev03/java-100-exercises" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- C Sorting Algorithms -->
+          <article class="match-card" data-category="core" data-project="csorting">
+            <div class="match-card-main">
+              <div class="match-left">
+                <button class="play-btn" type="button" data-inspect="csorting" aria-label="Inspect C Sorting Algorithms details">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="match-center">
+                <div>
+                  <div class="project-title-row">
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/c-sorting-algorithms" target="_blank" rel="noopener noreferrer">C Sorting Algorithms</a></h3>
+                  </div>
+                  <p class="project-desc">Clean C/C++ implementations of foundational and divide-and-conquer sorting algorithms including Bubble, Selection, Insertion, Quick Sort, and string sorting.</p>
+                </div>
+                <div class="slash-pairing" aria-label="Primary stack: C and Algorithms">
+                  <span>C / C++</span>
+                  <span class="slash-divider" aria-hidden="true"></span>
+                  <span>Algo</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-details-drawer">
+              <ul class="detail-bullets">
+                <li>Covers O(n²) elementary sorts alongside recursive Quick Sort partitioning and string sorting.</li>
+                <li>Focused on pointer clarity, in-place swaps, and time-complexity trade-offs.</li>
+              </ul>
+            </div>
+            <div class="match-footer">
+              <span class="league-square" aria-hidden="true">CS</span>
+              <span class="footer-stage">Algorithms • C / C++</span>
+              <span class="footer-right">
+                <span>Quick Sort</span>
+                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/c-sorting-algorithms" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </span>
+            </div>
+            <div class="mobile-card-cta">
+              <button class="btn-surface" type="button" data-inspect="csorting">Inspect Details</button>
+              <a class="btn-surface" href="https://github.com/nhdinhdev03/c-sorting-algorithms" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- Interactive Confession Page -->
+          <article class="match-card" data-category="frontend" data-project="confession">
+            <div class="match-card-main">
+              <div class="match-left">
+                <button class="play-btn" type="button" data-inspect="confession" aria-label="Inspect Interactive Confession Page details">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="match-center">
+                <div>
+                  <div class="project-title-row">
+                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/interactive-confession-page" target="_blank" rel="noopener noreferrer">Interactive Confession Page</a></h3>
+                  </div>
+                  <p class="project-desc">Lightweight interactive mini web experience built with pure HTML, CSS animations, and vanilla JavaScript featuring playful button physics and audio cues.</p>
+                </div>
+                <div class="slash-pairing" aria-label="Primary stack: HTML and JavaScript">
+                  <span>HTML</span>
+                  <span class="slash-divider" aria-hidden="true"></span>
+                  <span>JS</span>
+                </div>
+              </div>
+            </div>
+            <div class="match-details-drawer">
+              <ul class="detail-bullets">
+                <li>Zero-dependency static web app combining responsive CSS motion with DOM event logic.</li>
+                <li>Includes interactive button responses and synchronized audio feedback.</li>
               </ul>
             </div>
             <div class="match-footer">
               <span class="league-square" aria-hidden="true">UI</span>
-              <span class="footer-stage">Storefront • Web App</span>
+              <span class="footer-stage">Web UI • Vanilla JS</span>
               <span class="footer-right">
-                <span>JavaScript</span>
-                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/stylestore-ecommerce" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <span>HTML / CSS</span>
+                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/interactive-confession-page" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               </span>
             </div>
             <div class="mobile-card-cta">
-              <button class="btn-surface" type="button" data-inspect="stylestore">Inspect Details</button>
-              <a class="btn-surface" href="https://github.com/nhdinhdev03/stylestore-ecommerce" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-
-          <!-- Sublyricer -->
-          <article class="match-card" data-category="tools" data-project="sublyricer">
-            <div class="match-card-main">
-              <div class="match-left">
-                <button class="play-btn" type="button" data-inspect="sublyricer" aria-label="Inspect Sublyricer details">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </button>
-              </div>
-              <div class="match-center">
-                <div>
-                  <div class="project-title-row">
-                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer">Sublyricer</a></h3>
-                  </div>
-                  <p class="project-desc">Time-synced lyric and subtitle generator supporting multiple standard output formats for audio workflows.</p>
-                </div>
-                <div class="slash-pairing" aria-label="Primary stack: Python Tooling">
-                  <span>Python</span>
-                  <span class="slash-divider" aria-hidden="true"></span>
-                  <span>CLI</span>
-                </div>
-              </div>
-            </div>
-            <div class="match-details-drawer">
-              <ul class="detail-bullets">
-                <li>Generates synchronized timestamps for music lyrics and subtitle tracks.</li>
-                <li>Supports exporting cleanly across multiple subtitle file formats.</li>
-              </ul>
-            </div>
-            <div class="match-footer">
-              <span class="league-square" aria-hidden="true">PY</span>
-              <span class="footer-stage">Python • Subtitle CLI</span>
-              <span class="footer-right">
-                <span>Python</span>
-                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </span>
-            </div>
-            <div class="mobile-card-cta">
-              <button class="btn-surface" type="button" data-inspect="sublyricer">Inspect Details</button>
-              <a class="btn-surface" href="https://github.com/nhdinhdev03/sublyricer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-
-          <!-- Social Video Downloader -->
-          <article class="match-card" data-category="tools" data-project="downloadvideo">
-            <div class="match-card-main">
-              <div class="match-left">
-                <button class="play-btn" type="button" data-inspect="downloadvideo" aria-label="Inspect Social Video Downloader details">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </button>
-              </div>
-              <div class="match-center">
-                <div>
-                  <div class="project-title-row">
-                    <h3 class="project-title"><a href="https://github.com/nhdinhdev03/social-video-downloader" target="_blank" rel="noopener noreferrer">Social Video Downloader</a></h3>
-                    <span class="gold-tag">Live Demo</span>
-                  </div>
-                  <p class="project-desc">Lightweight web utility for downloading social media videos quickly with a distraction-free interface.</p>
-                </div>
-                <div class="slash-pairing" aria-label="Primary stack: JavaScript on Vercel">
-                  <span>JS</span>
-                  <span class="slash-divider" aria-hidden="true"></span>
-                  <span>Vercel</span>
-                </div>
-              </div>
-            </div>
-            <div class="match-details-drawer">
-              <ul class="detail-bullets">
-                <li>Fast single-input URL workflow optimized for both mobile and desktop browsers.</li>
-                <li>Live deployment hosted at download-video-teal.vercel.app.</li>
-              </ul>
-            </div>
-            <div class="match-footer">
-              <span class="league-square" aria-hidden="true">WB</span>
-              <span class="footer-stage">Web App • Vercel Live</span>
-              <span class="footer-right">
-                <a class="footer-repo-link" href="https://download-video-teal.vercel.app" target="_blank" rel="noopener noreferrer">Demo ↗</a>
-                <a class="footer-repo-link" href="https://github.com/nhdinhdev03/social-video-downloader" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </span>
-            </div>
-            <div class="mobile-card-cta">
-              <button class="btn-surface" type="button" data-inspect="downloadvideo">Inspect</button>
-              <a class="btn-surface" href="https://download-video-teal.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <button class="btn-surface" type="button" data-inspect="confession">Inspect Details</button>
+              <a class="btn-surface" href="https://github.com/nhdinhdev03/interactive-confession-page" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </article>
         </div>
@@ -2373,12 +2372,11 @@
             </div>
             <div class="chip-row">
               <button class="chip chip-btn" type="button" data-tech-filter="java" aria-pressed="false">Java</button>
-              <button class="chip chip-btn" type="button" data-tech-filter="spring" aria-pressed="false">Spring Boot</button>
-              <button class="chip chip-btn" type="button" data-tech-filter="spring security" aria-pressed="false">Spring Security</button>
-              <button class="chip chip-btn" type="button" data-tech-filter="jwt" aria-pressed="false">JWT</button>
+              <button class="chip chip-btn" type="button" data-tech-filter="spring" aria-pressed="false">Spring Boot 3</button>
+              <button class="chip chip-btn" type="button" data-tech-filter="jwt" aria-pressed="false">JWT / RBAC</button>
+              <button class="chip chip-btn" type="button" data-tech-filter="maven" aria-pressed="false">Maven</button>
               <span class="chip">Node.js</span>
-              <button class="chip chip-btn" type="button" data-tech-filter="python" aria-pressed="false">Python</button>
-              <span class="chip">C / C++</span>
+              <button class="chip chip-btn" type="button" data-tech-filter="c / c++" aria-pressed="false">C / C++</button>
             </div>
           </div>
 
@@ -2389,12 +2387,11 @@
             </div>
             <div class="chip-row">
               <button class="chip chip-btn" type="button" data-tech-filter="react" aria-pressed="false">React</button>
-              <button class="chip chip-btn" type="button" data-tech-filter="angular" aria-pressed="false">Angular</button>
+              <button class="chip chip-btn" type="button" data-tech-filter="vite" aria-pressed="false">Vite</button>
+              <button class="chip chip-btn" type="button" data-tech-filter="html" aria-pressed="false">HTML / JS</button>
+              <span class="chip">Angular</span>
               <span class="chip">TypeScript</span>
-              <button class="chip chip-btn" type="button" data-tech-filter="javascript" aria-pressed="false">JavaScript</button>
               <span class="chip">Tailwind CSS</span>
-              <span class="chip">Sass</span>
-              <span class="chip">Vite</span>
             </div>
           </div>
 
@@ -2404,11 +2401,12 @@
               <span class="stack-tile-code">SQL</span>
             </div>
             <div class="chip-row">
-              <button class="chip chip-btn" type="button" data-tech-filter="sql server" aria-pressed="false">SQL Server</button>
+              <button class="chip chip-btn" type="button" data-tech-filter="sql" aria-pressed="false">SQL / N+1</button>
+              <span class="chip">SQL Server</span>
               <span class="chip">MySQL</span>
+              <button class="chip chip-btn" type="button" data-tech-filter="swagger" aria-pressed="false">Swagger UI</button>
               <span class="chip">Git</span>
               <span class="chip">Figma</span>
-              <button class="chip chip-btn" type="button" data-tech-filter="rest" aria-pressed="false">REST APIs</button>
             </div>
           </div>
         </div>
@@ -2488,7 +2486,7 @@
               <span class="connect-thumb" aria-hidden="true">GH</span>
               <span>
                 <span class="connect-label">GitHub</span>
-                <span class="connect-handle">@nhdinhdev03 · 13 repos</span>
+                <span class="connect-handle">@nhdinhdev03 · 7 public repos</span>
               </span>
               <span class="rank-tag">↗</span>
             </a>
@@ -2977,84 +2975,85 @@
 
       /* 6. Project Inspect Modal */
       var PROJECTS = {
-        ticketez: {
-          category: 'Full-Stack • Event Ticketing',
-          title: 'Ticketez',
-          desc: 'Comprehensive event and cinema ticket booking platform designed for seamless checkout and scalable backend operations.',
-          flow: ['React SPA', 'Spring Boot API', 'Seat & Order Service', 'SQL Server'],
+        apistudio: {
+          category: 'Spring Boot 3 • Starter & DevTool',
+          title: 'Spring API Studio',
+          desc: 'Drop-in Spring Boot 3 Starter delivering a modern API Console, Auto-JWT Inspector & real-time SQL / N+1 Query Profiler with zero external UI dependencies.',
+          flow: ['Spring Boot 3 App', 'Auto-Configuration', 'JWT & SQL Profiler', 'Embedded API Console'],
           highlights: [
-            'React client paired with a structured Java Spring Boot REST API.',
-            'SQL Server database schema supporting events, schedules, seats, and bookings.',
-            'Modular service architecture engineered for maintainability.'
+            'Zero external UI dependencies — mounts directly inside any Spring Boot 3 service.',
+            'Auto-JWT Inspector decodes and injects bearer tokens cleanly during endpoint testing.',
+            'Real-time SQL & N+1 query profiler spots redundant database round-trips early.'
           ],
-          tags: ['React', 'Spring Boot', 'SQL Server', 'REST API'],
-          repo: 'https://github.com/nhdinhdev03/ticketez-platform'
+          tags: ['Java', 'Spring Boot 3', 'OpenAPI', 'JWT', 'SQL Profiler'],
+          repo: 'https://github.com/nhdinhdev03/spring-api-studio',
+          demo: 'https://nhdinhdev03.github.io/spring-api-studio/'
         },
-        bookworld: {
-          category: 'Full-Stack • E-Commerce',
-          title: 'BookWorld',
-          desc: 'Secure online bookstore platform built with Thymeleaf, Bootstrap 5, Java Spring Boot, and SQL Server.',
-          flow: ['Thymeleaf UI', 'Spring Boot MVC', 'Auth & Cart Layer', 'SQL Server'],
+        jwtauth: {
+          category: 'Backend • Security & Auth',
+          title: 'Spring Security JWT Auth',
+          desc: 'Stateless authentication & authorization service built with Spring Boot 3, Spring Security & JWT featuring Access/Refresh Tokens, OTP, RBAC, and Swagger UI.',
+          flow: ['Login / OTP', 'Spring Security Filter', 'Access & Refresh JWT', 'RBAC Endpoints'],
           highlights: [
-            'Server-rendered Thymeleaf & Bootstrap 5 interface powered by Spring Boot.',
-            'Shopping cart, catalog filtering, and order checkout pipeline.',
-            'Server-side validation and clean domain boundaries.'
+            'Stateless security architecture with Access & Refresh Token lifecycle management.',
+            'OTP verification flow and role-based access control (RBAC) across protected routes.',
+            'Documented and testable directly via Swagger UI.'
           ],
-          tags: ['Thymeleaf', 'Bootstrap 5', 'Java', 'Spring Boot', 'SQL Server'],
-          repo: 'https://github.com/nhdinhdev03/bookworld-bookstore'
-        },
-        jwt: {
-          category: 'Backend • Auth & Security',
-          title: 'Spring Security JWT',
-          desc: 'Stateless REST API authentication and role-based authorization service using Spring Security and JSON Web Tokens.',
-          flow: ['HTTP Request', 'JWT Filter Chain', 'Role Verification', 'Protected API'],
-          highlights: [
-            'Custom JWT request filter for token signing, parsing, and validation.',
-            'Role-based route protection ready for modern SPAs and microservices.'
-          ],
-          tags: ['Java', 'Spring Security', 'JWT', 'REST API'],
+          tags: ['Java', 'Spring Boot 3', 'Spring Security', 'JWT', 'RBAC', 'OTP'],
           repo: 'https://github.com/nhdinhdev03/spring-security-jwt-auth'
         },
-        stylestore: {
-          category: 'Storefront • Web App',
-          title: 'StyleStore',
-          desc: 'Fashion e-commerce storefront focused on clean merchandising and fast browsing.',
-          flow: ['Storefront UI', 'Filter Engine', 'Cart State', 'Checkout'],
+        qrstudio: {
+          category: 'Frontend • Client-Side App',
+          title: 'QR Studio',
+          desc: '100% client-side QR Code generator built with React & Vite supporting custom module shapes, logo overlays, SVG/PNG export, and scan contrast checking.',
+          flow: ['User Input & Style', 'React State Engine', 'Contrast Validator', 'SVG / PNG Export'],
           highlights: [
-            'Responsive apparel catalog layout across desktop and mobile.',
-            'Interactive product discovery and cart flow in JavaScript.'
+            'Runs completely in-browser with zero backend round-trips or data upload.',
+            'Supports custom shapes, centered logo overlays, and vector SVG / PNG export.',
+            'Real-time scan contrast validation helps ensure QR codes remain scannable.'
           ],
-          tags: ['JavaScript', 'E-Commerce', 'Web UI'],
-          repo: 'https://github.com/nhdinhdev03/stylestore-ecommerce'
+          tags: ['React', 'Vite', 'JavaScript', 'SVG / PNG'],
+          repo: 'https://github.com/nhdinhdev03/qr-studio'
         },
-        sublyricer: {
-          category: 'Automation • Python Tooling',
-          title: 'Sublyricer',
-          desc: 'Time-synced lyric and subtitle generator supporting multiple standard output formats.',
-          flow: ['Lyric / Audio', 'Time Sync', 'Format Builder', 'SRT / LRC'],
+        javaexercises: {
+          category: 'Core Java • Maven',
+          title: 'Java 100 Exercises',
+          desc: 'Structured collection of 99 Java programming exercises with verified solutions spanning fundamentals, loops, arrays, strings, methods, and algorithmic challenges.',
+          flow: ['Problem Specs', 'Java Implementations', 'Maven Build', 'Verified Output'],
           highlights: [
-            'Synchronizes lyric timestamps cleanly for audio and video tracks.',
-            'Exports across standard subtitle file formats.'
+            'Covers 99 progressive tasks from conditionals and loops to string and array algorithms.',
+            'Packaged cleanly with Maven for standard Java project structure and execution.'
           ],
-          tags: ['Python', 'Subtitles', 'CLI'],
-          repo: 'https://github.com/nhdinhdev03/sublyricer'
+          tags: ['Java', 'Maven', 'Algorithms', 'Core CS'],
+          repo: 'https://github.com/nhdinhdev03/java-100-exercises'
         },
-        downloadvideo: {
-          category: 'Web Utility • Live on Vercel',
-          title: 'Social Video Downloader',
-          desc: 'Fast social media video downloading utility deployed live on Vercel.',
-          flow: ['URL Input', 'Media Resolver', 'Format Picker', 'Vercel Edge'],
+        csorting: {
+          category: 'Algorithms • C / C++',
+          title: 'C Sorting Algorithms',
+          desc: 'Classic and divide-and-conquer sorting algorithm implementations in C covering Bubble, Selection, Insertion, Quick Sort, and string sorting.',
+          flow: ['Input Array / Strings', 'Partition & Compare', 'In-Place Sort', 'Ordered Output'],
           highlights: [
-            'Clean single-step URL interface optimized for quick mobile use.',
-            'Deployed live at download-video-teal.vercel.app.'
+            'Implements Bubble, Selection, Insertion, and recursive Quick Sort in C.',
+            'Includes lexicographical string sorting and pointer-level memory handling.'
           ],
-          tags: ['JavaScript', 'Vercel', 'Web Utility'],
-          repo: 'https://github.com/nhdinhdev03/social-video-downloader',
-          demo: 'https://download-video-teal.vercel.app'
+          tags: ['C', 'C++', 'Quick Sort', 'Sorting'],
+          repo: 'https://github.com/nhdinhdev03/c-sorting-algorithms'
+        },
+        confession: {
+          category: 'Web UI • Interactive Mini App',
+          title: 'Interactive Confession Page',
+          desc: 'Playful interactive mini web page built with pure HTML, CSS, and vanilla JavaScript featuring reactive button physics and audio feedback.',
+          flow: ['HTML Structure', 'CSS Transitions', 'Pointer / Click Events', 'Audio Feedback'],
+          highlights: [
+            'Pure vanilla HTML, CSS, and JavaScript with zero framework overhead.',
+            'Combines interactive DOM positioning with synchronized sound cues.'
+          ],
+          tags: ['HTML', 'CSS', 'JavaScript', 'Web Audio'],
+          repo: 'https://github.com/nhdinhdev03/interactive-confession-page'
         }
       };
 
-      var PROJECT_ORDER = ['ticketez', 'bookworld', 'jwt', 'stylestore', 'sublyricer', 'downloadvideo'];
+      var PROJECT_ORDER = ['apistudio', 'jwtauth', 'qrstudio', 'javaexercises', 'csorting', 'confession'];
       var projectModal = document.getElementById('project-modal');
       var modalClose = document.getElementById('modal-close');
       var lastFocused = null;
@@ -3192,17 +3191,19 @@
         { label: 'Go to Selected Projects', meta: 'Section', run: function () { location.hash = '#projects'; } },
         { label: 'Go to Engineering Stack', meta: 'Section', run: function () { location.hash = '#stack'; } },
         { label: 'Go to Connect', meta: 'Section', run: function () { location.hash = '#connect-sidebar'; } },
-        { label: 'Filter: Full-Stack Projects', meta: 'Filter', run: function () { applyFilter('fullstack'); location.hash = '#projects'; } },
-        { label: 'Filter: Backend / Auth Projects', meta: 'Filter', run: function () { applyFilter('backend'); location.hash = '#projects'; } },
-        { label: 'Filter: All Projects', meta: 'Filter', run: function () { resetAllFilters(); location.hash = '#projects'; } },
+        { label: 'Filter: Backend & APIs', meta: 'Filter', run: function () { applyFilter('backend'); location.hash = '#projects'; } },
+        { label: 'Filter: Frontend & Web', meta: 'Filter', run: function () { applyFilter('frontend'); location.hash = '#projects'; } },
+        { label: 'Filter: CS & Core', meta: 'Filter', run: function () { applyFilter('core'); location.hash = '#projects'; } },
+        { label: 'Filter: All Public Projects', meta: 'Filter', run: function () { resetAllFilters(); location.hash = '#projects'; } },
         { label: 'Copy Email (nhdinh.dev03@gmail.com)', meta: 'Action', run: function () { copyEmail('nhdinh.dev03@gmail.com'); } },
         { label: 'Print / Save CV as PDF', meta: 'Action', run: function () { window.print(); } },
-        { label: 'Inspect: Ticketez', meta: 'Project', run: function () { openProjectModal('ticketez'); } },
-        { label: 'Inspect: BookWorld', meta: 'Project', run: function () { openProjectModal('bookworld'); } },
-        { label: 'Inspect: Spring Security JWT', meta: 'Project', run: function () { openProjectModal('jwt'); } },
-        { label: 'Inspect: StyleStore', meta: 'Project', run: function () { openProjectModal('stylestore'); } },
-        { label: 'Inspect: Sublyricer', meta: 'Project', run: function () { openProjectModal('sublyricer'); } },
-        { label: 'Inspect: Social Video Downloader', meta: 'Project', run: function () { openProjectModal('downloadvideo'); } },
+        { label: 'Inspect: Spring API Studio', meta: 'Project', run: function () { openProjectModal('apistudio'); } },
+        { label: 'Inspect: Spring Security JWT Auth', meta: 'Project', run: function () { openProjectModal('jwtauth'); } },
+        { label: 'Inspect: QR Studio', meta: 'Project', run: function () { openProjectModal('qrstudio'); } },
+        { label: 'Inspect: Java 100 Exercises', meta: 'Project', run: function () { openProjectModal('javaexercises'); } },
+        { label: 'Inspect: C Sorting Algorithms', meta: 'Project', run: function () { openProjectModal('csorting'); } },
+        { label: 'Inspect: Interactive Confession Page', meta: 'Project', run: function () { openProjectModal('confession'); } },
+        { label: 'Open Spring API Studio Live Site', meta: 'External', run: function () { window.open('https://nhdinhdev03.github.io/spring-api-studio/', '_blank', 'noopener'); } },
         { label: 'Open GitHub Profile (@nhdinhdev03)', meta: 'External', run: function () { window.open('https://github.com/nhdinhdev03', '_blank', 'noopener'); } }
       ];
 

@@ -1,13 +1,13 @@
-<svg width="268" height="156" viewBox="0 0 320 186" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Persistence &amp; Ops">
+<svg width="268" height="156" viewBox="0 0 320 186" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Algorithms &amp; Data">
   <rect width="320" height="186" rx="8" fill="#FFFFFF"/>
   <rect x="0.5" y="0.5" width="319" height="185" rx="7.5" stroke="#D0D7DE"/>
   <rect x="18" y="18" width="28" height="3" rx="1.5" fill="#0969DA"/>
-  <text x="18" y="40" fill="#0969DA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1">03 // DATA &amp; DELIVERY</text>
-  <text x="18" y="68" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3">Persistence &amp; Ops</text>
-  <text x="18" y="95" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Relational schema design, Figma-to-</text>
-  <text x="18" y="115" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">code handoff &amp; disciplined Git flow.</text>
-  <g transform="translate(18, 136)"><rect width="94" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="47" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">SQL Server</text></g>
-  <g transform="translate(119, 136)"><rect width="56" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="28" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">MySQL</text></g>
-  <g transform="translate(182, 136)"><rect width="46" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="23" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Git</text></g>
-  <g transform="translate(235, 136)"><rect width="56" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="28" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Figma</text></g>
+  <text x="18" y="40" fill="#0969DA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1">03 // CS &amp; DELIVERY</text>
+  <text x="18" y="68" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3">Algorithms &amp; Data</text>
+  <text x="18" y="95" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Core data structures in C/Java,</text>
+  <text x="18" y="115" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">SQL modeling &amp; Git workflows.</text>
+  <g transform="translate(18, 136)"><rect width="71.19999999999999" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="35.599999999999994" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">C / C++</text></g>
+  <g transform="translate(96.19999999999999, 136)"><rect width="46" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="23" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">SQL</text></g>
+  <g transform="translate(149.2, 136)"><rect width="46" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="23" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Git</text></g>
+  <g transform="translate(202.2, 136)"><rect width="56" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="28" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Figma</text></g>
 </svg>
