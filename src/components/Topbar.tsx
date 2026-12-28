@@ -105,7 +105,7 @@ export function Topbar({
                 ND
               </span>
               <span className="brand-text">
-                <span className="brand-name">NHĐ · DEV</span>
+                <span className="brand-name">NHD · DEV</span>
                 <span className="brand-sub">@nhdinhdev03</span>
               </span>
             </button>
