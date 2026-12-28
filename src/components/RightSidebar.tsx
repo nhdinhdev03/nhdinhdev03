@@ -5,7 +5,9 @@ interface RightSidebarProps {
   locale: Locale;
   telemetry: GitHubRepoTelemetry;
   copyStatus: string;
+  showConnect?: boolean;
   onJumpDomain: (domain: StackDomain['id']) => void;
+  onOpenStackTab: () => void;
   onCopyEmail: (email: string) => void;
 }
 
@@ -13,7 +15,9 @@ export function RightSidebar({
   locale,
   telemetry,
   copyStatus,
+  showConnect = true,
   onJumpDomain,
+  onOpenStackTab,
   onCopyEmail,
 }: RightSidebarProps) {
   const t = UI_COPY[locale];
@@ -46,37 +50,58 @@ export function RightSidebar({
             ))}
           </ol>
 
-          <a className="cyan-link" href="#stack">
+          <button type="button" className="cyan-link" onClick={onOpenStackTab}>
             <span>{t.viewFullMatrix}</span>
             <span aria-hidden="true">&rsaquo;</span>
-          </a>
+          </button>
         </section>
 
-        <section className="sidebar-section" aria-labelledby="connect-heading">
-          <div className="rank-head">
-            <h2 id="connect-heading" className="rank-title">
-              {t.connectTitle}
-            </h2>
-            <span className="rank-sub">{t.connectSub}</span>
-          </div>
+        {showConnect && (
+          <section className="sidebar-section" aria-labelledby="connect-heading">
+            <div className="rank-head">
+              <h2 id="connect-heading" className="rank-title">
+                {t.connectTitle}
+              </h2>
+              <span className="rank-sub">{t.connectSub}</span>
+            </div>
 
-          <div className="connect-list">
-            {CONNECT_ITEMS.map((item) => {
-              const handleText =
-                item.id === 'github'
-                  ? locale === 'vi'
-                    ? `@nhdinhdev03 · ${telemetry.publicReposCount} repo công khai`
-                    : `@nhdinhdev03 · ${telemetry.publicReposCount} public repos`
-                  : item.handle[locale];
+            <div className="connect-list">
+              {CONNECT_ITEMS.map((item) => {
+                const handleText =
+                  item.id === 'github'
+                    ? locale === 'vi'
+                      ? `@nhdinhdev03 · ${telemetry.publicReposCount} repo công khai`
+                      : `@nhdinhdev03 · ${telemetry.publicReposCount} public repos`
+                    : item.handle[locale];
 
-              if (item.copyEmail) {
+                if (item.copyEmail) {
+                  return (
+                    <button
+                      key={item.id}
+                      id="copy-email"
+                      className="connect-row"
+                      type="button"
+                      onClick={() => onCopyEmail(item.copyEmail!)}
+                    >
+                      <span className="connect-thumb" aria-hidden="true">
+                        {item.thumb}
+                      </span>
+                      <span>
+                        <span className="connect-label">{item.label[locale]}</span>
+                        <span className="connect-handle">{handleText}</span>
+                      </span>
+                      <span className="rank-tag">{item.actionTag[locale]}</span>
+                    </button>
+                  );
+                }
+
                 return (
-                  <button
+                  <a
                     key={item.id}
-                    id="copy-email"
                     className="connect-row"
-                    type="button"
-                    onClick={() => onCopyEmail(item.copyEmail!)}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <span className="connect-thumb" aria-hidden="true">
                       {item.thumb}
@@ -86,35 +111,16 @@ export function RightSidebar({
                       <span className="connect-handle">{handleText}</span>
                     </span>
                     <span className="rank-tag">{item.actionTag[locale]}</span>
-                  </button>
+                  </a>
                 );
-              }
+              })}
+            </div>
 
-              return (
-                <a
-                  key={item.id}
-                  className="connect-row"
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="connect-thumb" aria-hidden="true">
-                    {item.thumb}
-                  </span>
-                  <span>
-                    <span className="connect-label">{item.label[locale]}</span>
-                    <span className="connect-handle">{handleText}</span>
-                  </span>
-                  <span className="rank-tag">{item.actionTag[locale]}</span>
-                </a>
-              );
-            })}
-          </div>
-
-          <p id="copy-feedback" className="copy-status" role="status" aria-live="polite">
-            {copyStatus}
-          </p>
-        </section>
+            <p id="copy-feedback" className="copy-status" role="status" aria-live="polite">
+              {copyStatus}
+            </p>
+          </section>
+        )}
       </div>
     </aside>
   );

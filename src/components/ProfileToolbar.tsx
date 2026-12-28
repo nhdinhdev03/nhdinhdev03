@@ -4,6 +4,8 @@ import type { Locale, ProjectCategory } from '../types/portfolio';
 
 interface ProfileToolbarProps {
   locale: Locale;
+  eyebrow?: string;
+  title?: string;
   activeCategory: ProjectCategory;
   visibleCount: number;
   counts: { all: number; backend: number; frontend: number };
@@ -16,6 +18,8 @@ interface ProfileToolbarProps {
 
 export function ProfileToolbar({
   locale,
+  eyebrow,
+  title,
   activeCategory,
   visibleCount,
   counts,
@@ -52,8 +56,8 @@ export function ProfileToolbar({
     <section id="top" className="toolbar" aria-label="Profile header and controls">
       <div className="toolbar-row">
         <div>
-          <p className="hero-eyebrow">{t.roleEyebrow}</p>
-          <h1 className="hero-title">Nguyễn Hoàng Dinh</h1>
+          <p className="hero-eyebrow">{eyebrow ?? t.roleEyebrow}</p>
+          <h1 className="hero-title">{title ?? 'Nguyễn Hoàng Dinh'}</h1>
         </div>
 
         <div className="toolbar-controls">

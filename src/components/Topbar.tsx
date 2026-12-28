@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CONTACT_EMAIL, NAV_ITEMS, UI_COPY } from '../data/portfolioData';
-import type { Locale, NavSectionId } from '../types/portfolio';
+import { NAV_ITEMS, UI_COPY } from '../data/portfolioData';
+import type { Locale, ViewTab } from '../types/portfolio';
 
 interface TopbarProps {
   locale: Locale;
   onChangeLocale: (next: Locale) => void;
-  activeNav: NavSectionId;
-  onSelectNav: (id: NavSectionId) => void;
+  activeTab: ViewTab;
+  onSelectTab: (tab: ViewTab) => void;
   isScrolled: boolean;
   scrollRatio: number;
   onOpenCmd: () => void;
@@ -15,15 +15,15 @@ interface TopbarProps {
 export function Topbar({
   locale,
   onChangeLocale,
-  activeNav,
-  onSelectNav,
+  activeTab,
+  onSelectTab,
   isScrolled,
   scrollRatio,
   onOpenCmd,
 }: TopbarProps) {
   const t = UI_COPY[locale];
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [hoveredNav, setHoveredNav] = useState<NavSectionId | null>(null);
+  const [hoveredTab, setHoveredTab] = useState<ViewTab | null>(null);
   const [indicatorStyle, setIndicatorStyle] = useState<{ width: number; x: number; opacity: number }>({
     width: 0,
     x: 0,
@@ -31,19 +31,19 @@ export function Topbar({
   });
 
   const navRef = useRef<HTMLElement | null>(null);
-  const linkRefs = useRef<Record<NavSectionId, HTMLAnchorElement | null>>({
-    top: null,
+  const linkRefs = useRef<Record<ViewTab, HTMLButtonElement | null>>({
+    overview: null,
     projects: null,
     stack: null,
-    'connect-sidebar': null,
+    connect: null,
   });
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
 
-  const measureIndicator = useCallback((targetId: NavSectionId) => {
+  const measureIndicator = useCallback((targetTab: ViewTab) => {
     if (typeof window === 'undefined' || window.innerWidth < 1024) return;
     const navEl = navRef.current;
-    const targetEl = linkRefs.current[targetId];
+    const targetEl = linkRefs.current[targetTab];
     if (!navEl || !targetEl) return;
     const navRect = navEl.getBoundingClientRect();
     const elRect = targetEl.getBoundingClientRect();
@@ -56,16 +56,16 @@ export function Topbar({
   }, []);
 
   useEffect(() => {
-    const target = hoveredNav ?? activeNav;
+    const target = hoveredTab ?? activeTab;
     const frame = window.requestAnimationFrame(() => measureIndicator(target));
     return () => window.cancelAnimationFrame(frame);
-  }, [activeNav, hoveredNav, locale, measureIndicator]);
+  }, [activeTab, hoveredTab, locale, measureIndicator]);
 
   useEffect(() => {
-    const onResize = () => measureIndicator(hoveredNav ?? activeNav);
+    const onResize = () => measureIndicator(hoveredTab ?? activeTab);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
-  }, [activeNav, hoveredNav, measureIndicator]);
+  }, [activeTab, hoveredTab, measureIndicator]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -85,12 +85,22 @@ export function Topbar({
     };
   }, [mobileOpen]);
 
+  const handleTabClick = (tab: ViewTab) => {
+    onSelectTab(tab);
+    setMobileOpen(false);
+  };
+
   return (
     <>
       <header id="site-topbar" className={`topbar${isScrolled ? ' is-scrolled' : ''}`}>
         <div className="topbar-inner">
           <div className="topbar-left">
-            <a className="brand" href="#top" aria-label="Nguyễn Hoàng Dinh home">
+            <button
+              type="button"
+              className="brand"
+              aria-label="Nguyễn Hoàng Dinh overview"
+              onClick={() => handleTabClick('overview')}
+            >
               <span className="brand-emblem" aria-hidden="true">
                 ND
               </span>
@@ -98,28 +108,30 @@ export function Topbar({
                 <span className="brand-name">NHĐ · DEV</span>
                 <span className="brand-sub">@nhdinhdev03</span>
               </span>
-            </a>
+            </button>
 
             <nav
               id="top-nav"
               ref={navRef}
               className="top-nav"
               aria-label="Primary navigation"
-              onMouseLeave={() => setHoveredNav(null)}
+              onMouseLeave={() => setHoveredTab(null)}
             >
               {NAV_ITEMS.map((item) => (
-                <a
+                <button
                   key={item.id}
                   ref={(el) => {
                     linkRefs.current[item.id] = el;
                   }}
-                  className={`top-nav-link${activeNav === item.id ? ' is-active' : ''}`}
-                  href={`#${item.id}`}
-                  onMouseEnter={() => setHoveredNav(item.id)}
-                  onClick={() => onSelectNav(item.id)}
+                  type="button"
+                  data-nav-tab={item.id}
+                  aria-current={activeTab === item.id ? 'page' : undefined}
+                  className={`top-nav-link${activeTab === item.id ? ' is-active' : ''}`}
+                  onMouseEnter={() => setHoveredTab(item.id)}
+                  onClick={() => handleTabClick(item.id)}
                 >
                   {item.label[locale]}
-                </a>
+                </button>
               ))}
               <span
                 id="nav-indicator"
@@ -218,9 +230,15 @@ export function Topbar({
               </svg>
             </button>
 
-            <a className="cta-pill" href={`mailto:${CONTACT_EMAIL}`}>
+            <button
+              id="topbar-contact-btn"
+              type="button"
+              className="cta-pill"
+              aria-pressed={activeTab === 'connect'}
+              onClick={() => handleTabClick('connect')}
+            >
               <span>{t.contact}</span>
-            </a>
+            </button>
           </div>
         </div>
         <div
@@ -238,17 +256,15 @@ export function Topbar({
         aria-label="Mobile navigation"
       >
         {NAV_ITEMS.map((item) => (
-          <a
+          <button
             key={item.id}
-            className={`mobile-nav-link${activeNav === item.id ? ' is-active' : ''}`}
-            href={`#${item.id}`}
-            onClick={() => {
-              onSelectNav(item.id);
-              setMobileOpen(false);
-            }}
+            type="button"
+            className={`mobile-nav-link${activeTab === item.id ? ' is-active' : ''}`}
+            aria-current={activeTab === item.id ? 'page' : undefined}
+            onClick={() => handleTabClick(item.id)}
           >
             {item.label[locale]}
-          </a>
+          </button>
         ))}
       </nav>
     </>

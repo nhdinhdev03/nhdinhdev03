@@ -4,7 +4,7 @@ export type ProjectCategory = 'all' | 'backend' | 'frontend';
 
 export type ProjectSortMode = 'featured' | 'az' | 'stack';
 
-export type NavSectionId = 'top' | 'projects' | 'stack' | 'connect-sidebar';
+export type ViewTab = 'overview' | 'projects' | 'stack' | 'connect';
 
 export interface LocalizedText {
   en: string;

@@ -1,22 +1,22 @@
 import type {
   ConnectItem,
   Locale,
-  NavSectionId,
   ProjectItem,
   StackDomain,
   StackRankItem,
   TrackStage,
+  ViewTab,
 } from '../types/portfolio';
 
 export const GITHUB_USERNAME = 'nhdinhdev03';
 export const CONTACT_EMAIL = 'nhdinh.dev03@gmail.com';
 export const GITHUB_PROFILE_URL = 'https://github.com/nhdinhdev03';
 
-export const NAV_ITEMS: Array<{ id: NavSectionId; label: Record<Locale, string> }> = [
-  { id: 'top', label: { en: 'Overview', vi: 'Tổng quan' } },
+export const NAV_ITEMS: Array<{ id: ViewTab; label: Record<Locale, string> }> = [
+  { id: 'overview', label: { en: 'Overview', vi: 'Tổng quan' } },
   { id: 'projects', label: { en: 'Projects', vi: 'Dự án' } },
   { id: 'stack', label: { en: 'Tech Stack', vi: 'Kỹ năng' } },
-  { id: 'connect-sidebar', label: { en: 'Connect', vi: 'Kết nối' } },
+  { id: 'connect', label: { en: 'Connect', vi: 'Kết nối' } },
 ];
 
 export const TRACK_STAGES: TrackStage[] = [
@@ -431,6 +431,40 @@ export const UI_COPY = {
     backToTop: '↑ Top',
     syncStatic: 'Static + TS Ready',
     syncLive: 'GitHub API Synced',
+    projectsViewEyebrow: 'Portfolio Catalog · Open Source & Web Apps',
+    projectsViewTitle: 'Selected Projects',
+    stackViewEyebrow: 'Engineering Matrix · Skills & Architecture',
+    stackViewTitle: 'Tech Stack & Capabilities',
+    connectViewEyebrow: 'Direct Contact · Available for Roles & Collaborations',
+    connectViewTitle: 'Connect & Inquiries',
+    sendEmail: 'Send Email',
+    browseProjectsBtn: 'Browse Matching Projects',
+    stackSummaryHeading: 'Core Delivery Pillars',
+    stackPillars: [
+      {
+        code: 'API',
+        title: 'Backend Engineering',
+        desc: 'Spring Boot 3 starters, REST APIs, stateless JWT + RBAC authentication, OTP workflows, and SQL / N+1 profiling.',
+      },
+      {
+        code: 'SPA',
+        title: 'Frontend Architecture',
+        desc: 'React, TypeScript, Angular, Vite, responsive LoL-inspired UI precision, accessible keyboard flows, and GPU-smooth CSS.',
+      },
+      {
+        code: 'OPS',
+        title: 'Delivery & Tooling',
+        desc: 'Maven, SQL Server, MySQL, Swagger/OpenAPI docs, automated GitHub Actions CI/CD, and clean modular TypeScript.',
+      },
+    ],
+    connectBio:
+      'Open to Full-Stack / Backend Software Engineer roles, freelance product engineering, and live walkthroughs of private full-stack systems (e-commerce & ticketing platforms).',
+    quickChannelsHeading: 'Direct Channels',
+    availabilityLabel: 'Availability',
+    availabilityVal: 'Open · Immediate / Remote or Hybrid',
+    timezoneLabel: 'Local Time',
+    focusLabel: 'Primary Focus',
+    focusVal: 'Java Spring Boot · React · TypeScript',
   },
   vi: {
     skip: 'Bỏ qua đến nội dung chính',
@@ -492,5 +526,39 @@ export const UI_COPY = {
     backToTop: '↑ Lên đầu',
     syncStatic: 'React + TS Sẵn sàng',
     syncLive: 'Đã đồng bộ GitHub',
+    projectsViewEyebrow: 'Danh mục Dự án · Mã nguồn mở & Web App',
+    projectsViewTitle: 'Dự án Tiêu biểu',
+    stackViewEyebrow: 'Ma trận Kỹ năng · Công nghệ & Kiến trúc',
+    stackViewTitle: 'Năng lực Kỹ thuật',
+    connectViewEyebrow: 'Liên hệ Trực tiếp · Sẵn sàng Hợp tác & Tuyển dụng',
+    connectViewTitle: 'Kết nối & Trao đổi',
+    sendEmail: 'Gửi Email Ngay',
+    browseProjectsBtn: 'Xem Dự án Tương ứng',
+    stackSummaryHeading: 'Trụ cột Triển khai Hệ thống',
+    stackPillars: [
+      {
+        code: 'API',
+        title: 'Kiến trúc Backend',
+        desc: 'Spring Boot 3 Starter, REST API, bảo mật JWT + RBAC phi trạng thái, xác thực OTP và phân tích truy vấn SQL / N+1.',
+      },
+      {
+        code: 'SPA',
+        title: 'Giao diện Frontend',
+        desc: 'React, TypeScript, Angular, Vite, bố cục responsive chính xác, hỗ trợ phím tắt đầy đủ và hiệu ứng CSS tối ưu GPU.',
+      },
+      {
+        code: 'OPS',
+        title: 'Dữ liệu & CI/CD',
+        desc: 'Maven, SQL Server, MySQL, tài liệu Swagger/OpenAPI, quy trình GitHub Actions tự động hóa build và triển khai.',
+      },
+    ],
+    connectBio:
+      'Sẵn sàng cho các vị trí Full-Stack / Backend Developer, hợp tác phát triển sản phẩm web và demo trực tiếp các hệ thống full-stack riêng tư (thương mại điện tử & đặt vé).',
+    quickChannelsHeading: 'Kênh Liên hệ Trực tiếp',
+    availabilityLabel: 'Trạng thái',
+    availabilityVal: 'Sẵn sàng · Toàn thời gian / Freelance',
+    timezoneLabel: 'Múi giờ',
+    focusLabel: 'Trọng tâm',
+    focusVal: 'Java Spring Boot · React · TypeScript',
   },
 } as const;

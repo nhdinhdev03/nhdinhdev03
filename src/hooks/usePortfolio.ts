@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GITHUB_USERNAME } from '../data/portfolioData';
-import type { GitHubRepoTelemetry, Locale, NavSectionId } from '../types/portfolio';
+import type { GitHubRepoTelemetry, Locale, ViewTab } from '../types/portfolio';
 
 export function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState<boolean>(() => {
@@ -153,43 +153,75 @@ export function useGitHubTelemetry(): GitHubRepoTelemetry {
   return telemetry;
 }
 
-export function useScrollSpy(navLockUntilRef: React.MutableRefObject<number>) {
+const VALID_TABS: readonly ViewTab[] = ['overview', 'projects', 'stack', 'connect'];
+
+function resolveInitialTab(): ViewTab {
+  if (typeof window === 'undefined') return 'overview';
+  const params = new URLSearchParams(window.location.search);
+  const qTab = params.get('view');
+  if (qTab && VALID_TABS.includes(qTab as ViewTab)) {
+    return qTab as ViewTab;
+  }
+  const hash = window.location.hash.replace(/^#/, '');
+  if (hash === 'projects') return 'projects';
+  if (hash === 'stack') return 'stack';
+  if (hash === 'connect' || hash === 'connect-sidebar') return 'connect';
+  return 'overview';
+}
+
+export function useViewRouter(reducedMotion: boolean) {
+  const [activeTab, setActiveTab] = useState<ViewTab>(() => resolveInitialTab());
   const [isScrolled, setIsScrolled] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [scrollRatio, setScrollRatio] = useState(0);
-  const [activeNav, setActiveNav] = useState<NavSectionId>('top');
+
+  // Normalize any legacy #hash URL on mount into clean query URL without '#'
+  useEffect(() => {
+    if (window.location.hash) {
+      const url = new URL(window.location.href);
+      url.hash = '';
+      if (activeTab === 'overview') {
+        url.searchParams.delete('view');
+      } else {
+        url.searchParams.set('view', activeTab);
+      }
+      window.history.replaceState({ tab: activeTab }, '', url.toString());
+    }
+  }, []);
+
+  const navigateTab = useCallback(
+    (nextTab: ViewTab) => {
+      setActiveTab(nextTab);
+      const url = new URL(window.location.href);
+      url.hash = '';
+      if (nextTab === 'overview') {
+        url.searchParams.delete('view');
+      } else {
+        url.searchParams.set('view', nextTab);
+      }
+      window.history.pushState({ tab: nextTab }, '', url.toString());
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    },
+    [reducedMotion]
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveTab(resolveInitialTab());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     let ticking = false;
 
-    const detectActiveSection = (y: number): NavSectionId => {
-      if (y < 140) return 'top';
-      const stackEl = document.getElementById('stack');
-      const projectsEl = document.getElementById('projects');
-      const connectEl = document.getElementById('connect-sidebar');
-
-      if (window.innerWidth < 1024 && connectEl && connectEl.getBoundingClientRect().top <= 240) {
-        return 'connect-sidebar';
-      }
-      if (stackEl && stackEl.getBoundingClientRect().top <= 240) {
-        return 'stack';
-      }
-      if (projectsEl && projectsEl.getBoundingClientRect().top <= 240) {
-        return 'projects';
-      }
-      return 'top';
-    };
-
     const update = () => {
       const y = window.scrollY || window.pageYOffset || 0;
       setIsScrolled(y > 12);
-      setShowBackToTop(y > 420);
+      setShowBackToTop(y > 320);
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       setScrollRatio(Math.min(1, Math.max(0, y / max)));
-
-      if (Date.now() > navLockUntilRef.current) {
-        setActiveNav(detectActiveSection(y));
-      }
       ticking = false;
     };
 
@@ -203,7 +235,7 @@ export function useScrollSpy(navLockUntilRef: React.MutableRefObject<number>) {
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [navLockUntilRef]);
+  }, [activeTab]);
 
-  return { isScrolled, showBackToTop, scrollRatio, activeNav, setActiveNav };
+  return { activeTab, navigateTab, isScrolled, showBackToTop, scrollRatio };
 }

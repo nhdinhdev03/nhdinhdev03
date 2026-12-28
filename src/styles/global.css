@@ -130,6 +130,10 @@
   transition: color 180ms var(--ease-std), background-color 180ms var(--ease-std);
 }
 
+.brand {
+  text-align: left;
+}
+
 .top-nav-link:hover,
 .top-nav-link.is-active {
   color: var(--text-primary);
@@ -525,6 +529,47 @@
 .main-column {
   min-width: 0;
   order: -1;
+}
+
+.view-stage {
+  animation: cardReveal 220ms var(--ease-std) both;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.connect-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.connect-card {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--r-xs);
+  text-align: left;
+  transition: border-color 180ms var(--ease-std), background-color 180ms var(--ease-std), transform 180ms var(--ease-std);
+}
+
+.connect-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-card-inner);
+  transform: translateY(-1px);
+}
+
+.connect-card-meta {
+  min-width: 0;
 }
 
 .toolbar-row {
@@ -1874,6 +1919,14 @@
 
   .stack-matrix {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pillar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .connect-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
