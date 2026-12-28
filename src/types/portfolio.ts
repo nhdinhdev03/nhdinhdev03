@@ -12,7 +12,7 @@ export interface LocalizedText {
 }
 
 export interface ProjectItem {
-  id: 'apistudio' | 'jwtauth' | 'qrstudio' | 'confession';
+  id: 'apistudio' | 'jwtauth' | 'downloader' | 'qrstudio' | 'confession';
   repoName: string;
   category: Exclude<ProjectCategory, 'all'>;
   featured?: boolean;

@@ -1,12 +1,12 @@
 <div align="center">
-  <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=4" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=4" /><img width="100%" src="./assets/hero-dark.svg?v=4" alt="Nguyễn Hoàng Dinh — Full-Stack Developer & Digital Product Engineer" /></picture></a>
+  <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=5" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=5" /><img width="100%" src="./assets/hero-dark.svg?v=5" alt="Nguyễn Hoàng Dinh — Full-Stack Developer & Digital Product Engineer" /></picture></a>
 </div>
 
 <p align="center">
   <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Live_Portfolio-nhdinhdev03.github.io-0969DA?style=flat-square&logo=googlechrome&logoColor=white" alt="Open Live Portfolio" /></a>
   <a href="https://nhdinhdev03.github.io/spring-api-studio/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Flagship_Starter-Spring_API_Studio-16A34A?style=flat-square&logo=springboot&logoColor=white" alt="Spring API Studio Live Site" /></a>
   <a href="mailto:nhdinh.dev03@gmail.com"><img src="https://img.shields.io/badge/Email-nhdinh.dev03%40gmail.com-1F2328?style=flat-square&logo=gmail&logoColor=white" alt="Email nhdinh.dev03@gmail.com" /></a>
-  <a href="https://github.com/nhdinhdev03?tab=repositories" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Repositories-5_Public-0F172A?style=flat-square&logo=github&logoColor=white" alt="5 Public Repositories" /></a>
+  <a href="https://github.com/nhdinhdev03?tab=repositories" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Repositories-6_Public-0F172A?style=flat-square&logo=github&logoColor=white" alt="6 Public Repositories" /></a>
 </p>
 
 ---
@@ -34,6 +34,7 @@
 </p>
 
 <p align="center">
+  Also open-sourced: <a href="https://github.com/nhdinhdev03/social-video-downloader" target="_blank" rel="noopener noreferrer"><strong>Social Video Downloader</strong></a> (React · Spring Boot · yt-dlp · <a href="https://download-video-teal.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo</a>) · Portfolio built with <strong>React 19 + TypeScript + Vite + GitHub Actions CI/CD</strong>.<br/>
   <sub>Additional private full-stack systems (e-commerce &amp; event ticketing platforms) are available for live walkthroughs upon request.</sub>
 </p>
 

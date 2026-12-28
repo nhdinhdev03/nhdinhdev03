@@ -280,6 +280,12 @@ export function App() {
         run: () => window.open('https://nhdinhdev03.github.io/spring-api-studio/', '_blank', 'noopener'),
       },
       {
+        id: 'ext-downloader',
+        label: locale === 'vi' ? 'Mở Live Demo Social Video Downloader' : 'Open Social Video Downloader Live Demo',
+        meta: 'External',
+        run: () => window.open('https://download-video-teal.vercel.app', '_blank', 'noopener'),
+      },
+      {
         id: 'ext-github',
         label: locale === 'vi' ? 'Mở Hồ sơ GitHub (@nhdinhdev03)' : 'Open GitHub Profile (@nhdinhdev03)',
         meta: 'External',

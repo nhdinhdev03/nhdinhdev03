@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ts linguist-detectable=true
+*.tsx linguist-detectable=true
+*.css linguist-detectable=true
+*.html linguist-detectable=true
+assets/** linguist-documentation
