@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=5" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=5" /><img width="100%" src="./assets/hero-dark.svg?v=5" alt="Nguyễn Hoàng Dinh — Full-Stack Developer &amp; Digital Product Engineer" /></picture></a>
+  <a href="https://nhdinhdev03.github.io/nhdinhdev03/" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=5" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=5" /><img width="100%" src="./assets/hero-dark.svg?v=5" alt="Nguyen Hoang Dinh — Full-Stack Developer &amp; Digital Product Engineer" /></picture></a>
 </div>
 
 <p align="center">
