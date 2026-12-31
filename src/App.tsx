@@ -83,7 +83,7 @@ export function App() {
 
     const list = PROJECTS.filter((p) => {
       if (activeCategory !== 'all' && p.category !== activeCategory) return false;
-      if (liveDemoOnly && !p.hasLiveDemo) return false;
+      if (liveDemoOnly && !p.demoUrl) return false;
       if (!q) return true;
       const haystack = [
         p.title,
@@ -283,18 +283,16 @@ export function App() {
         meta: locale === 'vi' ? 'Dự án' : 'Project',
         run: () => setInspectProjectId(p.id),
       })),
-      {
-        id: 'ext-apistudio',
-        label: locale === 'vi' ? 'Mở Live Site Spring API Studio' : 'Open Spring API Studio Live Site',
-        meta: 'External',
-        run: () => window.open('https://nhdinhdev03.github.io/spring-api-studio/', '_blank', 'noopener'),
-      },
-      {
-        id: 'ext-downloader',
-        label: locale === 'vi' ? 'Mở Live Demo Social Video Downloader' : 'Open Social Video Downloader Live Demo',
-        meta: 'External',
-        run: () => window.open('https://download-video-teal.vercel.app', '_blank', 'noopener'),
-      },
+      ...PROJECTS.flatMap(({ id, title, demoUrl }) =>
+        demoUrl
+          ? [{
+              id: `ext-${id}`,
+              label: locale === 'vi' ? `Mở demo ${title}` : `Open ${title} demo`,
+              meta: 'External',
+              run: () => window.open(demoUrl, '_blank', 'noopener'),
+            }]
+          : []
+      ),
       {
         id: 'ext-github',
         label: locale === 'vi' ? 'Mở Hồ sơ GitHub (@nhdinhdev03)' : 'Open GitHub Profile (@nhdinhdev03)',
@@ -309,19 +307,20 @@ export function App() {
     ? `${t.filtered} "${searchQuery.trim()}" · ${filteredProjects.length} / ${PROJECTS.length}`
     : `${t.showing} ${filteredProjects.length} / ${PROJECTS.length}`;
 
+  const ProjectsHeading = activeTab === 'projects' ? 'h1' : 'h2';
   const projectsSection = (
     <section id="projects" className="group-block" aria-labelledby="projects-heading">
       <div className="group-header">
-        <h2 id="projects-heading" className="group-title">
+        <ProjectsHeading id="projects-heading" className="group-title">
           {t.selectedProjects}
-        </h2>
+        </ProjectsHeading>
 
         <div className="group-meta-row">
-          <span id="visible-label" className="group-meta tabular">
+          <span id="visible-label" className="group-meta tabular" role="status">
             {countText}
           </span>
 
-          <div className="sort-pill-group" role="group" aria-label="Sort projects">
+          <div className="sort-pill-group" role="group" aria-label={locale === 'vi' ? 'Sắp xếp dự án' : 'Sort projects'}>
             <button
               type="button"
               className="sort-pill-btn"
@@ -350,6 +349,17 @@ export function App() {
         </div>
       </div>
 
+      <ProfileToolbar
+        locale={locale}
+        activeCategory={activeCategory}
+        counts={categoryCounts}
+        showAllDetails={showAllDetails}
+        liveDemoOnly={liveDemoOnly}
+        onSelectCategory={setActiveCategory}
+        onToggleDetailsAll={() => setShowAllDetails((prev) => !prev)}
+        onToggleLiveDemoOnly={() => setLiveDemoOnly((prev) => !prev)}
+      />
+
       <div className="project-search-bar">
         <svg
           width="15"
@@ -371,7 +381,7 @@ export function App() {
           className="project-search-input"
           type="search"
           placeholder={t.searchPlaceholder}
-          aria-label="Filter projects by keyword or technology"
+          aria-label={t.searchPlaceholder}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
@@ -438,18 +448,6 @@ export function App() {
         <main id="main" className="main-column">
           {activeTab === 'overview' && (
             <div key="overview" className="view-stage">
-              <ProfileToolbar
-                locale={locale}
-                activeCategory={activeCategory}
-                visibleCount={filteredProjects.length}
-                counts={categoryCounts}
-                showAllDetails={showAllDetails}
-                liveDemoOnly={liveDemoOnly}
-                onSelectCategory={setActiveCategory}
-                onToggleDetailsAll={() => setShowAllDetails((prev) => !prev)}
-                onToggleLiveDemoOnly={() => setLiveDemoOnly((prev) => !prev)}
-              />
-
               <ProfileOverview
                 locale={locale}
                 copyStatus={statusMessage}
@@ -469,20 +467,6 @@ export function App() {
 
           {activeTab === 'projects' && (
             <div key="projects" className="view-stage">
-              <ProfileToolbar
-                locale={locale}
-                eyebrow={t.projectsViewEyebrow}
-                title={t.projectsViewTitle}
-                activeCategory={activeCategory}
-                visibleCount={filteredProjects.length}
-                counts={categoryCounts}
-                showAllDetails={showAllDetails}
-                liveDemoOnly={liveDemoOnly}
-                onSelectCategory={setActiveCategory}
-                onToggleDetailsAll={() => setShowAllDetails((prev) => !prev)}
-                onToggleLiveDemoOnly={() => setLiveDemoOnly((prev) => !prev)}
-              />
-
               {projectsSection}
             </div>
           )}

@@ -47,11 +47,12 @@ export function ProjectCard({
             className="play-btn"
             type="button"
             data-inspect={project.id}
-            aria-label={`Inspect ${project.title} architecture`}
+            aria-label={`${t.inspectDetails} — ${project.title}`}
+            title={t.inspectDetails}
             onClick={() => onInspect(project.id)}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5v14l11-7z" />
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+              <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5" />
             </svg>
           </button>
         </div>
@@ -65,7 +66,7 @@ export function ProjectCard({
                 </a>
               </h3>
               {project.featured && <span className="gold-tag">{t.featuredTag}</span>}
-              {project.hasLiveDemo && <span className="live-demo-tag">Live</span>}
+              {project.demoUrl && <span className="live-demo-tag">Live</span>}
             </div>
             <p className="project-desc">{project.shortDesc[locale]}</p>
           </div>
@@ -78,7 +79,7 @@ export function ProjectCard({
         </div>
       </div>
 
-      <div className={`match-details-drawer${detailsOpen ? ' is-open' : ''}`}>
+      <div inert={!detailsOpen} className={`match-details-drawer${detailsOpen ? ' is-open' : ''}`}>
         <div className="match-details-inner">
           <ul className="detail-bullets">
             {project.highlights[locale].map((line, i) => (

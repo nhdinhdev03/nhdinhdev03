@@ -1,18 +1,28 @@
 <!doctype html>
-<html lang="en" data-theme="lol">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        background: #080f1b;
+        color: #f4f8ff;
+        margin: 0;
+      }
+      #root > main a {
+        color: #64e7fc;
+      }
+    </style>
     <title>Nguyễn Hoàng Dinh — Full-Stack Developer Profile</title>
     <meta
       name="description"
       content="Nguyễn Hoàng Dinh (@nhdinhdev03) — Full-Stack Developer & Digital Product Engineer. Java, Spring Boot, React, Angular, TypeScript."
     />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#080f1b" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1c1c' stroke='%2310e4f9' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%2310e4f9' font-family='sans-serif' font-size='13' font-weight='700'%3END%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23142237'/%3E%3Ctext x='20' y='25' text-anchor='middle' fill='%2364e7fc' font-family='sans-serif' font-size='14' font-weight='700'%3ENHD%3C/text%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,45 +31,23 @@
       rel="stylesheet"
     />
   </head>
-  <body style="background-color: #050505; color: #ffffff; margin: 0;">
+  <body>
     <div id="root">
-      <div
-        id="boot-fallback"
-        style="opacity: 0; transition: opacity 220ms ease; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"
+      <main
+        style="
+          max-width: 36rem;
+          margin: 12vh auto;
+          padding: 1.5rem;
+          font-family: system-ui, sans-serif;
+        "
       >
-        <div style="max-width: 540px; width: 100%; background: #1c1c1c; border: 1px solid #303030; border-radius: 6px; padding: 24px;">
-          <p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #10e4f9;">
-            GitHub Pages Setup Required
-          </p>
-          <h1 style="margin: 0 0 10px; font-size: 20px; font-weight: 700; color: #ffffff;">
-            Nguyễn Hoàng Dinh (@nhdinhdev03)
-          </h1>
-          <p style="margin: 0 0 16px; font-size: 13.5px; line-height: 1.55; color: #a3a3a3;">
-            Repository đang dùng React + TypeScript + Vite. Hiện GitHub Pages vẫn đang deploy trực tiếp từ nhánh <code>main</code> (thay vì bản build của GitHub Actions), vui lòng đổi <strong>Settings → Pages → Source</strong> sang <strong>GitHub Actions</strong>.
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a
-              href="https://github.com/nhdinhdev03/nhdinhdev03/settings/pages"
-              style="display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 999px; background: #10e4f9; color: #050505; font-size: 12px; font-weight: 700; text-decoration: none; text-transform: uppercase;"
-            >
-              Mở Settings → Pages ↗
-            </a>
-            <a
-              href="https://github.com/nhdinhdev03/nhdinhdev03/actions"
-              style="display: inline-flex; align-items: center; padding: 10px 14px; border-radius: 4px; background: #262626; border: 1px solid #303030; color: #ffffff; font-size: 12.5px; font-weight: 700; text-decoration: none;"
-            >
-              Xem GitHub Actions
-            </a>
-          </div>
-        </div>
-      </div>
+        <h1>Nguyễn Hoàng Dinh</h1>
+        <p>Full-Stack Developer · Vietnam (UTC+7)</p>
+        <p>Java · Spring Boot · React · TypeScript</p>
+        <a href="https://github.com/nhdinhdev03">GitHub</a> ·
+        <a href="mailto:nhdinh.dev03@gmail.com">nhdinh.dev03@gmail.com</a>
+      </main>
     </div>
-    <script>
-      window.setTimeout(function () {
-        var el = document.getElementById('boot-fallback');
-        if (el) el.style.opacity = '1';
-      }, 1400);
-    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

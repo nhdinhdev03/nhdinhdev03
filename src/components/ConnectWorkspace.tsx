@@ -92,7 +92,7 @@ export function ConnectWorkspace({
         <div className="connect-grid">
           {CONNECT_ITEMS.map((item) => {
             const handleText =
-              item.id === 'github'
+              item.id === 'github' && telemetry.publicReposCount !== null
                 ? locale === 'vi'
                   ? `@nhdinhdev03 · ${telemetry.publicReposCount} repo công khai`
                   : `@nhdinhdev03 · ${telemetry.publicReposCount} public repos`

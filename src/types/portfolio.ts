@@ -16,7 +16,6 @@ export interface ProjectItem {
   repoName: string;
   category: Exclude<ProjectCategory, 'all'>;
   featured?: boolean;
-  hasLiveDemo?: boolean;
   title: string;
   modalCategory: LocalizedText;
   shortDesc: LocalizedText;
@@ -79,7 +78,7 @@ export interface ConnectItem {
 }
 
 export interface GitHubRepoTelemetry {
-  publicReposCount: number;
+  publicReposCount: number | null;
   starsByRepo: Record<string, number>;
   updatedByRepo: Record<string, string>;
   languageByRepo: Record<string, string>;

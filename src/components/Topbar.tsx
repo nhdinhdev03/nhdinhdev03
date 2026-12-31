@@ -102,7 +102,7 @@ export function Topbar({
               onClick={() => handleTabClick('overview')}
             >
               <span className="brand-emblem" aria-hidden="true">
-                ND
+                NHD
               </span>
               <span className="brand-text">
                 <span className="brand-name">NHD · DEV</span>

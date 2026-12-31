@@ -97,7 +97,7 @@ interface RawGitHubRepo {
 
 export function useGitHubTelemetry(): GitHubRepoTelemetry {
   const [telemetry, setTelemetry] = useState<GitHubRepoTelemetry>({
-    publicReposCount: 6,
+    publicReposCount: null,
     starsByRepo: {},
     updatedByRepo: {},
     languageByRepo: {},

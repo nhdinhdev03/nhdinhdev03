@@ -11,29 +11,17 @@ export function ProfileOverview({ locale, copyStatus, onCopyEmail }: ProfileOver
   const t = UI_COPY[locale];
 
   return (
-    <section className="profile-strip" aria-label="About Nguyễn Hoàng Dinh">
-      <p className="profile-bio">
-        {t.bioHtmlLead}
-        <strong>Java &amp; Spring Boot 3</strong>
-        {t.bioHtmlMid}
-        <strong>React, Angular &amp; TypeScript</strong>
-        {t.bioHtmlTail}
-      </p>
-
-      <div className="profile-kpi-row">
-        <div className="profile-kpi">
-          <span className="profile-kpi-label">{t.kpiRoleLabel}</span>
-          <span className="profile-kpi-val">{t.kpiRoleVal}</span>
-        </div>
-        <div className="profile-kpi">
-          <span className="profile-kpi-label">{t.kpiStackLabel}</span>
-          <span className="profile-kpi-val">{t.kpiStackVal}</span>
-        </div>
-        <div className="profile-kpi">
-          <span className="profile-kpi-label">{t.kpiLocationLabel}</span>
-          <span className="profile-kpi-val">{t.kpiLocationVal}</span>
-        </div>
+    <section id="top" className="profile-strip profile-hero" aria-labelledby="profile-title">
+      <div>
+        <p className="hero-eyebrow">{t.roleEyebrow}</p>
+        <h1 id="profile-title" className="hero-title">Nguyễn Hoàng Dinh</h1>
       </div>
+
+      <p className="profile-bio">{t.bio}</p>
+      <p className="profile-location">
+        <span className="live-dot" aria-hidden="true" />
+        {t.availability} · {t.location}
+      </p>
 
       <div className="profile-quick-actions">
         <button id="hero-copy-email" className="btn-surface" type="button" onClick={onCopyEmail}>

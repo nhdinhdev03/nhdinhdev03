@@ -1,4 +1,4 @@
-import { TRACK_STAGES, UI_COPY } from '../data/portfolioData';
+import { GITHUB_PROFILE_URL, TRACK_STAGES, UI_COPY } from '../data/portfolioData';
 import type { GitHubRepoTelemetry, Locale, ProjectCategory } from '../types/portfolio';
 
 interface DeveloperTrackSidebarProps {
@@ -40,12 +40,6 @@ export function DeveloperTrackSidebar({
         <ol className="timeline-list">
           {TRACK_STAGES.map((stage) => {
             const isCurrent = activeCategory === stage.filter;
-            const titleText =
-              stage.filter === 'all'
-                ? locale === 'vi'
-                  ? `${telemetry.publicReposCount} Repository công khai`
-                  : `${telemetry.publicReposCount} Public Repositories`
-                : stage.title[locale];
 
             return (
               <li
@@ -62,7 +56,7 @@ export function DeveloperTrackSidebar({
                 >
                   <span>
                     <span className="timeline-item-eyebrow">{stage.eyebrow[locale]}</span>
-                    <span className="timeline-item-title">{titleText}</span>
+                    <span className="timeline-item-title">{stage.title[locale]}</span>
                     <span id={stage.isLiveClock ? 'local-time' : undefined} className="timeline-item-sub">
                       {stage.isLiveClock ? clockText : stage.sub[locale]}
                     </span>
@@ -76,13 +70,15 @@ export function DeveloperTrackSidebar({
           })}
         </ol>
 
-        <div className="sidebar-sync-bar" title="Source architecture & GitHub API telemetry">
-          <span className="sidebar-sync-status">
-            <span className="sidebar-sync-dot" aria-hidden="true" />
-            <span>{telemetry.source === 'live' ? t.syncLive : t.syncStatic}</span>
-          </span>
-          <span className="tabular">{telemetry.publicReposCount} repos</span>
-        </div>
+        <a
+          className="sidebar-sync-bar"
+          href={`${GITHUB_PROFILE_URL}?tab=repositories`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{t.repositories} ↗</span>
+          {telemetry.publicReposCount !== null && <span className="tabular">{telemetry.publicReposCount} repos</span>}
+        </a>
       </div>
     </aside>
   );

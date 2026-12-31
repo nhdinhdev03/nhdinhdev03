@@ -30,7 +30,6 @@ export function RightSidebar({
             <h2 id="power-heading" className="rank-title">
               {t.powerRankings}
             </h2>
-            <span className="rank-sub">v2026</span>
           </div>
 
           <ol className="rank-list">
@@ -68,7 +67,7 @@ export function RightSidebar({
             <div className="connect-list">
               {CONNECT_ITEMS.map((item) => {
                 const handleText =
-                  item.id === 'github'
+                  item.id === 'github' && telemetry.publicReposCount !== null
                     ? locale === 'vi'
                       ? `@nhdinhdev03 · ${telemetry.publicReposCount} repo công khai`
                       : `@nhdinhdev03 · ${telemetry.publicReposCount} public repos`
