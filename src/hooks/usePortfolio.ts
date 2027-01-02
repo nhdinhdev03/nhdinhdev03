@@ -95,17 +95,36 @@ interface RawGitHubRepo {
   language: string | null;
 }
 
+const TELEMETRY_CACHE_KEY = 'nhd_github_telemetry_v1';
+const TELEMETRY_TTL_MS = 15 * 60 * 1000;
+
+function readCachedTelemetry(): GitHubRepoTelemetry | null {
+  try {
+    const raw = window.sessionStorage.getItem(TELEMETRY_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { savedAt: number; data: GitHubRepoTelemetry };
+    if (Date.now() - parsed.savedAt > TELEMETRY_TTL_MS) return null;
+    return parsed.data;
+  } catch {
+    return null;
+  }
+}
+
 export function useGitHubTelemetry(): GitHubRepoTelemetry {
-  const [telemetry, setTelemetry] = useState<GitHubRepoTelemetry>({
-    publicReposCount: null,
-    starsByRepo: {},
-    updatedByRepo: {},
-    languageByRepo: {},
-    syncedAt: null,
-    source: 'static',
-  });
+  const [telemetry, setTelemetry] = useState<GitHubRepoTelemetry>(
+    () =>
+      readCachedTelemetry() ?? {
+        publicReposCount: null,
+        starsByRepo: {},
+        updatedByRepo: {},
+        languageByRepo: {},
+        syncedAt: null,
+        source: 'static',
+      }
+  );
 
   useEffect(() => {
+    if (readCachedTelemetry()) return;
     const controller = new AbortController();
 
     async function fetchRepos() {
@@ -133,14 +152,23 @@ export function useGitHubTelemetry(): GitHubRepoTelemetry {
           }
         }
 
-        setTelemetry({
+        const nextData: GitHubRepoTelemetry = {
           publicReposCount: repos.length,
           starsByRepo,
           updatedByRepo,
           languageByRepo,
           syncedAt: new Date().toISOString(),
           source: 'live',
-        });
+        };
+        setTelemetry(nextData);
+        try {
+          window.sessionStorage.setItem(
+            TELEMETRY_CACHE_KEY,
+            JSON.stringify({ savedAt: Date.now(), data: nextData })
+          );
+        } catch {
+          // Ignore storage quota errors
+        }
       } catch {
         // Silent fallback to curated static telemetry
       }

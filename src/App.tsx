@@ -1,15 +1,21 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CommandPaletteModal, type CommandEntry } from './components/CommandPaletteModal';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { CommandEntry } from './components/CommandPaletteModal';
 import { ConnectWorkspace } from './components/ConnectWorkspace';
 import { DeveloperTrackSidebar } from './components/DeveloperTrackSidebar';
 import { EngineeringStack } from './components/EngineeringStack';
 import { ProfileOverview } from './components/ProfileOverview';
 import { ProfileToolbar } from './components/ProfileToolbar';
 import { ProjectCard } from './components/ProjectCard';
-import { ProjectModal } from './components/ProjectModal';
 import { RightSidebar } from './components/RightSidebar';
 import { StackWorkspace } from './components/StackWorkspace';
 import { Topbar } from './components/Topbar';
+
+const ProjectModal = lazy(() =>
+  import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
+const CommandPaletteModal = lazy(() =>
+  import('./components/CommandPaletteModal').then((m) => ({ default: m.CommandPaletteModal }))
+);
 import { CONTACT_EMAIL, GITHUB_PROFILE_URL, PROJECTS, UI_COPY } from './data/portfolioData';
 import {
   useGitHubTelemetry,
@@ -42,7 +48,19 @@ export function App() {
   const [showAllDetails, setShowAllDetails] = useState<boolean>(false);
   const [highlightedDomain, setHighlightedDomain] = useState<StackDomain['id'] | null>(null);
   const [inspectProjectId, setInspectProjectId] = useState<ProjectItem['id'] | null>(null);
+  const [projectModalLoaded, setProjectModalLoaded] = useState<boolean>(false);
   const [cmdOpen, setCmdOpen] = useState<boolean>(false);
+  const [cmdLoaded, setCmdLoaded] = useState<boolean>(false);
+
+  const openProjectModal = useCallback((id: ProjectItem['id']) => {
+    setProjectModalLoaded(true);
+    setInspectProjectId(id);
+  }, []);
+
+  const openCmdPalette = useCallback(() => {
+    setCmdLoaded(true);
+    setCmdOpen(true);
+  }, []);
 
   const highlightTimerRef = useRef<number | null>(null);
 
@@ -193,6 +211,7 @@ export function App() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setInspectProjectId(null);
+        setCmdLoaded(true);
         setCmdOpen((prev) => !prev);
       }
     };
@@ -281,7 +300,7 @@ export function App() {
         id: `inspect-${p.id}`,
         label: `${locale === 'vi' ? 'Xem kiến trúc' : 'Inspect'}: ${p.title}`,
         meta: locale === 'vi' ? 'Dự án' : 'Project',
-        run: () => setInspectProjectId(p.id),
+        run: () => openProjectModal(p.id),
       })),
       ...PROJECTS.flatMap(({ id, title, demoUrl }) =>
         demoUrl
@@ -300,7 +319,7 @@ export function App() {
         run: () => window.open(GITHUB_PROFILE_URL, '_blank', 'noopener'),
       },
     ],
-    [copyText, handleChangeLocale, locale, navigateTab, resetAllFilters]
+    [copyText, handleChangeLocale, locale, navigateTab, openProjectModal, resetAllFilters]
   );
 
   const countText = searchQuery.trim()
@@ -402,7 +421,7 @@ export function App() {
             reducedMotion={reducedMotion}
             starsCount={telemetry.starsByRepo[project.repoName]}
             updatedLabel={telemetry.updatedByRepo[project.repoName]}
-            onInspect={(id) => setInspectProjectId(id)}
+            onInspect={openProjectModal}
             onSelectTechTag={handleToggleTechFilter}
           />
         ))}
@@ -432,7 +451,7 @@ export function App() {
         onSelectTab={navigateTab}
         isScrolled={isScrolled}
         scrollRatio={scrollRatio}
-        onOpenCmd={() => setCmdOpen(true)}
+        onOpenCmd={openCmdPalette}
       />
 
       <div className="shell">
@@ -516,24 +535,30 @@ export function App() {
         </div>
       </footer>
 
-      <ProjectModal
-        project={inspectedProject}
-        locale={locale}
-        telemetry={telemetry}
-        reducedMotion={reducedMotion}
-        onClose={() => setInspectProjectId(null)}
-        onPrev={handlePrevProject}
-        onNext={handleNextProject}
-        onCopyUrl={(url) => void copyText(url)}
-      />
+      <Suspense fallback={null}>
+        {projectModalLoaded && (
+          <ProjectModal
+            project={inspectedProject}
+            locale={locale}
+            telemetry={telemetry}
+            reducedMotion={reducedMotion}
+            onClose={() => setInspectProjectId(null)}
+            onPrev={handlePrevProject}
+            onNext={handleNextProject}
+            onCopyUrl={(url) => void copyText(url)}
+          />
+        )}
 
-      <CommandPaletteModal
-        open={cmdOpen}
-        locale={locale}
-        reducedMotion={reducedMotion}
-        commands={commands}
-        onClose={() => setCmdOpen(false)}
-      />
+        {cmdLoaded && (
+          <CommandPaletteModal
+            open={cmdOpen}
+            locale={locale}
+            reducedMotion={reducedMotion}
+            commands={commands}
+            onClose={() => setCmdOpen(false)}
+          />
+        )}
+      </Suspense>
 
       <div id="toast" className={`toast${toastVisible ? ' is-visible' : ''}`} role="status" aria-live="polite">
         {statusMessage}

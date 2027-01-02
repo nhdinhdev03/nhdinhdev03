@@ -3,21 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
     <style>
+      html,
       body {
-        background: #080f1b;
+        background-color: #080f1b;
         color: #f4f8ff;
         margin: 0;
-      }
-      #root > main a {
-        color: #64e7fc;
+        min-height: 100%;
       }
     </style>
     <title>Nguyễn Hoàng Dinh — Full-Stack Developer Profile</title>
     <meta
       name="description"
-      content="Nguyễn Hoàng Dinh (@nhdinhdev03) — Full-Stack Developer & Digital Product Engineer. Java, Spring Boot, React, Angular, TypeScript."
+      content="Nguyễn Hoàng Dinh (@nhdinhdev03) — Full-Stack Developer building developer tools, Java & Spring Boot APIs, and React / TypeScript web apps."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nguyễn Hoàng Dinh — Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Developer tools and APIs with Java & Spring Boot, web apps with React & TypeScript."
+    />
+    <meta property="og:url" content="https://nhdinhdev03.github.io/nhdinhdev03/" />
     <meta name="theme-color" content="#080f1b" />
     <link
       rel="icon"
@@ -27,27 +34,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body>
-    <div id="root">
-      <main
-        style="
-          max-width: 36rem;
-          margin: 12vh auto;
-          padding: 1.5rem;
-          font-family: system-ui, sans-serif;
-        "
-      >
-        <h1>Nguyễn Hoàng Dinh</h1>
-        <p>Full-Stack Developer · Vietnam (UTC+7)</p>
-        <p>Java · Spring Boot · React · TypeScript</p>
-        <a href="https://github.com/nhdinhdev03">GitHub</a> ·
-        <a href="mailto:nhdinh.dev03@gmail.com">nhdinh.dev03@gmail.com</a>
-      </main>
-    </div>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

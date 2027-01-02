@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="222" viewBox="0 0 960 222" fill="none" role="img" aria-label="Tech stack: Java, Spring Boot 3, Spring Security, TypeScript, React, Angular, Vite, Tailwind CSS, SQL Server, MySQL, GitHub Actions">
+  <defs>
+    <linearGradient id="sbg-stack-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f4f9ff"/>
+    </linearGradient>
+    <linearGradient id="sacc-stack-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0c7c99"/>
+      <stop offset="55%" stop-color="#179bc4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <clipPath id="sclip-stack-light"><rect width="960" height="222" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#sclip-stack-light)">
+    <rect width="960" height="222" fill="url(#sbg-stack-light)"/>
+    <rect width="960" height="3" fill="url(#sacc-stack-light)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="958.5" height="220.5" rx="15.25" stroke="#c9dceb" stroke-width="1.5"/>
+
+  <!-- Row API -->
+  <g transform="translate(28 33)">
+    <rect width="36" height="24" rx="6" fill="#e4f3fa" stroke="#add5e8"/>
+    <text x="18" y="15.8" text-anchor="middle" fill="#096884" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.4">API</text>
+  </g>
+  <text x="76" y="49.5" fill="#0d223d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.15">Backend &amp; Security</text>
+    <g transform="translate(248 31)"><rect width="64" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#d97706"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Java</text></g>
+    <g transform="translate(320 31)"><rect width="122" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#15803d"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Spring Boot 3</text></g>
+    <g transform="translate(450 31)"><rect width="135" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#15803d"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Spring Security</text></g>
+    <g transform="translate(593 31)"><rect width="102" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#0284c7"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">JWT / RBAC</text></g>
+    <g transform="translate(703 31)"><rect width="68" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#dc2626"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Maven</text></g>
+    <g transform="translate(779 31)"><rect width="82" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#0369a1"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">OpenAPI</text></g>
+  <line x1="28" y1="78" x2="932" y2="78" stroke="#d6e5f2"/>
+  <!-- Row SPA -->
+  <g transform="translate(28 99)">
+    <rect width="36" height="24" rx="6" fill="#e4f3fa" stroke="#add5e8"/>
+    <text x="18" y="15.8" text-anchor="middle" fill="#096884" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.4">SPA</text>
+  </g>
+  <text x="76" y="115.5" fill="#0d223d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.15">Frontend &amp; UI</text>
+    <g transform="translate(248 97)"><rect width="102" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#2563eb"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">TypeScript</text></g>
+    <g transform="translate(358 97)"><rect width="68" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#0891b2"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">React</text></g>
+    <g transform="translate(434 97)"><rect width="82" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#e11d48"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Angular</text></g>
+    <g transform="translate(524 97)"><rect width="64" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#7c3aed"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Vite</text></g>
+    <g transform="translate(596 97)"><rect width="115" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#0284c7"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Tailwind CSS</text></g>
+    <g transform="translate(719 97)"><rect width="115" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#ea580c"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">HTML5 / CSS3</text></g>
+  <line x1="28" y1="144" x2="932" y2="144" stroke="#d6e5f2"/>
+  <!-- Row OPS -->
+  <g transform="translate(28 165)">
+    <rect width="36" height="24" rx="6" fill="#e4f3fa" stroke="#add5e8"/>
+    <text x="18" y="15.8" text-anchor="middle" fill="#096884" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.4">OPS</text>
+  </g>
+  <text x="76" y="181.5" fill="#0d223d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.15">Data &amp; Delivery</text>
+    <g transform="translate(248 163)"><rect width="102" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#dc2626"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">SQL Server</text></g>
+    <g transform="translate(358 163)"><rect width="68" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#0369a1"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">MySQL</text></g>
+    <g transform="translate(434 163)"><rect width="95" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#d97706"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">SQL / N+1</text></g>
+    <g transform="translate(537 163)"><rect width="64" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#ea580c"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Git</text></g>
+    <g transform="translate(609 163)"><rect width="129" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#0891b2"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">GitHub Actions</text></g>
+    <g transform="translate(746 163)"><rect width="75" height="28" rx="7" fill="#edf4fb" stroke="#c7dae9"/><circle cx="13" cy="14" r="3.5" fill="#475569"/><text x="23" y="18" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Vercel</text></g>
+</svg>

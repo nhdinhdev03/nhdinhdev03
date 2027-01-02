@@ -1,30 +1,52 @@
-<svg width="404" height="196" viewBox="0 0 436 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spring API Studio project card">
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="211" viewBox="0 0 440 224" fill="none" role="img" aria-label="Spring API Studio project card">
   <defs>
-    <clipPath id="clip-light-springapistudio">
-      <rect width="436" height="212" rx="8"/>
-    </clipPath>
+    <linearGradient id="pbg-proj-spring-api-studio-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f4f9ff"/>
+    </linearGradient>
+    <linearGradient id="pacc-proj-spring-api-studio-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d69722"/>
+      <stop offset="100%" stop-color="#d69722" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="pglow-proj-spring-api-studio-light" cx="95%" cy="5%" r="50%">
+      <stop offset="0%" stop-color="#d69722" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#d69722" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="pclip-proj-spring-api-studio-light"><rect width="440" height="224" rx="12"/></clipPath>
   </defs>
-  <g clip-path="url(#clip-light-springapistudio)">
-    <rect width="436" height="212" fill="#FFFFFF"/>
-    <rect x="0" y="168" width="436" height="44" fill="#F1F5F9"/>
-    <line x1="0" y1="168" x2="436" y2="168" stroke="#E2E8F0"/>
+
+  <g clip-path="url(#pclip-proj-spring-api-studio-light)">
+    <rect width="440" height="224" fill="url(#pbg-proj-spring-api-studio-light)"/>
+    <rect width="440" height="224" fill="url(#pglow-proj-spring-api-studio-light)"/>
+    <rect width="440" height="3" fill="url(#pacc-proj-spring-api-studio-light)"/>
+    <rect x="0" y="176" width="440" height="48" fill="#edf4fc"/>
+    <line x1="0" y1="176" x2="440" y2="176" stroke="#d6e5f2"/>
   </g>
-  <rect x="0.5" y="0.5" width="435" height="211" rx="7.5" stroke="#D0D7DE"/>
+  <rect x="0.5" y="0.5" width="439" height="223" rx="11.5" stroke="#c9dceb"/>
 
-  <text x="20" y="34" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">SPRING BOOT 3 · DEVTOOL</text>
-  <g transform="translate(334.8, 18)">
-    <rect width="81.2" height="22" rx="4" fill="#FEF3C7" stroke="#F59E0B"/>
-    <text x="40.6" y="14.5" text-anchor="middle" fill="#92400E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">FEATURED</text>
+  <!-- Category & semantic badge -->
+  <text x="20" y="36" fill="#536b84" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8">SPRING BOOT 3 · DEVTOOL</text>
+  <g transform="translate(344 20)">
+    <rect width="76" height="24" rx="6" fill="#fef6e4" stroke="#e3b566"/>
+    <text x="38.0" y="15.7" text-anchor="middle" fill="#8a5806" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.5">FEATURED</text>
   </g>
 
-  <text x="20" y="68" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.3">Spring API Studio</text>
-  <text x="20" y="94" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Drop-in starter with API Console, Auto-JWT Inspector &amp;</text>
-  <text x="20" y="113" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">real-time SQL / N+1 Query Profiler (zero UI deps).</text>
+  <!-- Title & description -->
+  <text x="20" y="72" fill="#0d223d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20.5" font-weight="700" letter-spacing="-0.35">Spring API Studio</text>
+  <text x="20" y="98" fill="#3b5169" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.4">Run an API request and see the SQL it triggers — drop-in</text>
+  <text x="20" y="118" fill="#3b5169" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.4">request console, JWT inspector &amp; real-time N+1 profiler.</text>
 
-  <g transform="translate(20, 126)"><rect width="50" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="25" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Java</text></g>
-  <g transform="translate(77, 126)"><rect width="114.2" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="57.1" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Spring Boot 3</text></g>
-  <g transform="translate(198.2, 126)"><rect width="106.80000000000001" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><text x="53.400000000000006" y="16" text-anchor="middle" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">SQL Profiler</text></g>
+  <!-- Tech chips -->
+  <g transform="translate(20 136)"><rect width="44" height="24" rx="6" fill="#edf4fb" stroke="#c7dae9" stroke-width="1"/><text x="22.0" y="15.8" text-anchor="middle" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Java</text></g>
+  <g transform="translate(71 136)"><rect width="102" height="24" rx="6" fill="#edf4fb" stroke="#c7dae9" stroke-width="1"/><text x="51.0" y="15.8" text-anchor="middle" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">Spring Boot 3</text></g>
+  <g transform="translate(180 136)"><rect width="42" height="24" rx="6" fill="#edf4fb" stroke="#c7dae9" stroke-width="1"/><text x="21.0" y="15.8" text-anchor="middle" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">JWT</text></g>
+  <g transform="translate(229 136)"><rect width="96" height="24" rx="6" fill="#edf4fb" stroke="#c7dae9" stroke-width="1"/><text x="48.0" y="15.8" text-anchor="middle" fill="#1c3552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">SQL Profiler</text></g>
 
-  <text x="20" y="194" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">nhdinhdev03.github.io/spring-api-studio</text>
-  <text x="416" y="194" text-anchor="end" fill="#0969DA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Live Site &amp; Repo ↗</text>
+  <!-- Footer strip with monogram square -->
+  <g transform="translate(20 189)">
+    <rect width="26" height="22" rx="5" fill="#e4f3fa" stroke="#add5e8"/>
+    <text x="13" y="14.7" text-anchor="middle" fill="#096884" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">SB</text>
+  </g>
+  <text x="54" y="204" fill="#536b84" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">spring-api-studio</text>
+  <text x="420" y="204" text-anchor="end" fill="#096884" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Source &amp; Playground ↗</text>
 </svg>
